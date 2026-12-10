@@ -1,6 +1,6 @@
 # 1 と 2 だけのスリザーリンクの最小ヒント数は 12
 
-**English summary.** Consider Slitherlink on the infinite square grid where every clue is 1 or 2. We show that a puzzle whose solution is unique needs at least 12 clues, and that 12 is attained. The proof has three parts: a hand proof that a 12-clue puzzle is unique, a Lean 4 proof that 11 or fewer clues force the loop into a bounding box with shorter side at most 8 and width + height at most 17, and an exhaustive computer search over all such loops. The Lean part is machine-checked. The search programs are not formally verified; their sources and logs are in this repository. This result has not been peer reviewed.
+**English summary.** Consider Slitherlink on the infinite square grid where every clue is 1 or 2. We show that a puzzle whose solution is unique needs at least 12 clues. That 12 is attained was already known: the 12-clue puzzle used here is by @puzzle_pencil, and the problem was posed on a Scrapbox page by fff (@fff_puzzle); see below. The proof has three parts: a hand proof that a 12-clue puzzle is unique, a Lean 4 proof that 11 or fewer clues force the loop into a bounding box with shorter side at most 8 and width + height at most 17, and an exhaustive computer search over all such loops. The Lean part is machine-checked. The search programs are not formally verified; their sources and logs are in this repository. This result has not been peer reviewed.
 
 公開ページ：<https://wand125.github.io/logic-puzzle-research/slitherlink-min-clues/>
 
@@ -17,6 +17,12 @@
 ```
 
 この盤面の答えは、中央の 3×3 の正方形の輪です。
+
+### 問題の出典と、上界の先行研究
+
+- この問題は、Scrapbox のページ「[スリザーリンク](https://scrapbox.io/nishinanntoka/%E3%82%B9%E3%83%AA%E3%82%B6%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%AF)」（作者：fff さん [@fff_puzzle](https://twitter.com/fff_puzzle)）に、課題として載っています。「出来るだけ少ないヒントで、1 と 2 しか使わず、サイズを無制限に拡大しても唯一解問題になるようにする」というものです。
+- 上の 12 個の盤面は、そのページに載っている [@puzzle_pencil](https://twitter.com/puzzle_pencil) さんの作品です（[12 個](http://pzv.jp/p.html?slither/11/11/zybk121cl6bl212bkbzw)）。同じページには、34 個と 19 個の盤面も載っています。
+- このリポジトリで新しく示したのは、12 個より少なくはできないことです。12 個の盤面が無限の方眼でも唯一解であることの、手による証明も付けました。
 
 ### 用語
 
