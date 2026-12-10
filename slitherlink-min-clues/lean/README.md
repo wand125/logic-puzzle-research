@@ -46,6 +46,85 @@ theorem search_range {P : Puzzle} {C : Cycle} (hu : UniqueSolution P C) (hn : P.
 
 11 個以下のヒントで唯一解になる盤面があれば、その盤面か、縦と横を入れ替えた盤面は、探索プログラムが調べる範囲（幅 8 以下、高さが幅以上で 17 − 幅 以下）に入る、という意味です。最後の不等式は、プログラムが 1 のヒントの数を制限するのに使っています。
 
+## 探索プログラムとの対応
+
+探索プログラム（[../search](../search)）は、輪そのものではなく「輪の内側のマスの集まり」を扱います。プログラムが前提にしている事実を、同じモデルの上で定理にしたものが [Bridge/](Bridge) にあります。`C.Inside c` は、マス c が輪 C の内側にあることです。
+
+**内側の形と輪の対応**（[Bridge/Adjacent.lean](Bridge/Adjacent.lean)、[Bridge/Block.lean](Bridge/Block.lean)、[Bridge/Box.lean](Bridge/Box.lean)）
+
+```lean
+-- 隣り合う 2 マスの内外が違うことと、間の辺が輪の辺であることは同じ
+theorem Cycle.inside_right (a b : ℤ) :
+    (C.Inside (a, b) ↔ ¬ C.Inside (a+1, b)) ↔ Edge.ver (a+1) b ∈ C.edges
+theorem Cycle.inside_up (a b : ℤ) :
+    (C.Inside (a, b) ↔ ¬ C.Inside (a, b+1)) ↔ Edge.hor a (b+1) ∈ C.edges
+
+-- マスの周りの輪の辺の本数は、内外が違う上下左右のマスの数
+theorem Cycle.count_eq_oppCount (c : Cell) : C.count c = oppCount C.Inside c
+
+-- 内側の形が同じ輪は、同じ辺の集合を持つ
+theorem Cycle.edges_eq_of_inside {C C' : Cycle} (h : ∀ q, C'.Inside q ↔ C.Inside q) :
+    C'.edges = C.edges
+
+-- 内側のマスは輪を囲む長方形に収まり、長方形の 4 つの端の列と行に内側のマスがある
+theorem Cycle.inside_box {c : Cell} (h : C.Inside c) : c ∈ C.boundingBox
+theorem Cycle.inside_left : ∃ y, C.Inside (C.lo Prod.fst, y)
+theorem Cycle.inside_right_col : ∃ y, C.Inside (C.hi Prod.fst - 1, y)
+theorem Cycle.inside_bottom : ∃ x, C.Inside (x, C.lo Prod.snd)
+theorem Cycle.inside_top : ∃ x, C.Inside (x, C.hi Prod.snd - 1)
+
+-- 2×2 の中で内と外が斜めに向かい合う並び（市松模様）は現れない
+theorem Cycle.no_checkerboard (vx vy : ℤ) :
+    ¬ ((C.Inside (vx-1, vy-1) ↔ ¬ C.Inside (vx, vy-1)) ∧ (C.Inside (vx-1, vy) ↔ ¬ C.Inside (vx, vy))
+      ∧ (C.Inside (vx, vy-1) ↔ ¬ C.Inside (vx, vy)))
+```
+
+**マスの入れ替え**（[Bridge/Flip.lean](Bridge/Flip.lean)、[Bridge/Block.lean](Bridge/Block.lean)）
+
+プログラムは、マス 1 つの内外を入れ替えても形が 1 本の輪のままかどうかを、周りの 8 マスで判定します。8 マスを一周したとき、内側の連なりと外側の連なりがちょうど 1 つずつあり、どちらも上下左右のマスを含む、という条件です。`SimpleFlip I p` はこの条件です。
+
+```lean
+-- 条件を満たすマスを入れ替えた形は、別の輪の内側になっている
+theorem Cycle.flip_inside (p : Cell) (h : SimpleFlip C.Inside p) :
+    ∃ C' : Cycle, (∀ q, C'.Inside q ↔ (C.Inside q ↔ q ≠ p)) ∧ C'.edges ≠ C.edges ∧
+      C'.edges = symmDiff C.edges (Cell.sides p)
+
+-- 順に入れ替えていっても同じ
+theorem Cycle.flip_seq (l : List Cell) (h : FlipSeq C.Inside l) :
+    ∃ C' : Cycle, ∀ q, C'.Inside q ↔ flips C.Inside l q
+
+-- 探索が使う原理：唯一解なら、どの入れ替えの列（同じマスを 2 度使わない）も、
+-- どこかのヒントのマスで、内外が違う上下左右のマスの数を変える。
+-- そのヒントのマスでは、もとの数は 1 か 2
+theorem flips_blocked {P : Puzzle} {C : Cycle} (hu : UniqueSolution P C) (l : List Cell)
+    (hl : l ≠ []) (hn : l.Nodup) (hf : FlipSeq C.Inside l) :
+    ∃ c ∈ P.cells, oppCount (flips C.Inside l) c ≠ oppCount C.Inside c ∧
+      (oppCount C.Inside c = 1 ∨ oppCount C.Inside c = 2)
+```
+
+**左右の反転と幅**（[Bridge/Mirror.lean](Bridge/Mirror.lean)）
+
+```lean
+-- 左右を反転した盤面も唯一解。幅、高さ、ヒントの数、1 のヒントの数は変わらない
+theorem unique_mirror {P : Puzzle} {C : Cycle} (h : UniqueSolution P C) :
+    UniqueSolution P.mirror C.mirror
+theorem Cycle.width_mirror (C : Cycle) : C.mirror.width = C.width
+theorem Cycle.height_mirror (C : Cycle) : C.mirror.height = C.height
+theorem Puzzle.size_mirror (P : Puzzle) : P.mirror.size = P.size
+theorem oneCount_mirror (P : Puzzle) : oneCount P.mirror = oneCount P
+
+-- 幅と高さは 1 以上
+theorem Cycle.one_le_width (C : Cycle) : 1 ≤ C.width
+theorem Cycle.one_le_height (C : Cycle) : 1 ≤ C.height
+```
+
+`search_range'` は、`search_range` に `1 ≤ C'.width` を加えたものです。
+
+**定理にしていないこと**
+
+- 輪の内側がひと続きで、穴がないこと。プログラムはそのような形だけを数え上げます。
+- プログラムのコードが、上の定理のとおりに書かれていること。Lean が検証するのは数学の主張で、Rust のコードではありません。
+
 先に証明した弱い形（縦も横も 7n/6 − 1 以下）は [Cutoff.lean](Cutoff.lean) の `bounding_box_cutoff` です。
 
 ## モデル
@@ -89,6 +168,11 @@ lake build
 'Cutoff.eleven_five_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cutoff.width_eight_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cutoff.search_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Cycle.flip_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.flips_blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.unique_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Cycle.inside_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Cycle.no_checkerboard' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 `lake env leanchecker --verbose SumBound` と `lake env leanchecker --verbose Cutoff` による再検査も通っています。
