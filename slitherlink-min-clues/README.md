@@ -2,6 +2,8 @@
 
 **English summary.** Consider Slitherlink on the infinite square grid where every clue is 1 or 2. We show that a puzzle whose solution is unique needs at least 12 clues, and that 12 is attained. The proof has three parts: a hand proof that a 12-clue puzzle is unique, a Lean 4 proof that 11 or fewer clues force the loop into a bounding box with shorter side at most 8 and width + height at most 17, and an exhaustive computer search over all such loops. The Lean part is machine-checked. The search programs are not formally verified; their sources and logs are in this repository. This result has not been peer reviewed.
 
+公開ページ：<https://wand125.github.io/logic-puzzle-research/slitherlink-min-clues/>
+
 ## 定理
 
 無限に広い方眼の上のスリザーリンクを考えます。ヒントの数字は 1 と 2 だけとします。条件を満たす輪がただ 1 つに決まる盤面のヒントの数は、12 以上です。12 個の盤面は存在します。

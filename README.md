@@ -4,6 +4,8 @@
 
 *Research notes on logic puzzles (pencil puzzles such as Slitherlink): proofs, the programs used for computations, and their logs.*
 
+公開ページ：<https://wand125.github.io/logic-puzzle-research/>
+
 ## 収録している結果
 
 | フォルダ | 問い | 結果 | 確かめ方 |

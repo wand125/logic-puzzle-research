@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1 と 2 だけのスリザーリンクの最小ヒント数は 12</title>
+<meta name="description" content="無限の方眼で、1 と 2 だけのスリザーリンクを唯一解にするには 12 個のヒントが必要で、12 個で足りることの証明。">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1c1a;--mut:#6a665f;--line:#dcd8cf;--card:#fff;--acc:#1f5fa8;--loop:#c0392b;--ok:#1d7a46}
+@media(prefers-color-scheme:dark){:root{--bg:#161614;--fg:#eceae4;--mut:#a09b91;--line:#3a3833;--card:#1f1e1b;--acc:#7fb2ee;--loop:#ff7b6b;--ok:#6fd39a}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.85 "Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:1.75rem;line-height:1.4;margin:.2em 0 .5em;text-wrap:balance}
+h2{font-size:1.2rem;margin:2.6em 0 .6em;padding-bottom:.3em;border-bottom:1px solid var(--line)}
+h3{font-size:1rem;margin:1.8em 0 .3em}
+p{margin:.7em 0}a{color:var(--acc)}
+.crumb{font-size:.85rem;color:var(--mut)}.crumb a{color:inherit}
+.lead{font-size:1.05rem}
+.en{color:var(--mut);font-size:.9rem;line-height:1.6}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:1em 0}
+a.card{display:block;text-decoration:none;color:inherit}a.card:hover{border-color:var(--acc)}
+.card b.t{display:block;font-size:1.05rem;margin-bottom:.2em}
+.tag{display:inline-block;font-size:.78rem;border:1px solid var(--line);border-radius:99px;padding:0 .7em;margin:.4em .3em 0 0;color:var(--mut)}
+.fig{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin:1.2em 0}
+.fig svg{width:230px;height:auto;flex:none}
+.fig .cap{flex:1;min-width:220px;font-size:.92rem;color:var(--mut)}
+.wrap{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--line);padding:.5em .6em;text-align:right;white-space:nowrap}
+th{font-weight:600;color:var(--mut);font-size:.8rem;white-space:normal;vertical-align:bottom}
+td.l,th.l{text-align:left;white-space:normal}
+td.z{color:var(--ok);font-weight:700}
+.eq{font-family:"Times New Roman",serif;font-size:1.2rem;text-align:center;margin:1em 0}
+.eq i{font-style:italic}
+ol.parts{padding-left:1.3em}ol.parts li{margin:.9em 0}
+.note{border-left:3px solid var(--line);padding:.2em 0 .2em 1em;color:var(--mut);font-size:.92rem}
+footer{margin-top:4em;padding-top:1.2em;border-top:1px solid var(--line);font-size:.85rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<p class="crumb"><a href="../">論理パズルの研究</a>　›　スリザーリンク</p>
+<h1>1 と 2 だけのスリザーリンクの最小ヒント数は 12</h1>
+<p class="lead">無限に広い方眼の上のスリザーリンクで、ヒントの数字を 1 と 2 だけにします。答えの輪がただ 1 つに決まる盤面には、ヒントが 12 個以上必要です。12 個の盤面は実際にあります。</p>
+<p class="en">On the infinite square grid, a Slitherlink puzzle whose clues are all 1 or 2 needs at least 12 clues to have a unique solution, and 12 is attained. Not peer reviewed.</p>
+
+<div class="fig"><svg viewBox="0 0 228 228" role="img" aria-label="ヒント 12 個の盤面と、答えの 3×3 の輪"><circle cx="14" cy="14" r="2.2" fill="var(--mut)"/><circle cx="54" cy="14" r="2.2" fill="var(--mut)"/><circle cx="94" cy="14" r="2.2" fill="var(--mut)"/><circle cx="134" cy="14" r="2.2" fill="var(--mut)"/><circle cx="174" cy="14" r="2.2" fill="var(--mut)"/><circle cx="214" cy="14" r="2.2" fill="var(--mut)"/><circle cx="14" cy="54" r="2.2" fill="var(--mut)"/><circle cx="54" cy="54" r="2.2" fill="var(--mut)"/><circle cx="94" cy="54" r="2.2" fill="var(--mut)"/><circle cx="134" cy="54" r="2.2" fill="var(--mut)"/><circle cx="174" cy="54" r="2.2" fill="var(--mut)"/><circle cx="214" cy="54" r="2.2" fill="var(--mut)"/><circle cx="14" cy="94" r="2.2" fill="var(--mut)"/><circle cx="54" cy="94" r="2.2" fill="var(--mut)"/><circle cx="94" cy="94" r="2.2" fill="var(--mut)"/><circle cx="134" cy="94" r="2.2" fill="var(--mut)"/><circle cx="174" cy="94" r="2.2" fill="var(--mut)"/><circle cx="214" cy="94" r="2.2" fill="var(--mut)"/><circle cx="14" cy="134" r="2.2" fill="var(--mut)"/><circle cx="54" cy="134" r="2.2" fill="var(--mut)"/><circle cx="94" cy="134" r="2.2" fill="var(--mut)"/><circle cx="134" cy="134" r="2.2" fill="var(--mut)"/><circle cx="174" cy="134" r="2.2" fill="var(--mut)"/><circle cx="214" cy="134" r="2.2" fill="var(--mut)"/><circle cx="14" cy="174" r="2.2" fill="var(--mut)"/><circle cx="54" cy="174" r="2.2" fill="var(--mut)"/><circle cx="94" cy="174" r="2.2" fill="var(--mut)"/><circle cx="134" cy="174" r="2.2" fill="var(--mut)"/><circle cx="174" cy="174" r="2.2" fill="var(--mut)"/><circle cx="214" cy="174" r="2.2" fill="var(--mut)"/><circle cx="14" cy="214" r="2.2" fill="var(--mut)"/><circle cx="54" cy="214" r="2.2" fill="var(--mut)"/><circle cx="94" cy="214" r="2.2" fill="var(--mut)"/><circle cx="134" cy="214" r="2.2" fill="var(--mut)"/><circle cx="174" cy="214" r="2.2" fill="var(--mut)"/><circle cx="214" cy="214" r="2.2" fill="var(--mut)"/><rect x="54" y="54" width="120" height="120" fill="none" stroke="var(--loop)" stroke-width="3.5" stroke-linejoin="round"/><text x="154.0" y="41.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">1</text><text x="34.0" y="81.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">1</text><text x="74.0" y="81.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">2</text><text x="114.0" y="81.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">1</text><text x="154.0" y="81.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">2</text><text x="74.0" y="121.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">1</text><text x="154.0" y="121.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">1</text><text x="74.0" y="161.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">2</text><text x="114.0" y="161.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">1</text><text x="154.0" y="161.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">2</text><text x="194.0" y="161.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">1</text><text x="74.0" y="201.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">1</text></svg>
+<div class="cap">ヒント 12 個の盤面です。赤い線が答えの輪（3×3 の正方形）です。盤をどれだけ広げても、答えはこの輪だけです。</div></div>
+
+<h2>問題</h2>
+<p>スリザーリンクは、方眼の点を線で結んで 1 本の閉じた輪を作るパズルです。マスの数字は、そのマスの 4 辺のうち輪が通る辺の本数を表します。数字のないマスには制限がありません。</p>
+<p>ここでは盤に端がないものとします。輪は、ヒントからどれだけ離れた場所を通ってもかまいません。有限の盤では盤の端が輪を制限しますが、その制限を使わない場合を考えます。</p>
+
+<h2>証明の構成</h2>
+<ol class="parts">
+<li><b>12 個の盤面は唯一解である。</b><br>内側と外側の塗り分けによる短い場合分けで、手で示します。<br><a href="https://github.com/wand125/logic-puzzle-research/blob/main/slitherlink-min-clues/docs/upper_bound.md">証明を読む</a></li>
+<li><b>ヒントが 11 個以下なら、答えの輪は小さい。</b><br>輪を囲む長方形は、短いほうの辺が 8 以下で、縦と横の和が 17 以下になります。Lean 4 で機械的に検証しました。<br><a href="guide/">図入りの解説を読む</a>　／　<a href="https://github.com/wand125/logic-puzzle-research/tree/main/slitherlink-min-clues/lean">Lean のソース</a></li>
+<li><b>その大きさの輪は、どれも 11 個以下では唯一解にならない。</b><br>計算機で全部の形を調べました。<br><a href="https://github.com/wand125/logic-puzzle-research/tree/main/slitherlink-min-clues/search">プログラム</a>　／　<a href="https://github.com/wand125/logic-puzzle-research/tree/main/slitherlink-min-clues/results">実行記録</a></li>
+</ol>
+<p>2 と 3 から、11 個以下では唯一解にならないことが分かります。1 と合わせて、最小は 12 です。</p>
+
+<h2>大きさの上限</h2>
+<p>ヒントが <i>n</i> 個、そのうち 1 が <i>n</i><sub>1</sub> 個で、答えの輪がただ 1 つに決まるとします。輪を囲む長方形の横を <i>w</i> マス、縦を <i>h</i> マスとすると、次が成り立ちます。</p>
+<div class="eq">2 ( <i>w</i> + <i>h</i> ) + 8 + <i>n</i><sub>1</sub> ≤ 4<i>n</i>　　かつ　　<i>n</i><sub>1</sub> ≥ 1</div>
+<p>したがって <i>w</i> + <i>h</i> ≤ 2<i>n</i> − 5 です。<i>n</i> ≤ 11 なら <i>w</i> + <i>h</i> ≤ 17 で、短いほうの辺は 8 以下です。</p>
+<p>証明では、輪の一部を消して遠回りの線でつなぎ直した「別の輪」を数えます。どの別の輪も、どれかのヒントで否定されなければなりません。1 個のヒントが否定できる別の輪の数には限りがあるので、輪が大きいとヒントが足りなくなります。</p>
+
+<h2>全数調査の結果</h2>
+<p>輪を回転して、短いほうの辺を横にします。幅が 1〜8、高さが幅以上で 17 − 幅 以下の輪を、幅ごとに 2 段で調べました。第 1 段では、形を上から 1 行ずつ作りながら、必要なヒントが 11 個を超える形を捨てます。第 2 段では、残った形を SAT ソルバーで厳密に調べます。</p>
+<div class="wrap"><table>
+<tr><th>幅</th><th>高さ</th><th>第 1 段で調べた途中の形</th><th>第 1 段で残った形</th><th>回転と裏返しでまとめた数</th><th>全部置いても唯一でない</th><th>12 個以上必要</th><th>11 個以下で可能</th></tr>
+<tr><td>1</td><td>1〜16</td><td>16</td><td>11</td><td>11</td><td>11</td><td>0</td><td class="z">0</td></tr><tr><td>2</td><td>2〜15</td><td>3,990</td><td>487</td><td>235</td><td>200</td><td>35</td><td class="z">0</td></tr><tr><td>3</td><td>3〜14</td><td>255,046</td><td>3,390</td><td>1,653</td><td>1,498</td><td>155</td><td class="z">0</td></tr><tr><td>4</td><td>4〜13</td><td>3,983,009</td><td>6,230</td><td>2,888</td><td>2,507</td><td>381</td><td class="z">0</td></tr><tr><td>5</td><td>5〜12</td><td>37,409,701</td><td>663</td><td>371</td><td>300</td><td>71</td><td class="z">0</td></tr><tr><td>6</td><td>6〜11</td><td>189,418,924</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="z">0</td></tr><tr><td>7</td><td>7〜10</td><td>847,729,031</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="z">0</td></tr><tr><td>8</td><td>8〜9</td><td>695,449,255</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="z">0</td></tr>
+</table></div>
+<p>11 個以下のヒントで唯一解になる形は、どの幅にもありませんでした。</p>
+
+<h2>確かさについて</h2>
+<ul>
+<li>部分 1 は短い場合分けで、手で追えます。</li>
+<li>部分 2 は Lean 4 で検証済みです。<code>sorry</code> はなく、依存する公理は標準の 3 つだけです。</li>
+<li>部分 3 のプログラムは、形式的には検証していません。実装は 1 つだけで、別の実装による照合はしていません。</li>
+<li>部分 2 の定理と、部分 3 のプログラムが調べる範囲との対応は、人が読んで確かめる部分です。</li>
+</ul>
+<p class="note">この結果は査読を受けていません。誤りを見つけた場合は、<a href="https://github.com/wand125/logic-puzzle-research/issues">GitHub の Issue</a> でお知らせください。</p>
+
+<h2>資料</h2>
+<ul>
+<li><a href="guide/">図入りの解説（大きさの上限の証明）</a>　／　<a href="docs/guide.pdf">PDF</a></li>
+<li><a href="https://github.com/wand125/logic-puzzle-research/blob/main/slitherlink-min-clues/docs/upper_bound.md">12 個の盤面が唯一解であることの証明</a></li>
+<li><a href="https://github.com/wand125/logic-puzzle-research/blob/main/slitherlink-min-clues/README.md">README（再現の手順を含む）</a></li>
+<li><a href="https://github.com/wand125/logic-puzzle-research/tree/main/slitherlink-min-clues/">ソースと実行記録の一式</a></li>
+</ul>
+
+<h2>経緯と謝辞</h2>
+<p>部分 1 の証明、部分 2 の証明の骨組みと Lean による形式化は、OpenAI の Codex との対話で得ました。探索プログラムと資料は、Anthropic の Claude との対話で作りました。SAT ソルバーによる答えの列挙には、semiexp 氏の <a href="https://github.com/semiexp/cspuz_core">cspuz_core</a> を使っています。</p>
+
+<footer>Hiroaki Hosono (wand125)　／　<a href="https://github.com/wand125/logic-puzzle-research">GitHub リポジトリ</a>　／　MIT ライセンス</footer>
+</main>
+</body>
+</html>

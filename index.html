@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>論理パズルの研究</title>
+<meta name="description" content="論理パズル（ペンシルパズル）についての証明、計算プログラム、実行記録。">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1c1a;--mut:#6a665f;--line:#dcd8cf;--card:#fff;--acc:#1f5fa8;--loop:#c0392b;--ok:#1d7a46}
+@media(prefers-color-scheme:dark){:root{--bg:#161614;--fg:#eceae4;--mut:#a09b91;--line:#3a3833;--card:#1f1e1b;--acc:#7fb2ee;--loop:#ff7b6b;--ok:#6fd39a}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.85 "Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:1.75rem;line-height:1.4;margin:.2em 0 .5em;text-wrap:balance}
+h2{font-size:1.2rem;margin:2.6em 0 .6em;padding-bottom:.3em;border-bottom:1px solid var(--line)}
+h3{font-size:1rem;margin:1.8em 0 .3em}
+p{margin:.7em 0}a{color:var(--acc)}
+.crumb{font-size:.85rem;color:var(--mut)}.crumb a{color:inherit}
+.lead{font-size:1.05rem}
+.en{color:var(--mut);font-size:.9rem;line-height:1.6}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:1em 0}
+a.card{display:block;text-decoration:none;color:inherit}a.card:hover{border-color:var(--acc)}
+.card b.t{display:block;font-size:1.05rem;margin-bottom:.2em}
+.tag{display:inline-block;font-size:.78rem;border:1px solid var(--line);border-radius:99px;padding:0 .7em;margin:.4em .3em 0 0;color:var(--mut)}
+.fig{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin:1.2em 0}
+.fig svg{width:230px;height:auto;flex:none}
+.fig .cap{flex:1;min-width:220px;font-size:.92rem;color:var(--mut)}
+.wrap{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--line);padding:.5em .6em;text-align:right;white-space:nowrap}
+th{font-weight:600;color:var(--mut);font-size:.8rem;white-space:normal;vertical-align:bottom}
+td.l,th.l{text-align:left;white-space:normal}
+td.z{color:var(--ok);font-weight:700}
+.eq{font-family:"Times New Roman",serif;font-size:1.2rem;text-align:center;margin:1em 0}
+.eq i{font-style:italic}
+ol.parts{padding-left:1.3em}ol.parts li{margin:.9em 0}
+.note{border-left:3px solid var(--line);padding:.2em 0 .2em 1em;color:var(--mut);font-size:.92rem}
+footer{margin-top:4em;padding-top:1.2em;border-top:1px solid var(--line);font-size:.85rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<p class="crumb">logic-puzzle-research</p>
+<h1>論理パズルの研究</h1>
+<p class="lead">スリザーリンクなどの論理パズル（ペンシルパズル）について、数学的な問いを立てて調べた結果を置いています。証明、計算に使ったプログラム、実行記録をまとめて公開し、だれでも確かめられるようにします。</p>
+<p class="en">Research notes on logic puzzles (pencil puzzles such as Slitherlink): proofs, the programs used for computations, and their logs.</p>
+
+<h2>結果</h2>
+<a class="card" href="slitherlink-min-clues/">
+<b class="t">1 と 2 だけのスリザーリンクの最小ヒント数は 12</b>
+無限に広い方眼で、1 と 2 のヒントだけを使って答えの輪をただ 1 つに決めるには、ヒントが 12 個必要で、12 個あれば足ります。
+<br><span class="tag">スリザーリンク</span><span class="tag">Lean 4</span><span class="tag">全数調査</span><span class="tag">2026 年 12 月</span>
+</a>
+
+<h2>方針</h2>
+<ul>
+<li>機械的に検証した部分、人が読んで確かめる部分、検証していないプログラムに頼る部分を、区別して書きます。</li>
+<li>査読を受けていない結果は、その旨を明記します。</li>
+<li>誤りの指摘や質問は、<a href="https://github.com/wand125/logic-puzzle-research/issues">GitHub の Issue</a> で受け付けます。</li>
+</ul>
+
+<footer>Hiroaki Hosono (wand125)　／　<a href="https://github.com/wand125/logic-puzzle-research">GitHub リポジトリ</a>　／　MIT ライセンス</footer>
+</main>
+</body>
+</html>
