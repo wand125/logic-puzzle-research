@@ -241,9 +241,7 @@ fn local_bound(p: &P, bound: u32, m: usize) -> Option<Res> {
             cells.push((i, c));
         }
     }
-    if cells.len() > 128 {
-        return None;
-    }
+    assert!(cells.len() <= 128, "ヒントを置けるマスが 128 個を超えた（u128 に入らない）");
     let diff = |t: &G| -> u128 {
         let mut d = 0u128;
         for (j, &(i, c)) in cells.iter().enumerate() {
@@ -375,9 +373,7 @@ fn minclue(p: &P, bound: u32, m: usize) -> Option<Res> {
             cells.push((i, c));
         }
     }
-    if cells.len() > 128 {
-        return None;
-    }
+    assert!(cells.len() <= 128, "ヒントを置けるマスが 128 個を超えた（u128 に入らない）");
     let board = |mask: u128| -> Vec<Vec<Option<i32>>> {
         let mut b = vec![vec![None; w]; h];
         for (j, &(i, c)) in cells.iter().enumerate() {

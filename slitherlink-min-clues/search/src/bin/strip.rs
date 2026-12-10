@@ -470,6 +470,11 @@ impl St {
                     }
                 }
                 for r in res {
+                    // 反転するマスが行 base+1 より上にあると、数字が変わるマスが表の範囲（行 base から 5 行）の外に出る。
+                    // 外のマスに置いたヒントを数えられないので、そのような別解は使わない（枝刈りが弱くなるだけで、正しさは保たれる）
+                    if r.iter().any(|c| c.0 - 1 < base) {
+                        continue;
+                    }
                     let mut s = self.changed(&r[0..2], base);
                     if r.len() == 4 {
                         s |= self.changed(&r[2..4], base);
