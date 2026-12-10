@@ -21,7 +21,7 @@
 ### 問題の出典と、上界の先行研究
 
 - この問題は、[Nishinanntoka](https://note.com/nishinanntoka) さんの「にしなん記録室」のページ「[スリザーリンク](https://scrapbox.io/nishinanntoka/%E3%82%B9%E3%83%AA%E3%82%B6%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%AF)」に、課題として載っています。にしなん記録室は、いろいろな人が出した記録を集めている場所です。課題は「出来るだけ少ないヒントで、1 と 2 しか使わず、サイズを無制限に拡大しても唯一解問題になるようにする」というものです。
-- 上界の 12 個は、fff さん（[X](https://x.com/puzzlerfff)、[GitHub](https://github.com/fffpuzzle)、[logicpuzzle.app](https://logicpuzzle.app/member/fff)）が見つけたものです。上の盤面がその作品で、記録室には [12 個](http://pzv.jp/p.html?slither/11/11/zybk121cl6bl212bkbzw)として載っています。同じページには、34 個と 19 個の盤面も載っています。
+- 上界の 12 個は、fff さん（[X](https://x.com/puzzlerfff)、[logicpuzzle.app](https://logicpuzzle.app/member/fff)）が見つけたものです。上の盤面がその作品で、記録室には [12 個](https://puzz.link/p?slither/11/11/zybk121cl6bl212bkbzw)として載っています。同じページには、34 個と 19 個の盤面も載っています。
 - このリポジトリで新しく示したのは、12 個より少なくはできないことです。12 個の盤面が無限の方眼でも唯一解であることの、手による証明も付けました。
 
 ### 用語
