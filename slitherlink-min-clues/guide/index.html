@@ -117,10 +117,10 @@ p{text-align:left}svg{max-width:100%;height:auto}table{display:block;overflow-x:
 <div class="eq">（新しい輪の本数）=（もとの数字）+（半直線が通る辺の本数）−（消した経路に含まれる辺の本数）</div>
 <p>すべてのヒントのマスで「半直線が通る辺の本数」と「消した経路に含まれる辺の本数」が等しければ、この新しい輪はすべてのヒントを満たします。もとの輪 <i class="v">C</i> とは異なる輪なので、そのような状況は答えの一意性に矛盾します。</p>
 
-<h3>2.2　マーク辺とギャップ</h3>
-<p>輪 <i class="v">C</i> を構成する辺のうち、少なくとも 1 つのヒントのマスの辺になっているものにマークを付けます。これらを<b>マーク辺</b>と呼び、その本数を <i class="v">f</i> とします。</p>
-<p>ここで <i class="v">f</i> ≥ 2 であることを確かめておきます。ヒントが 0 個であれば任意の輪が答えになるため、ヒントは 1 個以上あります。ヒントの数字は 1 か 2 なので、使われる辺が存在し <i class="v">f</i> ≥ 1 です。もし <i class="v">f</i> = 1 であれば、盤面上のヒントはその 1 本のマーク辺だけを使う 1 のヒント（1 個、またはその辺を両側からはさむ 2 個）に限られます。しかし、その 1 本の辺を含み、隣接するマスの残りの辺を通らない長方形の輪は、大きさを変えて何通りでも作れます。これは答えの一意性に反するため、<i class="v">f</i> ≥ 2 です。</p>
-<p>輪 <i class="v">C</i> から <i class="v">f</i> 本のマーク辺をすべて取り除くと、輪は <i class="v">f</i> 個のつながった部分に分かれます。これらを<b>ギャップ</b>と呼びます。マーク辺が 2 本連続して並んでいる箇所では、その間にある 1 個の格子点だけが 1 つのギャップになります。ギャップに含まれる辺は、どのヒントのマスの辺にもなっていません。</p>
+<h3>2.2　印付きの辺とギャップ</h3>
+<p>輪 <i class="v">C</i> を構成する辺のうち、少なくとも 1 つのヒントのマスの辺になっているものに印を付けます。これらを<b>印付きの辺</b>と呼び、その本数を <i class="v">f</i> とします。</p>
+<p>ここで <i class="v">f</i> ≥ 2 であることを確かめておきます。ヒントが 0 個であれば任意の輪が答えになるため、ヒントは 1 個以上あります。ヒントの数字は 1 か 2 なので、使われる辺が存在し <i class="v">f</i> ≥ 1 です。もし <i class="v">f</i> = 1 であれば、盤面上のヒントはその 1 本の印付きの辺だけを使う 1 のヒント（1 個、またはその辺を両側からはさむ 2 個）に限られます。しかし、その 1 本の辺を含み、隣接するマスの残りの辺を通らない長方形の輪は、大きさを変えて何通りでも作れます。これは答えの一意性に反するため、<i class="v">f</i> ≥ 2 です。</p>
+<p>輪 <i class="v">C</i> から <i class="v">f</i> 本の印付きの辺をすべて取り除くと、輪は <i class="v">f</i> 個のつながった部分に分かれます。これらを<b>ギャップ</b>と呼びます。印付きの辺が 2 本連続して並んでいる箇所では、その間にある 1 個の格子点だけが 1 つのギャップになります。ギャップに含まれる辺は、どのヒントのマスの辺にもなっていません。</p>
 
 <h2>3. 縦向きの半直線による評価</h2>
 <p>この節では、縦向きの半直線だけを用いて、横幅 <i class="v">w</i> とヒントの配置に関する不等式を導きます。</p>
@@ -135,7 +135,7 @@ p{text-align:left}svg{max-width:100%;height:auto}table{display:block;overflow-x:
 <ol>
   <li>その 2 のマスは輪 <i class="v">C</i> の外側にあり、使っている 2 辺は隣り合う縦の辺 1 本と横の辺 1 本である。</li>
   <li>縦向きの半直線が通るのは、使っていない残りの縦の辺 1 本だけであり、このマスの辺を通る縦向きの半直線はその 1 本だけである。</li>
-  <li>そのマスが使っている 2 辺が出会う格子点 <i class="v">v</i> は接点ではなく、2 本のマーク辺にはさまれた 1 点だけのギャップである。</li>
+  <li>そのマスが使っている 2 辺が出会う格子点 <i class="v">v</i> は接点ではなく、2 本の印付きの辺にはさまれた 1 点だけのギャップである。</li>
 </ol>
 </div>
 
@@ -156,14 +156,14 @@ p{text-align:left}svg{max-width:100%;height:auto}table{display:block;overflow-x:
   <li><i class="v">v</i> の真上には、使っている左の辺のもう一方の端があります。この点も <i class="v">C</i> の点なので、<i class="v">v</i> はその縦線でいちばん上の点ではありません。</li>
   <li>輪 <i class="v">C</i> は、使っている下の辺によって、<i class="v">v</i> のある縦線とその右隣の縦線の間を 1 回横切っています。輪は閉じているため、別の場所でもう 1 回この 2 本の縦線の間を横切って戻る必要があります。右隣の縦線では、半直線の出発点（<i class="v">v</i> と同じ高さの点）がいちばん上の点です。したがって、戻る場所は <i class="v">v</i> より下にあり、<i class="v">v</i> のある縦線上には <i class="v">v</i> より下にも <i class="v">C</i> の点が存在します。よって <i class="v">v</i> はいちばん下の点でもありません。</li>
 </ul>
-<p>以上より <i class="v">v</i> は接点ではありません。また、<i class="v">v</i> に接続する <i class="v">C</i> の 2 辺はどちらもこの 2 のマスの辺でありマークが付いているため、<i class="v">v</i> は 1 点だけのギャップです。（証明終わり）</p>
+<p>以上より <i class="v">v</i> は接点ではありません。また、<i class="v">v</i> に接続する <i class="v">C</i> の 2 辺はどちらもこの 2 のマスの辺であり印が付いているため、<i class="v">v</i> は 1 点だけのギャップです。（証明終わり）</p>
 
 <h3>3.2　接点のギャップへの割り当て</h3>
 <p>各接点から出る縦向きの半直線の様子に応じて、次の 3 つの規則により、一部の接点を 1 つのギャップに割り当てます。いずれの規則にも当てはまらない接点は割り当てません。</p>
 <ul>
   <li><b>規則 1</b>：半直線がどのヒントのマスの辺も通らないとき、その接点自身が含まれるギャップに割り当てます。</li>
   <li><b>規則 2</b>：半直線がどれかの 2 のヒントのマスの辺を通るとき、そのような 2 のヒントを 1 つ選び、【補題 2】で定まる 1 点だけのギャップ <i class="v">v</i> に割り当てます。</li>
-  <li><b>規則 3</b>：半直線がどの 2 のヒントの辺も通らず、ちょうど 1 つの 1 のヒント <i class="v">X</i> の辺だけを通り、かつ接点につながる <i class="v">X</i> の辺が <i class="v">C</i> のマーク辺であって他のヒントと共有されていないとき、そのマーク辺をはさんで反対側のギャップに割り当てます。</li>
+  <li><b>規則 3</b>：半直線がどの 2 のヒントの辺も通らず、ちょうど 1 つの 1 のヒント <i class="v">X</i> の辺だけを通り、かつ接点につながる <i class="v">X</i> の辺が <i class="v">C</i> の印付きの辺であって他のヒントと共有されていないとき、その印付きの辺をはさんで反対側のギャップに割り当てます。</li>
 </ul>
 
 <div class="box">
@@ -177,19 +177,19 @@ p{text-align:left}svg{max-width:100%;height:auto}table{display:block;overflow-x:
 <p>このとき <i class="v">S</i> は、ある 2 のヒント <i class="v">Y</i> が使っている隣り合う 2 辺の共有点 <i class="v">v</i> のみからなる 1 点のギャップです。</p>
 <ul>
   <li>【補題 2】より <i class="v">v</i> は接点ではないため、規則 1 で <i class="v">S</i> に割り当てられる接点はありません。</li>
-  <li><i class="v">v</i> につながる 2 本のマーク辺はどちらも 2 のヒント <i class="v">Y</i> の辺です。規則 3 は 1 のヒントだけが使っているマーク辺を越えて割り当てるため、規則 3 で <i class="v">S</i> に割り当てられる接点もありません。</li>
+  <li><i class="v">v</i> につながる 2 本の印付きの辺はどちらも 2 のヒント <i class="v">Y</i> の辺です。規則 3 は 1 のヒントだけが使っている印付きの辺を越えて割り当てるため、規則 3 で <i class="v">S</i> に割り当てられる接点もありません。</li>
   <li>この 2 辺を両方とも辺に持つマスは <i class="v">Y</i> だけです。【補題 2】より <i class="v">Y</i> に当たる縦向きの半直線は 1 本だけなので、規則 2 で <i class="v">S</i> に割り当てられる接点は <i class="v">P</i> のみです。</li>
 </ul>
 <p>よって、この場合に <i class="v">S</i> へ 2 個以上の接点が割り当てられることはありません。</p>
 
 <p><b>場合 2：<i class="v">S</i> に割り当てられた 2 個の接点 <i class="v">P</i>, <i class="v">Q</i> が、どちらも規則 1 または規則 3 による場合。</b></p>
-<p><i class="v">f</i> ≥ 2 より、ギャップ <i class="v">S</i> の両端につながるマーク辺は異なる 2 本です。規則 3 で割り当てられた接点については、その接点と <i class="v">S</i> の間にある 1 本のマーク辺も含めることにして、<i class="v">P</i> と <i class="v">Q</i> の間で <i class="v">S</i> を通る側の経路を消します。そして <i class="v">P</i>, <i class="v">Q</i> から出る 2 本の半直線と遠くの枠でつなぎ直し、新しい輪を作ります。</p>
-<p>なお、<i class="v">P</i> と <i class="v">Q</i> がともに規則 3 で割り当てられている場合、それぞれが越えるマーク辺は <i class="v">S</i> の両端の異なる 2 本です。同じ辺を越えて入る接点は、その辺のもう一方の端点 1 つだけだからです。1 のヒントは 1 本の辺しか使わないため、これら 2 本の辺は異なる 2 つの 1 のヒントに属します。また、残りの経路にも少なくとも 1 本の辺または異なる経路が残るため（2 本のマーク辺が <i class="v">S</i> と反対側で 1 点につながっていれば <i class="v">P</i> と <i class="v">Q</i> が同じ点になってしまいます）、これは <i class="v">C</i> とは異なる 1 本の輪になります。</p>
+<p><i class="v">f</i> ≥ 2 より、ギャップ <i class="v">S</i> の両端につながる印付きの辺は異なる 2 本です。規則 3 で割り当てられた接点については、その接点と <i class="v">S</i> の間にある 1 本の印付きの辺も含めることにして、<i class="v">P</i> と <i class="v">Q</i> の間で <i class="v">S</i> を通る側の経路を消します。そして <i class="v">P</i>, <i class="v">Q</i> から出る 2 本の半直線と遠くの枠でつなぎ直し、新しい輪を作ります。</p>
+<p>なお、<i class="v">P</i> と <i class="v">Q</i> がともに規則 3 で割り当てられている場合、それぞれが越える印付きの辺は <i class="v">S</i> の両端の異なる 2 本です。同じ辺を越えて入る接点は、その辺のもう一方の端点 1 つだけだからです。1 のヒントは 1 本の辺しか使わないため、これら 2 本の辺は異なる 2 つの 1 のヒントに属します。また、残りの経路にも少なくとも 1 本の辺または異なる経路が残るため（2 本の印付きの辺が <i class="v">S</i> と反対側で 1 点につながっていれば <i class="v">P</i> と <i class="v">Q</i> が同じ点になってしまいます）、これは <i class="v">C</i> とは異なる 1 本の輪になります。</p>
 <p>この新しい輪で各ヒントの数字がどう変わるかを調べます。</p>
 <ul>
-  <li>ギャップ <i class="v">S</i> の内部にある辺はマークが付いていないため、消してもどのヒントの数字も変わりません。</li>
+  <li>ギャップ <i class="v">S</i> の内部にある辺は印が付いていないため、消してもどのヒントの数字も変わりません。</li>
   <li>規則 1 の接点から出る半直線は、どのヒントの辺も通らないため、数字を変えません。</li>
-  <li>規則 3 の接点については、半直線がちょうど 1 つの 1 のヒント <i class="v">X</i> の辺を 1 本通り（+1）、同時に <i class="v">X</i> だけが使っているマーク辺 1 本が消えます（−1）。差し引き 0 であり、他のヒントの辺には影響しません。</li>
+  <li>規則 3 の接点については、半直線がちょうど 1 つの 1 のヒント <i class="v">X</i> の辺を 1 本通り（+1）、同時に <i class="v">X</i> だけが使っている印付きの辺 1 本が消えます（−1）。差し引き 0 であり、他のヒントの辺には影響しません。</li>
 </ul>
 <p>したがって、すべてのヒントの数字が変わらない別の輪ができてしまい、答えがただ 1 つであることに矛盾します。</p>
 <p>場合 1、場合 2 のいずれでも矛盾が生じるため、1 つのギャップに割り当てられる接点は 1 個以下です。（証明終わり）</p>
@@ -270,18 +270,18 @@ p{text-align:left}svg{max-width:100%;height:auto}table{display:block;overflow-x:
 <p>まず、左の壁の上にある輪 <i class="v">C</i> の辺は、すべてすぐ右側（輪の内側）のマスのヒントに使われていることを示します。左の壁の上にある <i class="v">C</i> の辺を 1 本選び、その辺を消します。その両端の点は、それぞれの横の方眼線上で <i class="v">C</i> が通るいちばん左の点です。そこで、その 2 点から真左へ水平な半直線を伸ばし、十分遠くの枠でつなぎます（図 7）。</p>
 <div class="fig"><svg viewBox="0 0 490 220" width="490" height="220"><rect x="120" y="150" width="40" height="40" class="in"/><rect x="120" y="110" width="40" height="40" class="in"/><rect x="120" y="70" width="40" height="40" class="in"/><rect x="120" y="30" width="40" height="40" class="in"/><rect x="160" y="150" width="40" height="40" class="in"/><rect x="160" y="110" width="40" height="40" class="in"/><rect x="160" y="70" width="40" height="40" class="in"/><rect x="160" y="30" width="40" height="40" class="in"/><rect x="200" y="150" width="40" height="40" class="in"/><rect x="200" y="110" width="40" height="40" class="in"/><rect x="200" y="70" width="40" height="40" class="in"/><rect x="200" y="30" width="40" height="40" class="in"/><line x1="40" y1="190" x2="280" y2="190" class="g"/><line x1="40" y1="150" x2="280" y2="150" class="g"/><line x1="40" y1="110" x2="280" y2="110" class="g"/><line x1="40" y1="70" x2="280" y2="70" class="g"/><line x1="40" y1="30" x2="280" y2="30" class="g"/><line x1="40" y1="190" x2="40" y2="30" class="g"/><line x1="80" y1="190" x2="80" y2="30" class="g"/><line x1="120" y1="190" x2="120" y2="30" class="g"/><line x1="160" y1="190" x2="160" y2="30" class="g"/><line x1="200" y1="190" x2="200" y2="30" class="g"/><line x1="240" y1="190" x2="240" y2="30" class="g"/><line x1="280" y1="190" x2="280" y2="30" class="g"/><path d="M120 190 L120 150" fill="none" class="lp"/><path d="M120 110 L120 30" fill="none" class="lp"/><path d="M120 150 L120 110" fill="none" class="cut"/><path d="M120 30 L240 30" fill="none" class="lp"/><path d="M120 190 L240 190" fill="none" class="lp"/><line x1="120" y1="150" x2="24.000000000000004" y2="150.0" stroke="#c0392b" stroke-width="2.4" stroke-dasharray="6 4"/><circle cx="120" cy="150" r="5.5" fill="#c0392b"/><line x1="120" y1="110" x2="24.000000000000004" y2="110.0" stroke="#c0392b" stroke-width="2.4" stroke-dasharray="6 4"/><circle cx="120" cy="110" r="5.5" fill="#c0392b"/><text x="292.0" y="70.0" class="t" fill="#222" text-anchor="start">壁の辺を 1 本消して、両端から</text><text x="292.0" y="88.0" class="t" fill="#222" text-anchor="start">左へ半直線を伸ばす。</text><text x="292.0" y="118.0" class="t" fill="#222" text-anchor="start">外側の列にヒントがなければ、</text><text x="292.0" y="136.0" class="t" fill="#222" text-anchor="start">消した辺を使うヒントが内側に</text><text x="292.0" y="154.0" class="t" fill="#222" text-anchor="start">ないと、これが別解になる。</text></svg></div>
 <div class="cap">図 7　左の壁の辺を 1 本消して、両端から左へ半直線を伸ばした別の輪</div>
-<p>こうしてできる図形は <i class="v">C</i> とは異なる 1 本の輪です。2 本の水平な半直線が通るのは左の壁より左側のマスの辺だけであり、そこにはヒントが 1 つもありません。したがって、この輪で数字が変わりうるのは消した辺を使っているヒントだけです。答えが一意であるから、消した辺を使っているヒントが必ず存在します。左の壁のすぐ外側にヒントはないため、すぐ右側（輪の内側）のマスにヒントがあり、その辺を使っています。よって、左の壁の上にある <i class="v">C</i> の辺はすべてマーク辺であり、使っているのは内側のマスのヒントだけです。</p>
+<p>こうしてできる図形は <i class="v">C</i> とは異なる 1 本の輪です。2 本の水平な半直線が通るのは左の壁より左側のマスの辺だけであり、そこにはヒントが 1 つもありません。したがって、この輪で数字が変わりうるのは消した辺を使っているヒントだけです。答えが一意であるから、消した辺を使っているヒントが必ず存在します。左の壁のすぐ外側にヒントはないため、すぐ右側（輪の内側）のマスにヒントがあり、その辺を使っています。よって、左の壁の上にある <i class="v">C</i> の辺はすべて印付きの辺であり、使っているのは内側のマスのヒントだけです。</p>
 
-<div class="fig"><svg viewBox="0 0 490 300" width="490" height="300"><rect x="120" y="190" width="40" height="40" class="in"/><rect x="120" y="150" width="40" height="40" class="in"/><rect x="120" y="110" width="40" height="40" class="in"/><rect x="120" y="70" width="40" height="40" class="in"/><rect x="160" y="190" width="40" height="40" class="in"/><rect x="160" y="150" width="40" height="40" class="in"/><rect x="160" y="110" width="40" height="40" class="in"/><rect x="160" y="70" width="40" height="40" class="in"/><rect x="200" y="190" width="40" height="40" class="in"/><rect x="200" y="150" width="40" height="40" class="in"/><rect x="200" y="110" width="40" height="40" class="in"/><rect x="200" y="70" width="40" height="40" class="in"/><rect x="80" y="230" width="40" height="40" class="ext"/><rect x="80" y="190" width="40" height="40" class="ext"/><rect x="80" y="150" width="40" height="40" class="ext"/><rect x="80" y="110" width="40" height="40" class="ext"/><rect x="80" y="70" width="40" height="40" class="ext"/><rect x="80" y="30" width="40" height="40" class="ext"/><rect x="120" y="190" width="40" height="40" class="clue"/><text x="140.0" y="216.0" text-anchor="middle" class="num">2</text><rect x="120" y="150" width="40" height="40" class="clue"/><text x="140.0" y="176.0" text-anchor="middle" class="num">1</text><line x1="40" y1="270" x2="280" y2="270" class="g"/><line x1="40" y1="230" x2="280" y2="230" class="g"/><line x1="40" y1="190" x2="280" y2="190" class="g"/><line x1="40" y1="150" x2="280" y2="150" class="g"/><line x1="40" y1="110" x2="280" y2="110" class="g"/><line x1="40" y1="70" x2="280" y2="70" class="g"/><line x1="40" y1="30" x2="280" y2="30" class="g"/><line x1="40" y1="270" x2="40" y2="30" class="g"/><line x1="80" y1="270" x2="80" y2="30" class="g"/><line x1="120" y1="270" x2="120" y2="30" class="g"/><line x1="160" y1="270" x2="160" y2="30" class="g"/><line x1="200" y1="270" x2="200" y2="30" class="g"/><line x1="240" y1="270" x2="240" y2="30" class="g"/><line x1="280" y1="270" x2="280" y2="30" class="g"/><path d="M120 230 L240 230 L240 70 L120 70 Z" fill="none" class="lp"/><circle cx="120" cy="190" r="6.5" fill="none" stroke="#1f6fb2" stroke-width="2.6"/><text x="48.0" y="46.000000000000014" class="t" fill="#777" text-anchor="start">外側の列</text><text x="292.0" y="86.00000000000001" class="t" fill="#222" text-anchor="start">左の壁（太い縦線）のすぐ外の列に</text><text x="292.0" y="103.99999999999999" class="t" fill="#222" text-anchor="start">ヒントがない場合、壁の辺は</text><text x="292.0" y="122.0" class="t" fill="#222" text-anchor="start">内側のマスのヒントが使っている。</text><text x="292.0" y="154.0" class="t" fill="#1f6fb2" text-anchor="start">青い丸：2 つのマーク辺に</text><text x="292.0" y="172.0" class="t" fill="#1f6fb2" text-anchor="start">はさまれた点。ここは使えない</text><text x="292.0" y="190.0" class="t" fill="#1f6fb2" text-anchor="start">ギャップになる。</text></svg></div>
-<div class="cap">図 8　左の壁。いちばん下の内側のマスが 2、その上が 1 の例。2 本のマーク辺にはさまれた点（青い丸）が、どの接点も割り当てられないギャップになります。壁の外の列は灰色で示しています。</div>
+<div class="fig"><svg viewBox="0 0 490 300" width="490" height="300"><rect x="120" y="190" width="40" height="40" class="in"/><rect x="120" y="150" width="40" height="40" class="in"/><rect x="120" y="110" width="40" height="40" class="in"/><rect x="120" y="70" width="40" height="40" class="in"/><rect x="160" y="190" width="40" height="40" class="in"/><rect x="160" y="150" width="40" height="40" class="in"/><rect x="160" y="110" width="40" height="40" class="in"/><rect x="160" y="70" width="40" height="40" class="in"/><rect x="200" y="190" width="40" height="40" class="in"/><rect x="200" y="150" width="40" height="40" class="in"/><rect x="200" y="110" width="40" height="40" class="in"/><rect x="200" y="70" width="40" height="40" class="in"/><rect x="80" y="230" width="40" height="40" class="ext"/><rect x="80" y="190" width="40" height="40" class="ext"/><rect x="80" y="150" width="40" height="40" class="ext"/><rect x="80" y="110" width="40" height="40" class="ext"/><rect x="80" y="70" width="40" height="40" class="ext"/><rect x="80" y="30" width="40" height="40" class="ext"/><rect x="120" y="190" width="40" height="40" class="clue"/><text x="140.0" y="216.0" text-anchor="middle" class="num">2</text><rect x="120" y="150" width="40" height="40" class="clue"/><text x="140.0" y="176.0" text-anchor="middle" class="num">1</text><line x1="40" y1="270" x2="280" y2="270" class="g"/><line x1="40" y1="230" x2="280" y2="230" class="g"/><line x1="40" y1="190" x2="280" y2="190" class="g"/><line x1="40" y1="150" x2="280" y2="150" class="g"/><line x1="40" y1="110" x2="280" y2="110" class="g"/><line x1="40" y1="70" x2="280" y2="70" class="g"/><line x1="40" y1="30" x2="280" y2="30" class="g"/><line x1="40" y1="270" x2="40" y2="30" class="g"/><line x1="80" y1="270" x2="80" y2="30" class="g"/><line x1="120" y1="270" x2="120" y2="30" class="g"/><line x1="160" y1="270" x2="160" y2="30" class="g"/><line x1="200" y1="270" x2="200" y2="30" class="g"/><line x1="240" y1="270" x2="240" y2="30" class="g"/><line x1="280" y1="270" x2="280" y2="30" class="g"/><path d="M120 230 L240 230 L240 70 L120 70 Z" fill="none" class="lp"/><circle cx="120" cy="190" r="6.5" fill="none" stroke="#1f6fb2" stroke-width="2.6"/><text x="48.0" y="46.000000000000014" class="t" fill="#777" text-anchor="start">外側の列</text><text x="292.0" y="86.00000000000001" class="t" fill="#222" text-anchor="start">左の壁（太い縦線）のすぐ外の列に</text><text x="292.0" y="103.99999999999999" class="t" fill="#222" text-anchor="start">ヒントがない場合、壁の辺は</text><text x="292.0" y="122.0" class="t" fill="#222" text-anchor="start">内側のマスのヒントが使っている。</text><text x="292.0" y="154.0" class="t" fill="#1f6fb2" text-anchor="start">青い丸：2 つの印付きの辺に</text><text x="292.0" y="172.0" class="t" fill="#1f6fb2" text-anchor="start">はさまれた点。ここは使えない</text><text x="292.0" y="190.0" class="t" fill="#1f6fb2" text-anchor="start">ギャップになる。</text></svg></div>
+<div class="cap">図 8　左の壁。いちばん下の内側のマスが 2、その上が 1 の例。2 本の印付きの辺にはさまれた点（青い丸）が、どの接点も割り当てられないギャップになります。壁の外の列は灰色で示しています。</div>
 
 <p>次に、左の壁の上で <i class="v">C</i> が通る点のうち、いちばん下の点に注目します（図 8）。この点から左へも下へも進めないため、輪 <i class="v">C</i> はこの点から上向きと右向きに進みます。上向きに進む 1 本目の壁の辺を <i class="v">e</i><sub>1</sub> とします。上で示したとおり、<i class="v">e</i><sub>1</sub> のすぐ右側の内側のマスにはヒントがあり、このマスは左の辺（<i class="v">e</i><sub>1</sub>）と下の辺の 2 本をすでに使っています。ヒントは 1 か 2 なので、このマスの数字は 2 です。</p>
-<p>この 2 のマスは上の辺を使えません（使うと 3 本になります）。そのため、<i class="v">e</i><sub>1</sub> の上端の点 <i class="v">u</i>（図 8 の青い丸）から、輪は右へ曲がれず、左へも出られないので、まっすぐ上へ進むしかありません。こうして <i class="v">u</i> から上へ伸びる 2 本目の壁の辺 <i class="v">e</i><sub>2</sub> が存在し、これもすぐ右側の内側のマスのヒントによってマークが付いています。</p>
-<p>したがって、2 本のマーク辺 <i class="v">e</i><sub>1</sub> と <i class="v">e</i><sub>2</sub> にはさまれた点 <i class="v">u</i> は、1 点だけのギャップです。このギャップ <i class="v">u</i> には、次の理由からどの接点も割り当てられません。</p>
+<p>この 2 のマスは上の辺を使えません（使うと 3 本になります）。そのため、<i class="v">e</i><sub>1</sub> の上端の点 <i class="v">u</i>（図 8 の青い丸）から、輪は右へ曲がれず、左へも出られないので、まっすぐ上へ進むしかありません。こうして <i class="v">u</i> から上へ伸びる 2 本目の壁の辺 <i class="v">e</i><sub>2</sub> が存在し、これもすぐ右側の内側のマスのヒントによって印が付いています。</p>
+<p>したがって、2 本の印付きの辺 <i class="v">e</i><sub>1</sub> と <i class="v">e</i><sub>2</sub> にはさまれた点 <i class="v">u</i> は、1 点だけのギャップです。このギャップ <i class="v">u</i> には、次の理由からどの接点も割り当てられません。</p>
 <ul>
   <li><i class="v">u</i> の真下と真上にはそれぞれ <i class="v">e</i><sub>1</sub> の下端と <i class="v">e</i><sub>2</sub> の上端があり、どちらも <i class="v">C</i> の点です。よって <i class="v">u</i> は接点ではなく、規則 1 では割り当てられません。</li>
   <li>規則 2 で割り当てられるギャップは 1 つの 2 のマスの隣り合う 2 辺（角）の共有点ですが、<i class="v">e</i><sub>1</sub> と <i class="v">e</i><sub>2</sub> は一直線に並んでいます。よって規則 2 では割り当てられません。</li>
-  <li>規則 3 で割り当てられるには、<i class="v">u</i> につながるマーク辺を使っているヒントに縦向きの半直線が当たる必要があります。しかし <i class="v">e</i><sub>1</sub>, <i class="v">e</i><sub>2</sub> を使っているヒントはどちらも輪 <i class="v">C</i> の内側のマスであり、半直線は輪の外側しか通らないため、それらの辺を通りません。よって規則 3 でも割り当てられません。</li>
+  <li>規則 3 で割り当てられるには、<i class="v">u</i> につながる印付きの辺を使っているヒントに縦向きの半直線が当たる必要があります。しかし <i class="v">e</i><sub>1</sub>, <i class="v">e</i><sub>2</sub> を使っているヒントはどちらも輪 <i class="v">C</i> の内側のマスであり、半直線は輪の外側しか通らないため、それらの辺を通りません。よって規則 3 でも割り当てられません。</li>
 </ul>
 <p>以上より、場合 2 では「どの接点も割り当てられないギャップ」が 1 つ見つかりました。</p>
 
@@ -301,7 +301,7 @@ p{text-align:left}svg{max-width:100%;height:auto}table{display:block;overflow-x:
   <li><i class="v">A</i><sup>∗</sup>：上下ペアの上側マスの個数（3.3 節で定義したもの）</li>
   <li><i class="v">d</i><sub>縦</sub>：2 つのヒントのマスの両方から使われている（共有されている）縦の辺の本数</li>
 </ul>
-<p>マーク辺の総数 <i class="v">f</i> は入れ替えても変わりません。(1) 式と (2) 式の両辺を足し合わせると、次を得ます。</p>
+<p>印付きの辺の総数 <i class="v">f</i> は入れ替えても変わりません。(1) 式と (2) 式の両辺を足し合わせると、次を得ます。</p>
 <div class="eq">2 ( <i class="v">w</i> + <i class="v">h</i> ) + 8 ≤ 2<i class="v">f</i> + 2 ( <i class="v">d</i><sub>横</sub> + <i class="v">d</i><sub>縦</sub> ) + ( <i class="v">B</i> + <i class="v">A</i><sup>∗</sup> ) + ( <i class="v">B</i><sup>∗</sup> + <i class="v">A</i> )</div>
 <p>右辺の 3 つのまとまりを整理します。</p>
 <table>
