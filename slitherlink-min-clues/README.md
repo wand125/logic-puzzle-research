@@ -131,7 +131,7 @@ cargo build --release
 
 ## 経緯と謝辞
 
-- fff さんには、証明のレビューとアドバイスをいただきました（輪を囲む長方形の横の長さと縦の長さの和に着目する点など）。
+- fff さんには、証明のレビューとアドバイスをいただきました。
 - 部分 2 の証明の骨組みと Lean による形式化は、OpenAI の Codex との対話で得ました。部分 1 の証明も同様です。
 - 探索プログラムと資料は、Anthropic の Claude との対話で作りました。
 - SAT ソルバーによるスリザーリンクの答えの列挙には、semiexp 氏の [cspuz_core](https://github.com/semiexp/cspuz_core) を使っています。
