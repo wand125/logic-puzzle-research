@@ -1,6 +1,6 @@
 # 1 と 2 だけのスリザーリンクの最小ヒント数は 12
 
-**English summary.** Consider Slitherlink on the infinite square grid where every clue is 1 or 2. We show that a puzzle whose solution is unique needs at least 12 clues. That 12 is attained was already known: the 12-clue puzzle used here was found by fff (@fff_puzzle), and is recorded, together with the problem, on a Scrapbox page of records collected by Nishinanntoka; see below. The proof has three parts: a hand proof that a 12-clue puzzle is unique, a Lean 4 proof that 11 or fewer clues force the loop into a bounding box with shorter side at most 8 and width + height at most 17, and an exhaustive computer search over all such loops. The Lean part is machine-checked. The search programs are not formally verified; their sources and logs are in this repository. This result has not been peer reviewed.
+**English summary.** Consider Slitherlink on the infinite square grid where every clue is 1 or 2. We show that a puzzle whose solution is unique needs at least 12 clues. That 12 is attained was already known: the 12-clue puzzle used here was found by fff, and is recorded, together with the problem, on a Scrapbox page of records collected by Nishinanntoka; see below. The proof has three parts: a hand proof that a 12-clue puzzle is unique, a Lean 4 proof that 11 or fewer clues force the loop into a bounding box with shorter side at most 8 and width + height at most 17, and an exhaustive computer search over all such loops. The Lean part is machine-checked. The search programs are not formally verified; their sources and logs are in this repository. This result has not been peer reviewed.
 
 公開ページ：<https://wand125.github.io/logic-puzzle-research/slitherlink-min-clues/>
 
@@ -21,7 +21,7 @@
 ### 問題の出典と、上界の先行研究
 
 - この問題は、[Nishinanntoka](https://note.com/nishinanntoka) さんの「にしなん記録室」のページ「[スリザーリンク](https://scrapbox.io/nishinanntoka/%E3%82%B9%E3%83%AA%E3%82%B6%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%AF)」に、課題として載っています。にしなん記録室は、いろいろな人が出した記録を集めている場所です。課題は「出来るだけ少ないヒントで、1 と 2 しか使わず、サイズを無制限に拡大しても唯一解問題になるようにする」というものです。
-- 上界の 12 個は、fff さん（[@fff_puzzle](https://twitter.com/fff_puzzle)）が見つけたものです。上の盤面がその作品で、記録室には [12 個](http://pzv.jp/p.html?slither/11/11/zybk121cl6bl212bkbzw)として載っています。同じページには、34 個と 19 個の盤面も載っています。
+- 上界の 12 個は、fff さん（[X](https://x.com/puzzlerfff)、[GitHub](https://github.com/fffpuzzle)、[logicpuzzle.app](https://logicpuzzle.app/member/fff)）が見つけたものです。上の盤面がその作品で、記録室には [12 個](http://pzv.jp/p.html?slither/11/11/zybk121cl6bl212bkbzw)として載っています。同じページには、34 個と 19 個の盤面も載っています。
 - このリポジトリで新しく示したのは、12 個より少なくはできないことです。12 個の盤面が無限の方眼でも唯一解であることの、手による証明も付けました。
 
 ### 用語

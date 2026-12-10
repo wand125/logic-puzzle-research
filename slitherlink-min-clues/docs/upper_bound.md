@@ -1,6 +1,6 @@
 # 12 ヒントの盤面が唯一解であることの証明
 
-次の盤面（ヒント 12 個）は、無限に広い方眼でも答えがただ 1 つに決まります。答えは中央の 3×3 の正方形の輪です。 この盤面は fff さん（@fff_puzzle）が見つけたものです（[ぱずぷれで開く](http://pzv.jp/p.html?slither/11/11/zybk121cl6bl212bkbzw)。出典は、[Nishinanntoka](https://note.com/nishinanntoka) さんの「にしなん記録室」の「[スリザーリンク](https://scrapbox.io/nishinanntoka/%E3%82%B9%E3%83%AA%E3%82%B6%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%AF)」）。
+次の盤面（ヒント 12 個）は、無限に広い方眼でも答えがただ 1 つに決まります。答えは中央の 3×3 の正方形の輪です。 この盤面は fff さんが見つけたものです（[ぱずぷれで開く](http://pzv.jp/p.html?slither/11/11/zybk121cl6bl212bkbzw)。出典は、[Nishinanntoka](https://note.com/nishinanntoka) さんの「にしなん記録室」の「[スリザーリンク](https://scrapbox.io/nishinanntoka/%E3%82%B9%E3%83%AA%E3%82%B6%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%AF)」）。
 
 ```
 . . . 1 .
