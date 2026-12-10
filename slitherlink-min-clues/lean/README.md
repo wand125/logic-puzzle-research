@@ -55,7 +55,7 @@ theorem width_eight_cases {P : Puzzle} {C : Cycle} (hu : UniqueSolution P C)
 | ギャップへの割り当ては半直線ごとに異なる | `slot_injective`（[SumBound/Slots.lean](SumBound/Slots.lean)） |
 | 割り当てられなかった接点を 1 のヒントに請求する | `hard_root`、`axis_count`（[SumBound/Count.lean](SumBound/Count.lean)） |
 | 左右の壁が 1 つずつ節約する | `Wall.outer_coupon`、`Wall.marked_wall`（[SumBound/Walls.lean](SumBound/Walls.lean)）、`Wall.missing_slot`、`axis_with_walls`（[SumBound/WallCount.lean](SumBound/WallCount.lean)） |
-| 2 のヒントだけの盤面には、しま模様の別解がある | `Stripes.must_have_one`（[SumBound/Stripes.lean](SumBound/Stripes.lean)） |
+| 2 のヒントだけの盤面には、ストライプ模様の別解がある | `Stripes.must_have_one`（[SumBound/Stripes.lean](SumBound/Stripes.lean)） |
 | 縦と横を入れ替えて足す | `soft_swap`（[SumBound/Orientation.lean](SumBound/Orientation.lean)）、`roots_pairs`、`sum_bound_ones`（[SumBound.lean](SumBound.lean)） |
 
 ## 確かめ方
