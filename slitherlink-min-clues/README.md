@@ -117,7 +117,7 @@ cargo build --release
 
 12 ヒントの盤面を有限の盤で確かめるには、`python3 ub.py` を実行します（5×5 から 41×41 までの盤で答えの数を数えます）。
 
-## 確かさについて
+## 証明の信頼性
 
 - **部分 1** は短い場合分けで、手で追えます。
 - **部分 2** は Lean 4 で検証済みです。`sorry` はなく、依存する公理は標準の 3 つ（`propext`、`Classical.choice`、`Quot.sound`）だけです。定理の意味は [lean/Cutoff/Model.lean](lean/Cutoff/Model.lean) の定義で決まります。
