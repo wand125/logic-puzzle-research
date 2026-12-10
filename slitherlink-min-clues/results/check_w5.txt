@@ -1,0 +1,1 @@
+CHECK lines 663 distinct 371 (area>0) not-unique-even-with-all 300 more-than-11 71 FOUND 0

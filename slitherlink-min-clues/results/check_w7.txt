@@ -1,0 +1,1 @@
+CHECK lines 0 distinct 0 (area>0) not-unique-even-with-all 0 more-than-11 0 FOUND 0

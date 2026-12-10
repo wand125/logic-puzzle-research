@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>1 と 2 だけのスリザーリンク：縦と横の和の上限</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  body { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 10.6pt; line-height: 1.75; color: #1a1a1a; }
+  h1 { font-family: "Hiragino Sans", sans-serif; font-size: 18pt; line-height: 1.35; margin: 0 0 4pt; }
+  h2 { font-family: "Hiragino Sans", sans-serif; font-size: 13pt; margin: 20pt 0 6pt; padding-bottom: 3pt; border-bottom: 1.5px solid #333; break-after: avoid; }
+  h3 { font-family: "Hiragino Sans", sans-serif; font-size: 11pt; margin: 13pt 0 3pt; break-after: avoid; }
+  p { margin: 5pt 0; text-align: justify; }
+  .lead { color: #444; font-size: 10pt; }
+  .box { border: 1.5px solid #333; padding: 8pt 12pt; margin: 10pt 0; break-inside: avoid; background: #fafafa; }
+  .box b.t { font-family: "Hiragino Sans", sans-serif; }
+  .note { border-left: 4px solid #999; padding: 3pt 10pt; margin: 8pt 0; color: #333; font-size: 10pt; break-inside: avoid; }
+  .fig { text-align: center; margin: 8pt 0 4pt; break-inside: avoid; }
+  .cap { font-family: "Hiragino Sans", sans-serif; font-size: 9pt; color: #444; text-align: center; margin-bottom: 8pt; }
+  .eq { text-align: center; font-size: 12pt; margin: 8pt 0; font-family: "Times New Roman", "Hiragino Mincho ProN", serif; }
+  table { border-collapse: collapse; margin: 8pt auto; font-size: 10pt; break-inside: avoid; }
+  th, td { border: 1px solid #888; padding: 3pt 9pt; text-align: center; }
+  th { background: #eee; font-family: "Hiragino Sans", sans-serif; font-weight: 600; }
+  td.l { text-align: left; }
+  ol, ul { margin: 4pt 0 4pt 0; padding-left: 20pt; }
+  li { margin: 2pt 0; }
+  svg .g { stroke: #ccc; stroke-width: 1; }
+  svg .lp { stroke: #111; stroke-width: 3.2; stroke-linecap: round; }
+  svg .cut { stroke: #aaa; stroke-width: 2.2; stroke-dasharray: 3 5; }
+  svg .in { fill: #e9f1fb; }
+  svg .clue { fill: #fff3c4; stroke: #c9a400; stroke-width: 1; }
+  svg .ext { fill: #f3f3f3; }
+  svg .t { font-family: "Hiragino Sans", sans-serif; font-size: 11px; }
+  svg .num { font-family: "Hiragino Sans", sans-serif; font-size: 17px; font-weight: 600; }
+  i.v { font-family: "Times New Roman", serif; font-style: italic; font-size: 11.5pt; }
+</style>
+<style>h1{font-size:16pt}</style>
+</head>
+<body>
+<h1>1 と 2 だけのスリザーリンクにおける輪の大きさの上限（縦と横の和の評価）</h1>
+<p class="lead">スリザーリンクの解説と数学の証明の中間として読めるガイド　／　2026 年 12 月 10 日</p>
+
+<h2>1. 問題設定と示すべきこと</h2>
+<p>スリザーリンクは、方眼の格子点を線で結んで 1 本の閉じた輪を作るパズルです。マスに書かれた数字は、そのマスの 4 辺のうち輪が通る辺の本数を表します。数字の書かれていないマスには制限がありません。</p>
+<p>ここでは、次の 3 つの条件を満たす盤面を考えます。</p>
+<ul>
+  <li>盤面に書かれたヒントの数字は 1 と 2 だけです。</li>
+  <li>盤面は上下左右にいくらでも広い（無限の方眼）ものとします。</li>
+  <li>この盤面で条件を満たす輪（答えの輪）は、ただ 1 つに決まります。</li>
+</ul>
+<p>この条件を満たす盤面のうち、ヒントの個数がいちばん少ないものを知りたいと考えます。現在、ヒントが 12 個の盤面が知られています（図 1）。ヒントが 11 個以下で作れるかどうかを調べるには、答えの輪の大きさにあらかじめ上限を付けておく必要があります。</p>
+<div class="fig"><svg viewBox="0 0 278 278" width="278" height="278"><line x1="20" y1="20" x2="258" y2="20" class="g"/><line x1="20" y1="54" x2="258" y2="54" class="g"/><line x1="20" y1="88" x2="258" y2="88" class="g"/><line x1="20" y1="122" x2="258" y2="122" class="g"/><line x1="20" y1="156" x2="258" y2="156" class="g"/><line x1="20" y1="190" x2="258" y2="190" class="g"/><line x1="20" y1="224" x2="258" y2="224" class="g"/><line x1="20" y1="258" x2="258" y2="258" class="g"/><line x1="20" y1="20" x2="20" y2="258" class="g"/><line x1="54" y1="20" x2="54" y2="258" class="g"/><line x1="88" y1="20" x2="88" y2="258" class="g"/><line x1="122" y1="20" x2="122" y2="258" class="g"/><line x1="156" y1="20" x2="156" y2="258" class="g"/><line x1="190" y1="20" x2="190" y2="258" class="g"/><line x1="224" y1="20" x2="224" y2="258" class="g"/><line x1="258" y1="20" x2="258" y2="258" class="g"/><rect x="88" y="88" width="102" height="102" fill="none" class="lp"/><text x="105.0" y="111.0" text-anchor="middle" class="num">2</text><text x="173.0" y="111.0" text-anchor="middle" class="num">2</text><text x="105.0" y="179.0" text-anchor="middle" class="num">2</text><text x="173.0" y="179.0" text-anchor="middle" class="num">2</text><text x="139.0" y="111.0" text-anchor="middle" class="num">1</text><text x="105.0" y="145.0" text-anchor="middle" class="num">1</text><text x="173.0" y="145.0" text-anchor="middle" class="num">1</text><text x="139.0" y="179.0" text-anchor="middle" class="num">1</text><text x="173.0" y="77.0" text-anchor="middle" class="num">1</text><text x="71.0" y="111.0" text-anchor="middle" class="num">1</text><text x="207.0" y="179.0" text-anchor="middle" class="num">1</text><text x="105.0" y="213.0" text-anchor="middle" class="num">1</text></svg></div>
+<div class="cap">図 1　ヒント 12 個の盤面。答えは 3×3 の正方形の輪であり、盤面をどれだけ広げても答えはこれだけです。</div>
+
+<p>縦幅と横幅を別々に抑えることもできますが（ヒントが <i class="v">n</i> 個ならそれぞれ 7<i class="v">n</i>/6 − 1 以下）、縦と横の和で抑えるほうが強い制限が得られます。この資料で示すべきことは、次の定理です。</p>
+
+<div class="box">
+<b class="t">定理（示すべきこと）</b>
+<p>ヒントが <i class="v">n</i> 個（数字は 1 と 2 だけ）であり、無限に広い方眼でも答えの輪がただ 1 つに決まるとします。答えの輪をちょうど囲む長方形の横幅を <i class="v">w</i> マス、縦幅を <i class="v">h</i> マスとし、1 のヒントの個数を <i class="v">n</i><sub>1</sub> とします。このとき、次の不等式が成り立ちます。</p>
+<div class="eq">2 ( <i class="v">w</i> + <i class="v">h</i> ) + 8 + <i class="v">n</i><sub>1</sub> ≤ 4<i class="v">n</i></div>
+<p>また、1 のヒントは必ず 1 個以上あります（<i class="v">n</i><sub>1</sub> ≥ 1）。したがって、次が従います。</p>
+<div class="eq"><i class="v">w</i> + <i class="v">h</i> ≤ 2<i class="v">n</i> − 5</div>
+<p>とくに <i class="v">n</i> ≤ 11 のときは <i class="v">w</i> + <i class="v">h</i> ≤ 17 であり、縦と横の短いほうの辺は 8 以下です。</p>
+</div>
+
+<table>
+<tr><th>ヒントの数 <i class="v">n</i></th><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
+<tr><th>縦 + 横の上限（2<i class="v">n</i> − 5）</th><td>11</td><td>13</td><td>15</td><td>17</td><td>19</td><td>21</td></tr>
+<tr><th>短いほうの辺の上限</th><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+</table>
+
+<p>この不等式は、1 のヒントが多いほど輪が小さくなることも表しています。<i class="v">n</i> = 11 のときの関係は次のとおりです。</p>
+<table>
+<tr><th>1 のヒントの数 <i class="v">n</i><sub>1</sub></th><td>1〜2</td><td>3〜4</td><td>5〜6</td><td>7〜8</td><td>9〜10</td><td>11</td></tr>
+<tr><th>縦 + 横の上限</th><td>17</td><td>16</td><td>15</td><td>14</td><td>13</td><td>12</td></tr>
+</table>
+
+<div class="note">この証明の骨組みは GPT 系のモデル（Codex）に相談して得たものであり、Claude が各段を確認しました。また、この定理は定理証明支援系 Lean 4 によって機械的に検証済みです（「sorry」は使用しておらず、公理は標準の 3 つのみです）。この資料の証明は、Lean 4 で検証された証明と同じ数え方に沿っています。</div>
+
+<h2>2. 定義と準備</h2>
+<p>ただ 1 つに決まる答えの輪を <i class="v">C</i> と書きます。輪 <i class="v">C</i> は盤面を「内側」と「外側」の 2 つの領域に分けます。また、輪 <i class="v">C</i> は少なくとも 1 マス以上を囲むため、<i class="v">w</i> ≥ 1 かつ <i class="v">h</i> ≥ 1 です。</p>
+<p>答えがただ 1 つに決まるという条件は、次のように言い換えられます。<i class="v">C</i> とは異なる輪をどのように作っても、その輪では数字と通る辺の本数が合わなくなるヒントが少なくとも 1 つ存在します。以下では、輪 <i class="v">C</i> の一部を書き換えて別の輪を作るための道具を定義します。</p>
+
+<h3>2.1　接点・半直線・別の輪</h3>
+<p>輪 <i class="v">C</i> をちょうど囲む長方形の横幅は <i class="v">w</i> マスです。したがって、<i class="v">C</i> が通る格子点を含む縦の方眼線は、左端から右端まで全部で <i class="v">w</i> + 1 本あります。</p>
+<p>これら <i class="v">w</i> + 1 本の縦の方眼線のそれぞれについて、その線上で <i class="v">C</i> が通る格子点のうち<b>いちばん上の点</b>と<b>いちばん下の点</b>を、それぞれ<b>接点</b>と呼びます（図 2）。</p>
+<div class="fig"><svg viewBox="0 0 400 308" width="400" height="308"><rect x="104" y="86" width="34" height="34" class="in"/><rect x="206" y="154" width="34" height="34" class="in"/><rect x="138" y="120" width="34" height="34" class="in"/><rect x="104" y="154" width="34" height="34" class="in"/><rect x="104" y="120" width="34" height="34" class="in"/><rect x="70" y="154" width="34" height="34" class="in"/><rect x="172" y="154" width="34" height="34" class="in"/><rect x="138" y="86" width="34" height="34" class="in"/><rect x="172" y="188" width="34" height="34" class="in"/><rect x="138" y="154" width="34" height="34" class="in"/><rect x="70" y="120" width="34" height="34" class="in"/><rect x="138" y="188" width="34" height="34" class="in"/><rect x="172" y="120" width="34" height="34" class="in"/><line x1="36" y1="52" x2="274" y2="52" class="g"/><line x1="36" y1="86" x2="274" y2="86" class="g"/><line x1="36" y1="120" x2="274" y2="120" class="g"/><line x1="36" y1="154" x2="274" y2="154" class="g"/><line x1="36" y1="188" x2="274" y2="188" class="g"/><line x1="36" y1="222" x2="274" y2="222" class="g"/><line x1="36" y1="256" x2="274" y2="256" class="g"/><line x1="36" y1="52" x2="36" y2="256" class="g"/><line x1="70" y1="52" x2="70" y2="256" class="g"/><line x1="104" y1="52" x2="104" y2="256" class="g"/><line x1="138" y1="52" x2="138" y2="256" class="g"/><line x1="172" y1="52" x2="172" y2="256" class="g"/><line x1="206" y1="52" x2="206" y2="256" class="g"/><line x1="240" y1="52" x2="240" y2="256" class="g"/><line x1="274" y1="52" x2="274" y2="256" class="g"/><line x1="70" y1="188" x2="104" y2="188" class="lp"/><line x1="138" y1="188" x2="138" y2="222" class="lp"/><line x1="172" y1="86" x2="172" y2="120" class="lp"/><line x1="206" y1="120" x2="206" y2="154" class="lp"/><line x1="70" y1="120" x2="104" y2="120" class="lp"/><line x1="70" y1="120" x2="70" y2="154" class="lp"/><line x1="104" y1="188" x2="138" y2="188" class="lp"/><line x1="172" y1="120" x2="206" y2="120" class="lp"/><line x1="206" y1="188" x2="240" y2="188" class="lp"/><line x1="104" y1="86" x2="138" y2="86" class="lp"/><line x1="206" y1="188" x2="206" y2="222" class="lp"/><line x1="240" y1="154" x2="240" y2="188" class="lp"/><line x1="70" y1="154" x2="70" y2="188" class="lp"/><line x1="206" y1="154" x2="240" y2="154" class="lp"/><line x1="104" y1="86" x2="104" y2="120" class="lp"/><line x1="138" y1="222" x2="172" y2="222" class="lp"/><line x1="138" y1="86" x2="172" y2="86" class="lp"/><line x1="172" y1="222" x2="206" y2="222" class="lp"/><line x1="70" y1="120" x2="70" y2="21.400000000000006" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/><circle cx="70" cy="120" r="5" fill="#c0392b"/><line x1="104" y1="86" x2="104" y2="21.400000000000006" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/><circle cx="104" cy="86" r="5" fill="#c0392b"/><line x1="138" y1="86" x2="138" y2="21.400000000000006" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/><circle cx="138" cy="86" r="5" fill="#c0392b"/><line x1="172" y1="86" x2="172" y2="21.400000000000006" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/><circle cx="172" cy="86" r="5" fill="#c0392b"/><line x1="206" y1="120" x2="206" y2="21.400000000000006" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/><circle cx="206" cy="120" r="5" fill="#c0392b"/><line x1="240" y1="154" x2="240" y2="21.400000000000006" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/><circle cx="240" cy="154" r="5" fill="#c0392b"/><line x1="70" y1="188" x2="70" y2="286.6" stroke="#1f6fb2" stroke-width="2" stroke-dasharray="5 4"/><circle cx="70" cy="188" r="5" fill="#1f6fb2"/><line x1="104" y1="188" x2="104" y2="286.6" stroke="#1f6fb2" stroke-width="2" stroke-dasharray="5 4"/><circle cx="104" cy="188" r="5" fill="#1f6fb2"/><line x1="138" y1="222" x2="138" y2="286.6" stroke="#1f6fb2" stroke-width="2" stroke-dasharray="5 4"/><circle cx="138" cy="222" r="5" fill="#1f6fb2"/><line x1="172" y1="222" x2="172" y2="286.6" stroke="#1f6fb2" stroke-width="2" stroke-dasharray="5 4"/><circle cx="172" cy="222" r="5" fill="#1f6fb2"/><line x1="206" y1="222" x2="206" y2="286.6" stroke="#1f6fb2" stroke-width="2" stroke-dasharray="5 4"/><circle cx="206" cy="222" r="5" fill="#1f6fb2"/><line x1="240" y1="188" x2="240" y2="286.6" stroke="#1f6fb2" stroke-width="2" stroke-dasharray="5 4"/><circle cx="240" cy="188" r="5" fill="#1f6fb2"/><text x="254" y="41.8" class="t" fill="#c0392b">上への半直線</text><text x="254" y="273.0" class="t" fill="#1f6fb2">下への半直線</text></svg></div>
+<div class="cap">図 2　輪の例と、縦の方眼線ごとの接点（いちばん上の点が赤、いちばん下の点が青）および半直線</div>
+
+<div class="box">
+<b class="t">【補題 1】（接点の個数）</b>
+<p>どの縦の方眼線においても、いちばん上の接点といちばん下の接点は異なる点です。したがって、接点の総数を <i class="v">m</i> とすると次が成り立ちます。</p>
+<div class="eq"><i class="v">m</i> = 2 ( <i class="v">w</i> + 1 )</div>
+</div>
+
+<p>【補題 1 の証明】</p>
+<p>縦の方眼線を、両端の線と途中の線に分けて考えます。</p>
+<ul>
+  <li>いちばん左の縦の方眼線では、その線より左側に輪の辺がありません。線上の輪の点からは 2 本の辺が出ますが、左へは進めず、右へ 2 本進むこともできないため、少なくとも 1 本は縦の辺です。よって輪はその縦線に沿って少なくとも 1 辺進み、2 個以上の点を通ります。いちばん右の縦の方眼線でも同様です。</li>
+  <li>途中の縦の方眼線では、その線の左側にも右側にも輪の辺があります。輪は閉じた 1 本の線なので、左側から右側へ渡り、別の場所でもう一度左側へ戻る必要があります。渡るたびにその線上の異なる点を通るため、2 個以上の点を通ります。</li>
+</ul>
+<p>以上より、どの縦の方眼線にも 2 個の異なる接点があります。縦の方眼線は <i class="v">w</i> + 1 本なので、接点の総数は <i class="v">m</i> = 2(<i class="v">w</i> + 1) です。（証明終わり）</p>
+
+<p>次に、各接点から半直線を伸ばします。いちばん上の接点からは真上へ、いちばん下の接点からは真下へ、方眼線に沿ってまっすぐ伸ばした線を<b>半直線</b>と呼びます。上の接点より上にも下の接点より下にも <i class="v">C</i> の点がないため、半直線は出発点以外で <i class="v">C</i> に触れず、<i class="v">C</i> の外側だけを通ります。また、異なる 2 つの接点から出る 2 本の半直線は、別の縦線上にあるか、同じ縦線上で反対向きに出るため、互いに交わりません。</p>
+
+<p>異なる 2 つの接点を選ぶと、輪 <i class="v">C</i> はその 2 点によって 2 つの経路に分かれます。そのうち一方の経路の辺をすべて消し、代わりに 2 つの接点から出る 2 本の半直線を、すべてのヒントより十分遠くにある大きな長方形の枠に沿ってつなぎます（図 3）。</p>
+<div class="fig"><svg viewBox="0 0 470 338" width="470" height="338"><line x1="36" y1="52" x2="274" y2="52" class="g"/><line x1="36" y1="86" x2="274" y2="86" class="g"/><line x1="36" y1="120" x2="274" y2="120" class="g"/><line x1="36" y1="154" x2="274" y2="154" class="g"/><line x1="36" y1="188" x2="274" y2="188" class="g"/><line x1="36" y1="222" x2="274" y2="222" class="g"/><line x1="36" y1="256" x2="274" y2="256" class="g"/><line x1="36" y1="52" x2="36" y2="256" class="g"/><line x1="70" y1="52" x2="70" y2="256" class="g"/><line x1="104" y1="52" x2="104" y2="256" class="g"/><line x1="138" y1="52" x2="138" y2="256" class="g"/><line x1="172" y1="52" x2="172" y2="256" class="g"/><line x1="206" y1="52" x2="206" y2="256" class="g"/><line x1="240" y1="52" x2="240" y2="256" class="g"/><line x1="274" y1="52" x2="274" y2="256" class="g"/><line x1="150" y1="188" x2="184" y2="188" class="lp"/><line x1="218" y1="188" x2="218" y2="222" class="lp"/><line x1="252" y1="86" x2="252" y2="120" class="cut"/><line x1="286" y1="120" x2="286" y2="154" class="cut"/><line x1="150" y1="120" x2="184" y2="120" class="lp"/><line x1="150" y1="120" x2="150" y2="154" class="lp"/><line x1="184" y1="188" x2="218" y2="188" class="lp"/><line x1="252" y1="120" x2="286" y2="120" class="cut"/><line x1="286" y1="188" x2="320" y2="188" class="cut"/><line x1="184" y1="86" x2="218" y2="86" class="cut"/><line x1="286" y1="188" x2="286" y2="222" class="cut"/><line x1="320" y1="154" x2="320" y2="188" class="cut"/><line x1="150" y1="154" x2="150" y2="188" class="lp"/><line x1="286" y1="154" x2="320" y2="154" class="cut"/><line x1="184" y1="86" x2="184" y2="120" class="lp"/><line x1="218" y1="222" x2="252" y2="222" class="lp"/><line x1="218" y1="86" x2="252" y2="86" class="cut"/><line x1="252" y1="222" x2="286" y2="222" class="cut"/><rect x="41.19999999999999" y="18.0" width="387.59999999999997" height="272.0" fill="none" stroke="#999" stroke-dasharray="2 5"/><path d="M184 86 L184 18.0 L41.19999999999999 18.0 L41.19999999999999 290.0 L252 290.0 L252 222" fill="none" stroke="#c0392b" stroke-width="3"/><circle cx="184" cy="86" r="5.5" fill="#c0392b"/><circle cx="252" cy="222" r="5.5" fill="#c0392b"/><text x="47.19999999999999" y="10.0" class="t" fill="#777">遠くの枠（実際はずっと遠い）</text><text x="150" y="330" class="t">灰色の点線：消した部分　　赤：新しく通る道</text></svg></div>
+<div class="cap">図 3　2 つの接点の間を消して、2 本の半直線と遠くの枠でつなぎ直した別の輪</div>
+
+<p>半直線は出発点以外で <i class="v">C</i> に触れず、2 本の半直線どうしも交わらないため、こうして得られる図形は必ず 1 本の閉じた輪になります。また、枠は十分遠くにあるのでどのヒントのマスにも触れません。したがって、あるヒントのマスについて、新しい輪が通る辺の本数は次の式で与えられます。</p>
+<div class="eq">（新しい輪の本数）=（もとの数字）+（半直線が通る辺の本数）−（消した経路に含まれる辺の本数）</div>
+<p>すべてのヒントのマスで「半直線が通る辺の本数」と「消した経路に含まれる辺の本数」が等しければ、この新しい輪はすべてのヒントを満たします。もとの輪 <i class="v">C</i> とは異なる輪なので、そのような状況は答えの一意性に矛盾します。</p>
+
+<h3>2.2　印付きの辺とすき間</h3>
+<p>輪 <i class="v">C</i> を構成する辺のうち、少なくとも 1 つのヒントのマスの辺になっているものに印を付けます。これらを<b>印付きの辺</b>と呼び、その本数を <i class="v">f</i> とします。</p>
+<p>ここで <i class="v">f</i> ≥ 2 であることを確かめておきます。ヒントが 0 個であれば任意の輪が答えになるため、ヒントは 1 個以上あります。ヒントの数字は 1 か 2 なので、使われる辺が存在し <i class="v">f</i> ≥ 1 です。もし <i class="v">f</i> = 1 であれば、盤面上のヒントはその 1 本の印付きの辺だけを使う 1 のヒント（1 個、またはその辺を両側からはさむ 2 個）に限られます。しかし、その 1 本の辺を含み、隣接するマスの残りの辺を通らない長方形の輪は、大きさを変えて何通りでも作れます。これは答えの一意性に反するため、<i class="v">f</i> ≥ 2 です。</p>
+<p>輪 <i class="v">C</i> から <i class="v">f</i> 本の印付きの辺をすべて取り除くと、輪は <i class="v">f</i> 個のつながった部分に分かれます。これらを<b>すき間</b>と呼びます。印付きの辺が 2 本連続して並んでいる箇所では、その間にある 1 個の格子点だけが 1 つのすき間になります。すき間に含まれる辺は、どのヒントのマスの辺にもなっていません。</p>
+
+<h2>3. 縦向きの半直線による評価</h2>
+<p>この節では、縦向きの半直線だけを用いて、横幅 <i class="v">w</i> とヒントの配置に関する不等式を導きます。</p>
+<p>半直線は輪 <i class="v">C</i> の外側だけを通るため、輪の内側にあるヒントのマスの辺を通ることはありません。また、半直線の上にある <i class="v">C</i> の格子点は出発点だけなので、<b>両端とも <i class="v">C</i> の上にある辺を半直線が通ることはありません</b>。さらに、縦向きの半直線が通りうるのはマスの縦の辺だけです。</p>
+
+<h3>3.1　2 のヒントの辺を通る半直線</h3>
+<p>まず、縦向きの半直線が 2 のヒントのマスの辺を通るとき、盤面で何が起きているかを整理します。</p>
+
+<div class="box">
+<b class="t">【補題 2】（2 のヒントに半直線が当たる場合の構造）</b>
+<p>縦向きの半直線が、ある 2 のヒントのマスの辺を通るとき、次の 3 つが成り立ちます。</p>
+<ol>
+  <li>その 2 のマスは輪 <i class="v">C</i> の外側にあり、使っている 2 辺は隣り合う縦の辺 1 本と横の辺 1 本である。</li>
+  <li>縦向きの半直線が通るのは、使っていない残りの縦の辺 1 本だけであり、このマスの辺を通る縦向きの半直線はその 1 本だけである。</li>
+  <li>そのマスが使っている 2 辺が出会う格子点 <i class="v">v</i> は接点ではなく、2 本の印付きの辺にはさまれた 1 点だけのすき間である。</li>
+</ol>
+</div>
+
+<div class="fig"><svg viewBox="0 0 390 260" width="390" height="260"><rect x="80" y="150" width="40" height="40" class="in"/><rect x="80" y="110" width="40" height="40" class="in"/><rect x="80" y="70" width="40" height="40" class="in"/><rect x="120" y="150" width="40" height="40" class="in"/><rect x="120" y="110" width="40" height="40" class="clue"/><text x="140.0" y="136.0" text-anchor="middle" class="num">2</text><line x1="40" y1="230" x2="200" y2="230" class="g"/><line x1="40" y1="190" x2="200" y2="190" class="g"/><line x1="40" y1="150" x2="200" y2="150" class="g"/><line x1="40" y1="110" x2="200" y2="110" class="g"/><line x1="40" y1="70" x2="200" y2="70" class="g"/><line x1="40" y1="30" x2="200" y2="30" class="g"/><line x1="40" y1="230" x2="40" y2="30" class="g"/><line x1="80" y1="230" x2="80" y2="30" class="g"/><line x1="120" y1="230" x2="120" y2="30" class="g"/><line x1="160" y1="230" x2="160" y2="30" class="g"/><line x1="200" y1="230" x2="200" y2="30" class="g"/><path d="M80 190 L160 190 L160 150 L120 150 L120 70 L80 70 Z" fill="none" class="lp"/><line x1="160" y1="150" x2="160.0" y2="46.000000000000014" stroke="#c0392b" stroke-width="2.4" stroke-dasharray="6 4"/><circle cx="160" cy="150" r="5.5" fill="#c0392b"/><circle cx="120" cy="150" r="6.5" fill="none" stroke="#1f6fb2" stroke-width="2.6"/><text x="124.80000000000001" y="161.20000000000002" class="t" fill="#1f6fb2" text-anchor="start">v</text><text x="168.0" y="58.00000000000001" class="t" fill="#c0392b" text-anchor="start">半直線</text><text x="212.0" y="110.0" class="t" fill="#222" text-anchor="start">2 のマスは輪の外側。</text><text x="212.0" y="128.0" class="t" fill="#222" text-anchor="start">下と左の辺を使い、</text><text x="212.0" y="146.0" class="t" fill="#222" text-anchor="start">右の辺を半直線が通る。</text><text x="212.0" y="174.0" class="t" fill="#1f6fb2" text-anchor="start">青い丸 v は接点ではない</text></svg></div>
+<div class="cap">図 4　2 のマス（輪の外側で下と左の辺を使用）の右の辺を半直線が通る形。2 辺が出会う点 <i class="v">v</i> に青い丸を付けています。</div>
+
+<p>【補題 2 の証明】</p>
+<p>半直線は輪の外側だけを通るため、この 2 のマスは輪 <i class="v">C</i> の外側にあります。</p>
+<p>1 を示します。この 2 のマスが使っている 2 辺の向きで場合分けをします。</p>
+<ul>
+  <li>上下の横の辺 2 本を使っている場合：左右の縦の辺はどちらも両端が <i class="v">C</i> の上にあるため、縦向きの半直線は通れません。</li>
+  <li>左右の縦の辺 2 本を使っている場合：残りの 2 辺は横の辺なので、縦向きの半直線は通れません。</li>
+</ul>
+<p>したがって、使っている 2 辺は隣り合う縦の辺 1 本と横の辺 1 本です。</p>
+<p>2 を示します。1 より、使っていない縦の辺は 1 本だけです。上下左右の対称性から、使っている辺が左の辺と下の辺であり、半直線が右の辺を通る向きで説明します（図 4）。右の辺の下端は <i class="v">C</i> の上にあり、上端は <i class="v">C</i> の上にありません（もし上端も <i class="v">C</i> の上にあれば、両端が <i class="v">C</i> の上にあるため半直線は通れません）。半直線は出発点以外で <i class="v">C</i> に触れないため、右の辺を通る縦向きの半直線は、下端から真上へ出る 1 本に限られます。</p>
+<p>3 を示します。図 4 の向きで、使っている左の辺と下の辺が出会う点を <i class="v">v</i> とします。</p>
+<ul>
+  <li><i class="v">v</i> の真上には、使っている左の辺のもう一方の端があります。この点も <i class="v">C</i> の点なので、<i class="v">v</i> はその縦線でいちばん上の点ではありません。</li>
+  <li>輪 <i class="v">C</i> は、使っている下の辺によって、<i class="v">v</i> のある縦線とその右隣の縦線の間を 1 回横切っています。輪は閉じているため、別の場所でもう 1 回この 2 本の縦線の間を横切って戻る必要があります。右隣の縦線では、半直線の出発点（<i class="v">v</i> と同じ高さの点）がいちばん上の点です。したがって、戻る場所は <i class="v">v</i> より下にあり、<i class="v">v</i> のある縦線上には <i class="v">v</i> より下にも <i class="v">C</i> の点が存在します。よって <i class="v">v</i> はいちばん下の点でもありません。</li>
+</ul>
+<p>以上より <i class="v">v</i> は接点ではありません。また、<i class="v">v</i> に接続する <i class="v">C</i> の 2 辺はどちらもこの 2 のマスの辺であり印が付いているため、<i class="v">v</i> は 1 点だけのすき間です。（証明終わり）</p>
+
+<h3>3.2　接点のすき間への割り当て</h3>
+<p>各接点から出る縦向きの半直線の様子に応じて、次の 3 つの規則により、一部の接点を 1 つのすき間に割り当てます。いずれの規則にも当てはまらない接点は割り当てません。</p>
+<ul>
+  <li><b>規則 1</b>：半直線がどのヒントのマスの辺も通らないとき、その接点自身が含まれるすき間に割り当てます。</li>
+  <li><b>規則 2</b>：半直線がどれかの 2 のヒントのマスの辺を通るとき、そのような 2 のヒントを 1 つ選び、【補題 2】で定まる 1 点だけのすき間 <i class="v">v</i> に割り当てます。</li>
+  <li><b>規則 3</b>：半直線がどの 2 のヒントの辺も通らず、ちょうど 1 つの 1 のヒント <i class="v">X</i> の辺だけを通り、かつ接点につながる <i class="v">X</i> の辺が <i class="v">C</i> の印付きの辺であって他のヒントと共有されていないとき、その印付きの辺をはさんで反対側のすき間に割り当てます。</li>
+</ul>
+
+<div class="box">
+<b class="t">【補題 3】（1 つのすき間に割り当てられる接点の個数）</b>
+<p>規則 1 から規則 3 によって、同じ 1 つのすき間に 2 個以上の接点が割り当てられることはありません。</p>
+</div>
+
+<p>【補題 3 の証明】</p>
+<p>あるすき間 <i class="v">S</i> に 2 個以上の接点が割り当てられたと仮定して矛盾を導きます。</p>
+<p><b>場合 1：<i class="v">S</i> に規則 2 で割り当てられた接点 <i class="v">P</i> がある場合。</b></p>
+<p>このとき <i class="v">S</i> は、ある 2 のヒント <i class="v">Y</i> が使っている隣り合う 2 辺の共有点 <i class="v">v</i> のみからなる 1 点のすき間です。</p>
+<ul>
+  <li>【補題 2】より <i class="v">v</i> は接点ではないため、規則 1 で <i class="v">S</i> に割り当てられる接点はありません。</li>
+  <li><i class="v">v</i> につながる 2 本の印付きの辺はどちらも 2 のヒント <i class="v">Y</i> の辺です。規則 3 は 1 のヒントだけが使っている印付きの辺を越えて割り当てるため、規則 3 で <i class="v">S</i> に割り当てられる接点もありません。</li>
+  <li>この 2 辺を両方とも辺に持つマスは <i class="v">Y</i> だけです。【補題 2】より <i class="v">Y</i> に当たる縦向きの半直線は 1 本だけなので、規則 2 で <i class="v">S</i> に割り当てられる接点は <i class="v">P</i> のみです。</li>
+</ul>
+<p>よって、この場合に <i class="v">S</i> へ 2 個以上の接点が割り当てられることはありません。</p>
+
+<p><b>場合 2：<i class="v">S</i> に割り当てられた 2 個の接点 <i class="v">P</i>, <i class="v">Q</i> が、どちらも規則 1 または規則 3 による場合。</b></p>
+<p><i class="v">f</i> ≥ 2 より、すき間 <i class="v">S</i> の両端につながる印付きの辺は異なる 2 本です。規則 3 で割り当てられた接点については、その接点と <i class="v">S</i> の間にある 1 本の印付きの辺も含めることにして、<i class="v">P</i> と <i class="v">Q</i> の間で <i class="v">S</i> を通る側の経路を消します。そして <i class="v">P</i>, <i class="v">Q</i> から出る 2 本の半直線と遠くの枠でつなぎ直し、新しい輪を作ります。</p>
+<p>なお、<i class="v">P</i> と <i class="v">Q</i> がともに規則 3 で割り当てられている場合、それぞれが越える印付きの辺は <i class="v">S</i> の両端の異なる 2 本です。同じ辺を越えて入る接点は、その辺のもう一方の端点 1 つだけだからです。1 のヒントは 1 本の辺しか使わないため、これら 2 本の辺は異なる 2 つの 1 のヒントに属します。また、残りの経路にも少なくとも 1 本の辺または異なる経路が残るため（2 本の印付きの辺が <i class="v">S</i> と反対側で 1 点につながっていれば <i class="v">P</i> と <i class="v">Q</i> が同じ点になってしまいます）、これは <i class="v">C</i> とは異なる 1 本の輪になります。</p>
+<p>この新しい輪で各ヒントの数字がどう変わるかを調べます。</p>
+<ul>
+  <li>すき間 <i class="v">S</i> の内部にある辺は印が付いていないため、消してもどのヒントの数字も変わりません。</li>
+  <li>規則 1 の接点から出る半直線は、どのヒントの辺も通らないため、数字を変えません。</li>
+  <li>規則 3 の接点については、半直線がちょうど 1 つの 1 のヒント <i class="v">X</i> の辺を 1 本通り（+1）、同時に <i class="v">X</i> だけが使っている印付きの辺 1 本が消えます（−1）。差し引き 0 であり、他のヒントの辺には影響しません。</li>
+</ul>
+<p>したがって、すべてのヒントの数字が変わらない別の輪ができてしまい、答えがただ 1 つであることに矛盾します。</p>
+<p>場合 1、場合 2 のいずれでも矛盾が生じるため、1 つのすき間に割り当てられる接点は 1 個以下です。（証明終わり）</p>
+
+<h3>3.3　割り当てられなかった接点の数え上げ</h3>
+<p>規則 1 から規則 3 のいずれかで接点が割り当てられたすき間の個数を <i class="v">g</i> とします。【補題 3】より、割り当てられた接点の個数はちょうど <i class="v">g</i> 個です。</p>
+<p>次に、どのすき間にも割り当てられなかった接点の個数を評価します。1 のヒントは、使っている 1 本の辺の向きによって次の 2 種類に分けます。</p>
+<ul>
+  <li><b>縦使いの 1</b>：使っている辺が縦の辺である 1 のヒント。</li>
+  <li><b>横使いの 1</b>：使っている辺が横の辺である 1 のヒント。</li>
+</ul>
+<p>1 のヒントが 2 個並んで、その間を半直線が通る形に名前を付けます。</p>
+<ul>
+  <li><b>横のペア</b>：左右に隣り合う 2 個の横使いの 1 で、その間にある縦の辺を<b>縦向き</b>の半直線が通るもの。このとき右側のマスを<b>横のペアの右マス</b>と呼びます。その個数を <i class="v">A</i> とします。</li>
+  <li><b>縦のペア</b>：上下に隣り合う 2 個の縦使いの 1 で、その間にある横の辺を<b>横向き</b>の半直線が通るもの。このとき上側のマスを<b>縦のペアの上マス</b>と呼びます。その個数を <i class="v">A</i><sup>∗</sup> とします。</li>
+</ul>
+<p>横向きの半直線は、縦向きの場合と同じように、各横線の上で輪が通るいちばん左の点から左へ、いちばん右の点から右へ伸ばしたものです。縦のペアは 4 節で縦と横を足し合わせるときに効いてきます。</p>
+<p>縦使いの 1 のうち、<b>縦のペアの上マスではないもの</b>の個数を <i class="v">B</i> とします。そのうち、縦向きの半直線が辺を通るものの個数を <i class="v">B′</i> とします。また、2 つのヒントのマスの両方から使われている（共有されている）横の辺の本数を <i class="v">d</i><sub>横</sub> とします。</p>
+
+<div class="box">
+<b class="t">【補題 4】（割り当てられなかった接点の評価）</b>
+<p>接点の総数 <i class="v">m</i> について、次の不等式が成り立ちます。</p>
+<div class="eq"><i class="v">m</i> ≤ <i class="v">g</i> + <i class="v">B′</i> + <i class="v">A</i> + 2<i class="v">d</i><sub>横</sub></div>
+</div>
+
+<div class="fig"><svg viewBox="0 0 600 220" width="600" height="220"><rect x="60" y="110" width="40" height="40" class="clue"/><text x="80.0" y="136.0" text-anchor="middle" class="num">1</text><rect x="100" y="110" width="40" height="40" class="clue"/><text x="120.0" y="136.0" text-anchor="middle" class="num">1</text><path d="M36.0 150 L164.0 150" fill="none" class="lp"/><line x1="100" y1="150" x2="100.0" y2="54.0" stroke="#c0392b" stroke-width="2.4" stroke-dasharray="6 4"/><circle cx="100" cy="150" r="5.5" fill="#c0392b"/><text x="20.0" y="174.0" class="t" fill="#222" text-anchor="start">(a) 横の辺を使う 1 が左右に並ぶ</text><rect x="280.0" y="70" width="40" height="40" class="clue"/><text x="300.0" y="96.0" text-anchor="middle" class="num">1</text><rect x="280.0" y="110" width="40" height="40" class="clue"/><text x="300.0" y="136.0" text-anchor="middle" class="num">2</text><path d="M256.0 110 L320.0 110 L320.0 150" fill="none" class="lp"/><line x1="320.0" y1="110" x2="320.0" y2="50.0" stroke="#c0392b" stroke-width="2.4" stroke-dasharray="6 4"/><circle cx="320.0" cy="110" r="5.5" fill="#c0392b"/><text x="216.0" y="174.0" class="t" fill="#222" text-anchor="start">(b) 使う辺を別のヒントと共有</text><rect x="480.0" y="90.0" width="40" height="40" class="clue"/><text x="500.0" y="116.0" text-anchor="middle" class="num">1</text><path d="M480.0 154.0 L480.0 66.0" fill="none" class="lp"/><line x1="520.0" y1="154.0" x2="520.0" y2="54.0" stroke="#c0392b" stroke-width="2.4" stroke-dasharray="6 4"/><circle cx="520.0" cy="154.0" r="5.5" fill="#c0392b"/><text x="444.0" y="174.0" class="t" fill="#222" text-anchor="start">(c) 縦の辺を使う 1</text></svg></div>
+<div class="cap">図 5　1 のヒントに縦向きの半直線が当たる 3 つの形。(a) 横使いの 1 が左右に並ぶ形、(b) 使っている横の辺を別のヒントと共有している形、(c) 縦使いの 1 の向かいの辺を通る形</div>
+
+<p>【補題 4 の証明】</p>
+<p>どのすき間にも割り当てられなかった接点 <i class="v">P</i> を考えます。<i class="v">P</i> は規則 1 に当てはまらないため、その半直線は少なくとも 1 つのヒントの辺を通ります。また、規則 2 に当てはまらないため、どの 2 のヒントの辺も通りません。したがって、<i class="v">P</i> の半直線が通るヒントはすべて 1 のヒントです。</p>
+<p>縦向きの半直線が 1 のヒントの辺を通る位置関係を確認します（図 5）。</p>
+<ul>
+  <li><b>縦使いの 1 の場合</b>（図 5 (c)）：使っている縦の辺は <i class="v">C</i> の上にあるため半直線は通れません。通りうるのは向かいの縦の辺 1 本だけであり、その辺を通る縦向きの半直線は高々 1 本です。</li>
+  <li><b>横使いの 1 の場合</b>（図 5 (a)(b)）：使っている横の辺の両端は <i class="v">C</i> の上にあります。半直線の上にある <i class="v">C</i> の点は出発点だけなので、半直線はこの横の辺の一方の端点（すなわち <i class="v">P</i>）から出発し、すぐの 1 歩目でこのマスの縦の辺を通ります。1 歩目の縦の辺に接するマスは左右の 2 マスだけなので、1 本の半直線が辺を通る横使いの 1 は最大 2 個です。</li>
+</ul>
+<p>割り当てられなかった接点 <i class="v">P</i> を、次の 3 つの場合に分けて数えます。</p>
+
+<p><b>場合 1：半直線が少なくとも 1 つの縦使いの 1 の辺を通る場合。</b></p>
+<p>半直線が辺を通る縦使いの 1 のうち、<b>いちばん下にあるもの</b>を <i class="v">q</i> とします。このとき <i class="v">q</i> は縦のペアの上マスではありません。理由は次のとおりです（図 6）。</p>
+<div class="fig"><svg viewBox="0 0 490 260" width="490" height="260"><rect x="80" y="110" width="40" height="40" class="clue"/><text x="100.0" y="136.0" text-anchor="middle" class="num">1</text><rect x="80" y="150" width="40" height="40" class="clue"/><text x="100.0" y="176.0" text-anchor="middle" class="num">1</text><line x1="40" y1="230" x2="240" y2="230" class="g"/><line x1="40" y1="190" x2="240" y2="190" class="g"/><line x1="40" y1="150" x2="240" y2="150" class="g"/><line x1="40" y1="110" x2="240" y2="110" class="g"/><line x1="40" y1="70" x2="240" y2="70" class="g"/><line x1="40" y1="30" x2="240" y2="30" class="g"/><line x1="40" y1="230" x2="40" y2="30" class="g"/><line x1="80" y1="230" x2="80" y2="30" class="g"/><line x1="120" y1="230" x2="120" y2="30" class="g"/><line x1="160" y1="230" x2="160" y2="30" class="g"/><line x1="200" y1="230" x2="200" y2="30" class="g"/><line x1="240" y1="230" x2="240" y2="30" class="g"/><path d="M80 214.0 L80 86.0" fill="none" class="lp"/><line x1="80" y1="150" x2="184.0" y2="150.0" stroke="#c0392b" stroke-width="2.4" stroke-dasharray="6 4"/><circle cx="80" cy="150" r="5.5" fill="#c0392b"/><line x1="120" y1="222.0" x2="120.0" y2="53.999999999999986" stroke="#1f6fb2" stroke-width="2.4" stroke-dasharray="6 4"/><circle cx="120" cy="222.0" r="5.5" fill="#1f6fb2"/><circle cx="120" cy="150" r="5" fill="none" stroke="#444" stroke-width="2.6"/><text x="90.0" y="98.0" class="t" fill="#222" text-anchor="start">q</text><text x="90.0" y="208.0" class="t" fill="#222" text-anchor="start">q'</text><text x="62.0" y="154.0" class="t" fill="#222" text-anchor="start">z</text><text x="126.0" y="161.20000000000002" class="t" fill="#222" text-anchor="start">z'</text><text x="252.0" y="74.0" class="t" fill="#222" text-anchor="start">上下に並ぶ縦使いの 1（左の辺を使用）。</text><text x="252.0" y="98.0" class="t" fill="#c0392b" text-anchor="start">赤：2 マスの間を通る横向きの半直線。</text><text x="252.0" y="116.0" class="t" fill="#c0392b" text-anchor="start">　　z から出るので、z' は輪の点ではない。</text><text x="252.0" y="140.0" class="t" fill="#1f6fb2" text-anchor="start">青：q の右の辺を通る縦向きの半直線。</text><text x="252.0" y="158.0" class="t" fill="#1f6fb2" text-anchor="start">　　z' で止まれないので、q' の右の辺も通る。</text></svg></div>
+<div class="cap">図 6　縦のペアの上マス q に縦向きの半直線が当たると、下のマス q′ にも当たる</div>
+<p><i class="v">q</i> が縦のペアの上マスだと仮定します。すると、すぐ下のマス <i class="v">q′</i> も縦使いの 1 であり、2 マスの間の横の辺を横向きの半直線が通っています。横向きの半直線は、1 のヒントが使っている辺の端点から出発して 1 歩目でそのマスの辺を通るので、この横の辺の一方の端点 <i class="v">z</i> から出発しています。<i class="v">z</i> は <i class="v">q</i> と <i class="v">q′</i> の両方が使っている縦の辺の端点です。つまり 2 マスは同じ側（図 6 では左）の辺を使っています。横の辺のもう一方の端点 <i class="v">z′</i> は、横向きの半直線の途中にあるので、<i class="v">C</i> の点ではありません。</p>
+<p><i class="v">q</i> の辺を通る縦向きの半直線は、<i class="v">q</i> の向かいの辺（図 6 では右の辺）を通ります。この辺の下端は <i class="v">z′</i> です。<i class="v">z′</i> は <i class="v">C</i> の点ではないので、半直線の出発点ではありません。半直線はまっすぐなので、<i class="v">z′</i> を通り抜けて、すぐ下にある <i class="v">q′</i> の向かいの辺も通ります。すると <i class="v">q′</i> は、半直線が辺を通る縦使いの 1 であり、<i class="v">q</i> より下にあります。これは <i class="v">q</i> がいちばん下であることに反します。</p>
+<p>したがって <i class="v">q</i> は「縦のペアの上マスではない縦使いの 1」であり、半直線が辺を通っています。<i class="v">P</i> をこの <i class="v">q</i> に対応させます。1 つの縦使いの 1 の辺を通る半直線は高々 1 本なので、異なる接点が同じマスに対応することはありません。よって、この場合の接点は <i class="v">B′</i> 個以下です。</p>
+
+<p><b>場合 2：半直線が縦使いの 1 の辺を通らず、2 個の横使いの 1 の辺を通る場合</b>（図 5 (a)）。</p>
+<p>2 個の横使いの 1 は、半直線の 1 歩目の辺の左右に隣り合っています。これは横のペアです。<i class="v">P</i> をその右マスに対応させます。1 つのマスの左の辺を通る縦向きの半直線は高々 1 本なので、異なる接点が同じマスに対応することはありません。よって、この場合の接点は <i class="v">A</i> 個以下です。</p>
+
+<p><b>場合 3：半直線が縦使いの 1 の辺を通らず、ちょうど 1 個の横使いの 1 の辺だけを通る場合</b>（図 5 (b)）。</p>
+<p>その横使いの 1 を <i class="v">X</i> とします。<i class="v">P</i> は <i class="v">X</i> が使っている横の辺の端点です。それにもかかわらず規則 3 で割り当てられなかった理由は、その横の辺が別のヒントと共有されていることだけです。<i class="v">P</i> を、その共有された横の辺の端点としての <i class="v">P</i> に対応させます。共有された横の辺は <i class="v">d</i><sub>横</sub> 本あり、1 本の辺につき端点は 2 個なので、この場合の接点は 2<i class="v">d</i><sub>横</sub> 個以下です。</p>
+
+<p>割り当てられた接点 <i class="v">g</i> 個と、場合 1 から場合 3 の接点を合わせると、<i class="v">m</i> ≤ <i class="v">g</i> + <i class="v">B′</i> + <i class="v">A</i> + 2<i class="v">d</i><sub>横</sub> が得られます。（証明終わり）</p>
+
+<h3>3.4　左右の壁による評価の改善</h3>
+<p>定義から <i class="v">g</i> ≤ <i class="v">f</i> および <i class="v">B′</i> ≤ <i class="v">B</i> です。ここではさらに、左右の端の縦線に注目することで、合計で少なくとも 2 の差が生じることを示します。</p>
+
+<div class="box">
+<b class="t">【補題 5】（左右の壁による評価の改善）</b>
+<p>次の不等式が成り立ちます。</p>
+<div class="eq">( <i class="v">f</i> − <i class="v">g</i> ) + ( <i class="v">B</i> − <i class="v">B′</i> ) ≥ 2</div>
+<p>すなわち、「どの接点も割り当てられないすき間」と「縦のペアの上マスではなく、縦向きの半直線も辺を通らない縦使いの 1」の個数の和は 2 以上です。</p>
+</div>
+
+<p>【補題 5 の証明】</p>
+<p>輪 <i class="v">C</i> が触れる縦の方眼線のうち、いちばん左の縦線を<b>左の壁</b>、いちばん右の縦線を<b>右の壁</b>と呼びます。まず、左の壁の周辺に、条件を満たす「すき間」または「縦使いの 1」が少なくとも 1 つあることを示します。</p>
+<p>左の壁のすぐ左隣の列（壁のすぐ外側の列）にヒントがあるかどうかで場合分けをします。</p>
+
+<p><b>場合 1：左の壁のすぐ外側の列にヒントがある場合。</b></p>
+<p>この列のヒントのうち、<b>いちばん下にあるもの</b>を <i class="v">q</i> とします。<i class="v">q</i> のマスは左の壁より外側にあるため、輪 <i class="v">C</i> の辺になりうるのは右の縦の辺（左の壁の上にある辺）だけです。ヒントの数字は 1 か 2 なので、<i class="v">q</i> は右の辺だけを使う縦使いの 1 です。</p>
+<ul>
+  <li><i class="v">q</i> の向かいの辺（左の縦の辺）は左の壁よりさらに左側にあります。縦向きの半直線はすべて輪に触れる縦線の上を通るため、この辺を通りません。</li>
+  <li><i class="v">q</i> は縦のペアの上マスではありません。縦のペアの上マスであるためには、すぐ下のマスもヒントでなければなりませんが、<i class="v">q</i> はこの列でいちばん下のヒントだからです。</li>
+</ul>
+<p>よって、「縦のペアの上マスではなく、縦向きの半直線も辺を通らない縦使いの 1」が 1 つ見つかりました。</p>
+
+<p><b>場合 2：左の壁のすぐ外側の列にヒントがない場合。</b></p>
+<p>ヒントの数字は 1 か 2 なので、すべてのヒントのマスは少なくとも 1 本の <i class="v">C</i> の辺を持たなければなりません。したがって、左の壁より 2 列以上左の列にはヒントが存在できません。場合 2 ではすぐ外側の列にもヒントがないため、左の壁より左側にはヒントが 1 つもありません。</p>
+<p>まず、左の壁の上にある輪 <i class="v">C</i> の辺は、すべてすぐ右側（輪の内側）のマスのヒントに使われていることを示します。左の壁の上にある <i class="v">C</i> の辺を 1 本選び、その辺を消します。その両端の点は、それぞれの横の方眼線上で <i class="v">C</i> が通るいちばん左の点です。そこで、その 2 点から真左へ水平な半直線を伸ばし、十分遠くの枠でつなぎます（図 7）。</p>
+<div class="fig"><svg viewBox="0 0 490 220" width="490" height="220"><rect x="120" y="150" width="40" height="40" class="in"/><rect x="120" y="110" width="40" height="40" class="in"/><rect x="120" y="70" width="40" height="40" class="in"/><rect x="120" y="30" width="40" height="40" class="in"/><rect x="160" y="150" width="40" height="40" class="in"/><rect x="160" y="110" width="40" height="40" class="in"/><rect x="160" y="70" width="40" height="40" class="in"/><rect x="160" y="30" width="40" height="40" class="in"/><rect x="200" y="150" width="40" height="40" class="in"/><rect x="200" y="110" width="40" height="40" class="in"/><rect x="200" y="70" width="40" height="40" class="in"/><rect x="200" y="30" width="40" height="40" class="in"/><line x1="40" y1="190" x2="280" y2="190" class="g"/><line x1="40" y1="150" x2="280" y2="150" class="g"/><line x1="40" y1="110" x2="280" y2="110" class="g"/><line x1="40" y1="70" x2="280" y2="70" class="g"/><line x1="40" y1="30" x2="280" y2="30" class="g"/><line x1="40" y1="190" x2="40" y2="30" class="g"/><line x1="80" y1="190" x2="80" y2="30" class="g"/><line x1="120" y1="190" x2="120" y2="30" class="g"/><line x1="160" y1="190" x2="160" y2="30" class="g"/><line x1="200" y1="190" x2="200" y2="30" class="g"/><line x1="240" y1="190" x2="240" y2="30" class="g"/><line x1="280" y1="190" x2="280" y2="30" class="g"/><path d="M120 190 L120 150" fill="none" class="lp"/><path d="M120 110 L120 30" fill="none" class="lp"/><path d="M120 150 L120 110" fill="none" class="cut"/><path d="M120 30 L240 30" fill="none" class="lp"/><path d="M120 190 L240 190" fill="none" class="lp"/><line x1="120" y1="150" x2="24.000000000000004" y2="150.0" stroke="#c0392b" stroke-width="2.4" stroke-dasharray="6 4"/><circle cx="120" cy="150" r="5.5" fill="#c0392b"/><line x1="120" y1="110" x2="24.000000000000004" y2="110.0" stroke="#c0392b" stroke-width="2.4" stroke-dasharray="6 4"/><circle cx="120" cy="110" r="5.5" fill="#c0392b"/><text x="292.0" y="70.0" class="t" fill="#222" text-anchor="start">壁の辺を 1 本消して、両端から</text><text x="292.0" y="88.0" class="t" fill="#222" text-anchor="start">左へ半直線を伸ばす。</text><text x="292.0" y="118.0" class="t" fill="#222" text-anchor="start">外側の列にヒントがなければ、</text><text x="292.0" y="136.0" class="t" fill="#222" text-anchor="start">消した辺を使うヒントが内側に</text><text x="292.0" y="154.0" class="t" fill="#222" text-anchor="start">ないと、これが別解になる。</text></svg></div>
+<div class="cap">図 7　左の壁の辺を 1 本消して、両端から左へ半直線を伸ばした別の輪</div>
+<p>こうしてできる図形は <i class="v">C</i> とは異なる 1 本の輪です。2 本の水平な半直線が通るのは左の壁より左側のマスの辺だけであり、そこにはヒントが 1 つもありません。したがって、この輪で数字が変わりうるのは消した辺を使っているヒントだけです。答えが一意であるから、消した辺を使っているヒントが必ず存在します。左の壁のすぐ外側にヒントはないため、すぐ右側（輪の内側）のマスにヒントがあり、その辺を使っています。よって、左の壁の上にある <i class="v">C</i> の辺はすべて印付きの辺であり、使っているのは内側のマスのヒントだけです。</p>
+
+<div class="fig"><svg viewBox="0 0 490 300" width="490" height="300"><rect x="120" y="190" width="40" height="40" class="in"/><rect x="120" y="150" width="40" height="40" class="in"/><rect x="120" y="110" width="40" height="40" class="in"/><rect x="120" y="70" width="40" height="40" class="in"/><rect x="160" y="190" width="40" height="40" class="in"/><rect x="160" y="150" width="40" height="40" class="in"/><rect x="160" y="110" width="40" height="40" class="in"/><rect x="160" y="70" width="40" height="40" class="in"/><rect x="200" y="190" width="40" height="40" class="in"/><rect x="200" y="150" width="40" height="40" class="in"/><rect x="200" y="110" width="40" height="40" class="in"/><rect x="200" y="70" width="40" height="40" class="in"/><rect x="80" y="230" width="40" height="40" class="ext"/><rect x="80" y="190" width="40" height="40" class="ext"/><rect x="80" y="150" width="40" height="40" class="ext"/><rect x="80" y="110" width="40" height="40" class="ext"/><rect x="80" y="70" width="40" height="40" class="ext"/><rect x="80" y="30" width="40" height="40" class="ext"/><rect x="120" y="190" width="40" height="40" class="clue"/><text x="140.0" y="216.0" text-anchor="middle" class="num">2</text><rect x="120" y="150" width="40" height="40" class="clue"/><text x="140.0" y="176.0" text-anchor="middle" class="num">1</text><line x1="40" y1="270" x2="280" y2="270" class="g"/><line x1="40" y1="230" x2="280" y2="230" class="g"/><line x1="40" y1="190" x2="280" y2="190" class="g"/><line x1="40" y1="150" x2="280" y2="150" class="g"/><line x1="40" y1="110" x2="280" y2="110" class="g"/><line x1="40" y1="70" x2="280" y2="70" class="g"/><line x1="40" y1="30" x2="280" y2="30" class="g"/><line x1="40" y1="270" x2="40" y2="30" class="g"/><line x1="80" y1="270" x2="80" y2="30" class="g"/><line x1="120" y1="270" x2="120" y2="30" class="g"/><line x1="160" y1="270" x2="160" y2="30" class="g"/><line x1="200" y1="270" x2="200" y2="30" class="g"/><line x1="240" y1="270" x2="240" y2="30" class="g"/><line x1="280" y1="270" x2="280" y2="30" class="g"/><path d="M120 230 L240 230 L240 70 L120 70 Z" fill="none" class="lp"/><circle cx="120" cy="190" r="6.5" fill="none" stroke="#1f6fb2" stroke-width="2.6"/><text x="48.0" y="46.000000000000014" class="t" fill="#777" text-anchor="start">外側の列</text><text x="292.0" y="86.00000000000001" class="t" fill="#222" text-anchor="start">左の壁（太い縦線）のすぐ外の列に</text><text x="292.0" y="103.99999999999999" class="t" fill="#222" text-anchor="start">ヒントがない場合、壁の辺は</text><text x="292.0" y="122.0" class="t" fill="#222" text-anchor="start">内側のマスのヒントが使っている。</text><text x="292.0" y="154.0" class="t" fill="#1f6fb2" text-anchor="start">青い丸：2 つの印付きの辺に</text><text x="292.0" y="172.0" class="t" fill="#1f6fb2" text-anchor="start">はさまれた点。ここは使えない</text><text x="292.0" y="190.0" class="t" fill="#1f6fb2" text-anchor="start">すき間になる。</text></svg></div>
+<div class="cap">図 8　左の壁。いちばん下の内側のマスが 2、その上が 1 の例。2 本の印付きの辺にはさまれた点（青い丸）が、どの接点も割り当てられないすき間になります。壁の外の列は灰色で示しています。</div>
+
+<p>次に、左の壁の上で <i class="v">C</i> が通る点のうち、いちばん下の点に注目します（図 8）。この点から左へも下へも進めないため、輪 <i class="v">C</i> はこの点から上向きと右向きに進みます。上向きに進む 1 本目の壁の辺を <i class="v">e</i><sub>1</sub> とします。上で示したとおり、<i class="v">e</i><sub>1</sub> のすぐ右側の内側のマスにはヒントがあり、このマスは左の辺（<i class="v">e</i><sub>1</sub>）と下の辺の 2 本をすでに使っています。ヒントは 1 か 2 なので、このマスの数字は 2 です。</p>
+<p>この 2 のマスは上の辺を使えません（使うと 3 本になります）。そのため、<i class="v">e</i><sub>1</sub> の上端の点 <i class="v">u</i>（図 8 の青い丸）から、輪は右へ曲がれず、左へも出られないので、まっすぐ上へ進むしかありません。こうして <i class="v">u</i> から上へ伸びる 2 本目の壁の辺 <i class="v">e</i><sub>2</sub> が存在し、これもすぐ右側の内側のマスのヒントによって印が付いています。</p>
+<p>したがって、2 本の印付きの辺 <i class="v">e</i><sub>1</sub> と <i class="v">e</i><sub>2</sub> にはさまれた点 <i class="v">u</i> は、1 点だけのすき間です。このすき間 <i class="v">u</i> には、次の理由からどの接点も割り当てられません。</p>
+<ul>
+  <li><i class="v">u</i> の真下と真上にはそれぞれ <i class="v">e</i><sub>1</sub> の下端と <i class="v">e</i><sub>2</sub> の上端があり、どちらも <i class="v">C</i> の点です。よって <i class="v">u</i> は接点ではなく、規則 1 では割り当てられません。</li>
+  <li>規則 2 で割り当てられるすき間は 1 つの 2 のマスの隣り合う 2 辺（角）の共有点ですが、<i class="v">e</i><sub>1</sub> と <i class="v">e</i><sub>2</sub> は一直線に並んでいます。よって規則 2 では割り当てられません。</li>
+  <li>規則 3 で割り当てられるには、<i class="v">u</i> につながる印付きの辺を使っているヒントに縦向きの半直線が当たる必要があります。しかし <i class="v">e</i><sub>1</sub>, <i class="v">e</i><sub>2</sub> を使っているヒントはどちらも輪 <i class="v">C</i> の内側のマスであり、半直線は輪の外側しか通らないため、それらの辺を通りません。よって規則 3 でも割り当てられません。</li>
+</ul>
+<p>以上より、場合 2 では「どの接点も割り当てられないすき間」が 1 つ見つかりました。</p>
+
+<p>右の壁についても、左右を反転してまったく同じ議論を適用できます。右の壁のすぐ外側の列にヒントがあれば、そのうちいちばん下のものが条件を満たす縦使いの 1 になります。なければ、右の壁の上に「どの接点も割り当てられないすき間」が見つかります。</p>
+<p>横幅 <i class="v">w</i> ≥ 1 なので、左の壁と右の壁は異なる縦線であり、それぞれのすぐ外側の列も異なります。したがって、左の壁で見つかるものと右の壁で見つかるものは必ず別々であり、合わせて 2 個以上存在します。よって (<i class="v">f</i> − <i class="v">g</i>) + (<i class="v">B</i> − <i class="v">B′</i>) ≥ 2 です。（証明終わり）</p>
+
+<h3>3.5　縦向きの評価のまとめ</h3>
+<p>【補題 5】より <i class="v">g</i> + <i class="v">B′</i> ≤ <i class="v">f</i> + <i class="v">B</i> − 2 です。これを【補題 4】の不等式に代入し、【補題 1】の <i class="v">m</i> = 2(<i class="v">w</i> + 1) を用いると、次の式が得られます。</p>
+<div class="eq">2 ( <i class="v">w</i> + 1 ) + 2 ≤ <i class="v">f</i> + <i class="v">B</i> + <i class="v">A</i> + 2<i class="v">d</i><sub>横</sub>　　……(1)</div>
+
+<h2>4. 90 度回転して和をとる</h2>
+<p>盤面全体の縦と横を入れ替えて、横向きの半直線に対して 2 節と 3 節の議論をそのまま適用します。入れ替えると、縦使いの 1 と横使いの 1、横のペアと縦のペア、「左隣」と「下隣」がそれぞれ入れ替わります。したがって、(1) 式に対応する次の不等式が得られます。</p>
+<div class="eq">2 ( <i class="v">h</i> + 1 ) + 2 ≤ <i class="v">f</i> + <i class="v">B</i><sup>∗</sup> + <i class="v">A</i><sup>∗</sup> + 2<i class="v">d</i><sub>縦</sub>　　……(2)</div>
+<p>ここで各記号の意味は次のとおりです。</p>
+<ul>
+  <li><i class="v">B</i><sup>∗</sup>：横使いの 1 のうち、横のペアの右マスではないものの個数</li>
+  <li><i class="v">A</i><sup>∗</sup>：縦のペアの上マスの個数（3.3 節で定義したもの）</li>
+  <li><i class="v">d</i><sub>縦</sub>：2 つのヒントのマスの両方から使われている（共有されている）縦の辺の本数</li>
+</ul>
+<p>印付きの辺の総数 <i class="v">f</i> は入れ替えても変わりません。(1) 式と (2) 式の両辺を足し合わせると、次を得ます。</p>
+<div class="eq">2 ( <i class="v">w</i> + <i class="v">h</i> ) + 8 ≤ 2<i class="v">f</i> + 2 ( <i class="v">d</i><sub>横</sub> + <i class="v">d</i><sub>縦</sub> ) + ( <i class="v">B</i> + <i class="v">A</i><sup>∗</sup> ) + ( <i class="v">B</i><sup>∗</sup> + <i class="v">A</i> )</div>
+<p>右辺の 3 つのまとまりを整理します。</p>
+<table>
+<tr><th>項</th><th>値</th><th>理由</th></tr>
+<tr><td>2<i class="v">f</i> + 2(<i class="v">d</i><sub>横</sub> + <i class="v">d</i><sub>縦</sub>)</td><td>2(2<i class="v">n</i> − <i class="v">n</i><sub>1</sub>)</td><td style="text-align:left">すべてのヒントが使う辺ののべ本数は <i class="v">n</i><sub>1</sub> + 2(<i class="v">n</i> − <i class="v">n</i><sub>1</sub>) = 2<i class="v">n</i> − <i class="v">n</i><sub>1</sub> 本です。1 本の辺を共有できるのは隣り合う 2 マスだけなので、のべ本数から共有されている辺の本数 <i class="v">d</i><sub>横</sub> + <i class="v">d</i><sub>縦</sub> を引いたものが <i class="v">f</i> に等しくなります。</td></tr>
+<tr><td><i class="v">B</i> + <i class="v">A</i><sup>∗</sup></td><td>縦使いの 1 の個数</td><td style="text-align:left">縦使いの 1 は、縦のペアの上マスであるもの（<i class="v">A</i><sup>∗</sup> 個）と、そうでないもの（<i class="v">B</i> 個）に、重なりなく分かれます。</td></tr>
+<tr><td><i class="v">B</i><sup>∗</sup> + <i class="v">A</i></td><td>横使いの 1 の個数</td><td style="text-align:left">横使いの 1 は、横のペアの右マスであるもの（<i class="v">A</i> 個）と、そうでないもの（<i class="v">B</i><sup>∗</sup> 個）に、重なりなく分かれます。</td></tr>
+</table>
+<p>1 のヒントは縦使いか横使いのどちらか一方なので、下の 2 行の合計は <i class="v">n</i><sub>1</sub> です。これらを代入すると、</p>
+<div class="eq">2 ( <i class="v">w</i> + <i class="v">h</i> ) + 8 ≤ 2 ( 2<i class="v">n</i> − <i class="v">n</i><sub>1</sub> ) + <i class="v">n</i><sub>1</sub> = 4<i class="v">n</i> − <i class="v">n</i><sub>1</sub></div>
+<p>となります。移項すると、定理の最初の不等式が得られます。</p>
+<div class="eq">2 ( <i class="v">w</i> + <i class="v">h</i> ) + 8 + <i class="v">n</i><sub>1</sub> ≤ 4<i class="v">n</i>　　……(3)</div>
+<p>要点は、縦向きの数え方で費用のかかるマス（<i class="v">B</i>、<i class="v">A</i>）と、横向きの数え方で費用のかかるマス（<i class="v">B</i><sup>∗</sup>、<i class="v">A</i><sup>∗</sup>）が、1 のヒント 1 個につきちょうど 1 回ずつしか数えられないことです。【補題 4】の場合 1 で「いちばん下のもの」を選んだのは、このためです。</p>
+
+<h2>5. 1 のヒントの存在</h2>
+<p>次に、(3) 式の <i class="v">n</i><sub>1</sub> が必ず 1 以上であることを示します。</p>
+
+<div class="box">
+<b class="t">【補題 6】（1 のヒントの存在）</b>
+<p>ヒントの数字が 1 と 2 だけで、無限に広い方眼でも答えがただ 1 つに決まる盤面には、1 のヒントが少なくとも 1 個存在します。すなわち <i class="v">n</i><sub>1</sub> ≥ 1 です。</p>
+</div>
+
+<div class="fig"><svg viewBox="0 0 400 260" width="400" height="260"><rect x="160" y="150" width="40" height="40" class="clue"/><text x="180.0" y="176.0" text-anchor="middle" class="num">2</text><rect x="200" y="110" width="40" height="40" class="clue"/><text x="220.0" y="136.0" text-anchor="middle" class="num">2</text><rect x="240" y="150" width="40" height="40" class="clue"/><text x="260.0" y="176.0" text-anchor="middle" class="num">2</text><rect x="160" y="70" width="40" height="40" class="clue"/><text x="180.0" y="96.0" text-anchor="middle" class="num">2</text><rect x="240" y="70" width="40" height="40" class="clue"/><text x="260.0" y="96.0" text-anchor="middle" class="num">2</text><line x1="40" y1="230" x2="360" y2="230" class="g"/><line x1="40" y1="190" x2="360" y2="190" class="g"/><line x1="40" y1="150" x2="360" y2="150" class="g"/><line x1="40" y1="110" x2="360" y2="110" class="g"/><line x1="40" y1="70" x2="360" y2="70" class="g"/><line x1="40" y1="30" x2="360" y2="30" class="g"/><line x1="40" y1="230" x2="40" y2="30" class="g"/><line x1="80" y1="230" x2="80" y2="30" class="g"/><line x1="120" y1="230" x2="120" y2="30" class="g"/><line x1="160" y1="230" x2="160" y2="30" class="g"/><line x1="200" y1="230" x2="200" y2="30" class="g"/><line x1="240" y1="230" x2="240" y2="30" class="g"/><line x1="280" y1="230" x2="280" y2="30" class="g"/><line x1="320" y1="230" x2="320" y2="30" class="g"/><line x1="360" y1="230" x2="360" y2="30" class="g"/><path d="M80 230 L320 230 L320 190 L120 190 L120 150 L320 150 L320 110 L120 110 L120 70 L320 70 L320 30 L80 30 Z" fill="none" class="lp"/></svg></div>
+<div class="cap">図 9　横線を折り返してたどる、しま模様の輪。中ほどにあるマスはどれも上下の 2 辺だけを使います。</div>
+
+<p>【補題 6 の証明】</p>
+<p>背理法で示します。盤面上のヒントがすべて 2 だけであると仮定します。</p>
+<p>すべてのヒントを含む長方形領域より上下左右に十分広い範囲をとり、横の方眼線を端から端まで行ったり来たり折り返しながらたどり、左端で閉じて 1 本の輪を作ります（図 9）。折り返しの段数を調整すれば、この輪の中ほどにあるマスはどれも上の辺と下の辺の 2 本だけを使う形になります。</p>
+<p>すべてのヒントがこの中ほどの領域に収まるように十分広く輪を作れば、すべての 2 のヒントが満たされます。さらに、折り返す左右の端の位置はいくらでも広く自由に選べるため、もとの答えの輪 <i class="v">C</i> とは異なる輪を必ず作れます。これは答えがただ 1 つに決まることに矛盾します。</p>
+<p>したがって、1 のヒントが少なくとも 1 個存在します。すなわち <i class="v">n</i><sub>1</sub> ≥ 1 です。（証明終わり）</p>
+
+<h2>6. 結論</h2>
+<p>(3) 式と【補題 6】を合わせると、次が成り立ちます。</p>
+<div class="eq">2 ( <i class="v">w</i> + <i class="v">h</i> ) + 8 + 1 ≤ 2 ( <i class="v">w</i> + <i class="v">h</i> ) + 8 + <i class="v">n</i><sub>1</sub> ≤ 4<i class="v">n</i></div>
+<p>すなわち 2(<i class="v">w</i> + <i class="v">h</i>) ≤ 4<i class="v">n</i> − 9 です。左辺は偶数であり、右辺 4<i class="v">n</i> − 9 は奇数なので、</p>
+<div class="eq">2 ( <i class="v">w</i> + <i class="v">h</i> ) ≤ 4<i class="v">n</i> − 10</div>
+<p>が成り立ちます。両辺を 2 で割ると、</p>
+<div class="eq"><i class="v">w</i> + <i class="v">h</i> ≤ 2<i class="v">n</i> − 5</div>
+<p>が得られます。以上で定理の証明を終わります。</p>
+
+<h3><i class="v">n</i> ≤ 11 のときに分かること</h3>
+<p><i class="v">n</i> ≤ 11 のときは <i class="v">w</i> + <i class="v">h</i> ≤ 17 です。もし <i class="v">w</i> ≥ 9 かつ <i class="v">h</i> ≥ 9 であれば <i class="v">w</i> + <i class="v">h</i> ≥ 18 となり矛盾します。したがって、縦と横の短いほうの辺は 8 以下です。</p>
+<p>短いほうの辺がちょうど 8 の場合は、(3) 式からさらに絞り込めます。このとき <i class="v">w</i> + <i class="v">h</i> ≥ 16 です。</p>
+<ul>
+  <li><i class="v">n</i> ≤ 10 だとすると、(3) 式より 2(<i class="v">w</i> + <i class="v">h</i>) ≤ 40 − 8 − 1 = 31、つまり <i class="v">w</i> + <i class="v">h</i> ≤ 15 となり矛盾します。よって <i class="v">n</i> = 11 です。</li>
+  <li><i class="v">w</i> + <i class="v">h</i> = 16（8×8）のとき：(3) 式より 32 + 8 + <i class="v">n</i><sub>1</sub> ≤ 44 なので、<i class="v">n</i><sub>1</sub> ≤ 4 です。</li>
+  <li><i class="v">w</i> + <i class="v">h</i> = 17（8×9）のとき：(3) 式より 34 + 8 + <i class="v">n</i><sub>1</sub> ≤ 44 なので、<i class="v">n</i><sub>1</sub> ≤ 2 です。</li>
+</ul>
+
+<div class="box">
+<b class="t">この結果の使い道</b>
+<ul>
+  <li>「11 ヒント以下では唯一解にならない」ことを計算で確かめる際、縦か横の短いほうが 8 以下の輪だけを調べれば十分になります。縦と横を別々に抑えた場合の幅 11 から、幅 8 まで範囲が狭まります。</li>
+  <li>短いほうの辺が 8 の輪は、ヒントがちょうど 11 個で、1 のヒントが 4 個以下（8×9 なら 2 個以下）のものに限られます。残りの 7 個以上は 2 のヒントです。計算では、この条件に合わない置き方を途中で捨てられます。</li>
+  <li>一般に、輪が大きいほど、使える 1 のヒントは少なくなります。1 のヒントの上限は 4<i class="v">n</i> − 8 − 2(<i class="v">w</i> + <i class="v">h</i>) 個です。</li>
+</ul>
+</div>
+
+<h2>7. 検証と計算の状況</h2>
+<p>最小ヒント数が 12 であることの証明は、次の 3 つの部分からなります。2026 年 12 月 10 日に、3 つとも終わりました。</p>
+<table>
+<tr><th>主張</th><th>確かめ方</th></tr>
+<tr><td style="text-align:left">図 1 の 12 ヒントの盤面は、無限に広い方眼でも答えがただ 1 つに決まる</td><td style="text-align:left">手で証明（内側と外側の塗り分けによる場合分け）</td></tr>
+<tr><td style="text-align:left">2(<i class="v">w</i> + <i class="v">h</i>) + 8 + <i class="v">n</i><sub>1</sub> ≤ 4<i class="v">n</i>、<i class="v">w</i> + <i class="v">h</i> ≤ 2<i class="v">n</i> − 5。したがって 11 ヒント以下なら、短いほうの辺は 8 以下で、縦 + 横は 17 以下</td><td style="text-align:left">Lean 4 で機械的に検証済み（「sorry」なし、公理は標準の 3 つのみ）</td></tr>
+<tr><td style="text-align:left">短いほうの辺が 1〜8 で、縦 + 横が 17 以下の輪では、11 ヒント以下で答えをただ 1 つに決めることはできない</td><td style="text-align:left">計算で確認済み（幅ごとの全数調査）</td></tr>
+</table>
+<p>以上を合わせると、「1 と 2 だけで、無限の盤でも唯一解になる盤面の最小ヒント数は 12 である」ことが証明されます。</p>
+<p>3 つ目の計算に使ったプログラムは、Lean では検証していません。プログラムの正しさは、ソースと実行記録を公開して確かめられるようにしています。</p>
+
+</body>
+</html>

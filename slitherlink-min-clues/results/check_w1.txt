@@ -1,0 +1,1 @@
+CHECK lines 11 distinct 11 (area>0) not-unique-even-with-all 11 more-than-11 0 FOUND 0

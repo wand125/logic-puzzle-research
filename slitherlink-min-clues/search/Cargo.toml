@@ -1,0 +1,12 @@
+[package]
+name = "slither_minclue"
+version = "0.1.0"
+edition = "2021"
+
+# SAT ソルバーによるスリザーリンクの答えの列挙に、semiexp 氏の cspuz_core を使う。
+[dependencies]
+cspuz_rs_puzzles = { git = "https://github.com/semiexp/cspuz_core", rev = "6f21a6f" }
+cspuz_rs = { git = "https://github.com/semiexp/cspuz_core", rev = "6f21a6f" }
+
+[profile.release]
+opt-level = 3

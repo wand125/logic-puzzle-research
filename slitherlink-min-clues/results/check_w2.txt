@@ -1,0 +1,1 @@
+CHECK lines 487 distinct 235 (area>0) not-unique-even-with-all 200 more-than-11 35 FOUND 0

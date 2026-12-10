@@ -1,0 +1,1 @@
+DONE WD 7 K 11 shapes 0 hist [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] nodes 847729031 maxrows 10 t=8910.6s
