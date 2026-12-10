@@ -1,6 +1,6 @@
 # 1 と 2 だけのスリザーリンクの最小ヒント数は 12
 
-**English summary.** Consider Slitherlink on the infinite square grid where every clue is 1 or 2. We show that a puzzle whose solution is unique needs at least 12 clues. That 12 is attained was already known: the 12-clue puzzle used here was found by fff, and is recorded, together with the problem, on a Scrapbox page of records collected by Nishinanntoka; see below. The proof has three parts: a hand proof that a 12-clue puzzle is unique, a Lean 4 proof that 11 or fewer clues force the loop into a bounding box with shorter side at most 8 and width + height at most 17, and an exhaustive computer search over all such loops. The Lean part is machine-checked. The search programs are not formally verified; their sources and logs are in this repository. This result has not been peer reviewed.
+**English summary.** Consider Slitherlink on the infinite square grid where every clue is 1 or 2. We show that a puzzle whose solution is unique needs at least 12 clues. That 12 is attained was already known: the 12-clue puzzle used here was found by fff, and is recorded, together with the problem, on a Scrapbox page of records collected by Nishinanntoka; see below. The proof has three parts: a hand proof that a 12-clue puzzle is unique, a Lean 4 proof that 11 or fewer clues force the loop into a bounding box with shorter side at most 8 and width + height at most 17, and an exhaustive computer search over all such loops. The Lean part is machine-checked. The search programs are not formally verified; their sources and logs are in this repository.
 
 公開ページ：<https://wand125.github.io/logic-puzzle-research/slitherlink-min-clues/>
 
@@ -123,7 +123,7 @@ cargo build --release
 - **部分 2** は Lean 4 で検証済みです。`sorry` はなく、依存する公理は標準の 3 つ（`propext`、`Classical.choice`、`Quot.sound`）だけです。定理の意味は [lean/Cutoff/Model.lean](lean/Cutoff/Model.lean) の定義で決まります。
 - **部分 3** のプログラムは、形式的には検証していません。実装は 1 つだけで、別の実装による照合はしていません。第 2 段は SAT ソルバー（[cspuz_core](https://github.com/semiexp/cspuz_core)）の答えに依存します。
 - 部分 2 の Lean の定理と、部分 3 のプログラムが調べる範囲との対応（回転して短い辺を横にすること、高さの上限、1 のヒントの数の上限）は、人が読んで確かめる部分です。
-- この結果は査読を受けていません。誤りを見つけた場合は、Issue でお知らせください。
+- 誤りを見つけた場合は、Issue でお知らせください。
 
 ## 経緯と謝辞
 
