@@ -62,7 +62,7 @@ footer{margin-top:4em;padding-top:1.2em;border-top:1px solid var(--line);font-si
 <h2>証明の構成</h2>
 <ol class="parts">
 <li><b>12 個の盤面は唯一解である。</b><br>内側と外側の塗り分けによる短い場合分けで、手で示します。<br><a href="https://github.com/wand125/logic-puzzle-research/blob/main/slitherlink-min-clues/docs/upper_bound.md">証明を読む</a></li>
-<li><b>ヒントが 11 個以下なら、答えの輪は小さい。</b><br>輪を囲む長方形は、短いほうの辺が 8 以下で、縦と横の和が 17 以下になります。Lean 4 で機械的に検証しました。<br><a href="guide/">図入りの解説を読む</a>　／　<a href="https://github.com/wand125/logic-puzzle-research/tree/main/slitherlink-min-clues/lean">Lean のソース</a></li>
+<li><b>ヒントが 11 個以下なら、答えの輪は特定のサイズ以下である。</b><br>輪を囲む長方形は、短いほうの辺が 8 以下で、縦と横の和が 17 以下になります。Lean 4 で機械的に検証しました。<br><a href="guide/">図入りの解説を読む</a>　／　<a href="https://github.com/wand125/logic-puzzle-research/tree/main/slitherlink-min-clues/lean">Lean のソース</a></li>
 <li><b>その大きさの輪は、どれも 11 個以下では唯一解にならない。</b><br>計算機で全部の形を調べました。<br><a href="https://github.com/wand125/logic-puzzle-research/tree/main/slitherlink-min-clues/search">プログラム</a>　／　<a href="https://github.com/wand125/logic-puzzle-research/tree/main/slitherlink-min-clues/results">実行記録</a></li>
 </ol>
 <p>2 と 3 から、11 個以下では唯一解にならないことが分かります。1 と合わせて、最小は 12 です。</p>
@@ -89,10 +89,10 @@ footer{margin-top:4em;padding-top:1.2em;border-top:1px solid var(--line);font-si
 <li>ただし、プログラムが前提にしている数学の事実は、Lean の定理として示しています（<a href="https://github.com/wand125/logic-puzzle-research/blob/main/slitherlink-min-clues/lean/README.md">一覧</a>）。
 <ul>
 <li>調べる範囲：盤面かその転置を取れば、幅が 1 以上 8 以下、高さが幅以上、縦 + 横が 17 以下になること。左右を反転した盤面も唯一解であること。</li>
-<li>内側の形と輪の対応：輪の辺は内外の境目と一致し、内側の形が輪を決めること。内側のマスは輪を囲む長方形にちょうど収まること。</li>
+<li>内側の形と輪の対応：輪の辺は内外の境目と一致し、内側の形が輪を決めること。内側のマスは輪を囲む長方形にちょうど収まること。内側はひと続きで、穴がないこと。</li>
 <li>マスの入れ替え：プログラムの判定条件を満たすマスを順に入れ替えた形は、また 1 本の輪の内側になること。唯一解なら、どの入れ替えも、どこかのヒントのマスで周りの辺の本数を変えること。</li>
 </ul></li>
-<li>プログラムのコードがこれらの定理のとおりに書かれていることと、輪の内側がひと続きで穴がないこと（プログラムはそのような形だけを数え上げます）は、人が読んで確かめる部分です。</li>
+<li>プログラムのコードがこれらの定理のとおりに書かれていることは、人が読んで確かめる部分です。</li>
 </ul>
 <p class="note">誤りを見つけた場合は、<a href="https://github.com/wand125/logic-puzzle-research/issues">GitHub の Issue</a> でお知らせください。</p>
 

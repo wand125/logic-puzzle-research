@@ -79,6 +79,20 @@ theorem Cycle.no_checkerboard (vx vy : ℤ) :
       ∧ (C.Inside (vx, vy-1) ↔ ¬ C.Inside (vx, vy)))
 ```
 
+**内側と外側のつながり**（[Bridge/Connected.lean](Bridge/Connected.lean)）
+
+プログラムは、内側がひと続きで穴がない形だけを数え上げます。`Conn S c d` は、S に入るマスだけを上下左右にたどって c から d へ行けることです。
+
+```lean
+-- 内側はひと続き
+theorem Cycle.inside_connected {c d : Cell} (hc : C.Inside c) (hd : C.Inside d) :
+    Conn C.Inside c d
+
+-- 外側もひと続き（内側に穴がない）
+theorem Cycle.outside_connected {c d : Cell} (hc : ¬ C.Inside c) (hd : ¬ C.Inside d) :
+    Conn (fun q => ¬ C.Inside q) c d
+```
+
 **マスの入れ替え**（[Bridge/Flip.lean](Bridge/Flip.lean)、[Bridge/Block.lean](Bridge/Block.lean)）
 
 プログラムは、マス 1 つの内外を入れ替えても形が 1 本の輪のままかどうかを、周りの 8 マスで判定します。8 マスを一周したとき、内側の連なりと外側の連なりがちょうど 1 つずつあり、どちらも上下左右のマスを含む、という条件です。`SimpleFlip I p` はこの条件です。
@@ -122,7 +136,6 @@ theorem Cycle.one_le_height (C : Cycle) : 1 ≤ C.height
 
 **定理にしていないこと**
 
-- 輪の内側がひと続きで、穴がないこと。プログラムはそのような形だけを数え上げます。
 - プログラムのコードが、上の定理のとおりに書かれていること。Lean が検証するのは数学の主張で、Rust のコードではありません。
 
 先に証明した弱い形（縦も横も 7n/6 − 1 以下）は [Cutoff.lean](Cutoff.lean) の `bounding_box_cutoff` です。
@@ -173,6 +186,8 @@ lake build
 'Cutoff.unique_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cutoff.Cycle.inside_box' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cutoff.Cycle.no_checkerboard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Cycle.inside_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Cycle.outside_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 `lake env leanchecker --verbose SumBound` と `lake env leanchecker --verbose Cutoff` による再検査も通っています。
