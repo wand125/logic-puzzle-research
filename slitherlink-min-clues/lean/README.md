@@ -51,8 +51,8 @@ theorem width_eight_cases {P : Puzzle} {C : Cycle} (hu : UniqueSolution P C)
 | 段 | Lean の宣言 |
 | --- | --- |
 | 2 つの接点の間を消し、2 本の平行な半直線と遠くの枠でつないだ輪は、別の輪になる | `two_ray_alternative`（[Cutoff/Detour.lean](Cutoff/Detour.lean)） |
-| 2 に当たる半直線には、専用の 1 点だけのすき間がある | `Cycle.other_rung`、`Cycle.hit_two_pocket`（[SumBound/Geometry.lean](SumBound/Geometry.lean)） |
-| すき間への割り当ては半直線ごとに異なる | `slot_injective`（[SumBound/Slots.lean](SumBound/Slots.lean)） |
+| 2 に当たる半直線には、専用の 1 点だけのギャップがある | `Cycle.other_rung`、`Cycle.hit_two_pocket`（[SumBound/Geometry.lean](SumBound/Geometry.lean)） |
+| ギャップへの割り当ては半直線ごとに異なる | `slot_injective`（[SumBound/Slots.lean](SumBound/Slots.lean)） |
 | 割り当てられなかった接点を 1 のヒントに請求する | `hard_root`、`axis_count`（[SumBound/Count.lean](SumBound/Count.lean)） |
 | 左右の壁が 1 つずつ節約する | `Wall.outer_coupon`、`Wall.marked_wall`（[SumBound/Walls.lean](SumBound/Walls.lean)）、`Wall.missing_slot`、`axis_with_walls`（[SumBound/WallCount.lean](SumBound/WallCount.lean)） |
 | 2 のヒントだけの盤面には、しま模様の別解がある | `Stripes.must_have_one`（[SumBound/Stripes.lean](SumBound/Stripes.lean)） |
