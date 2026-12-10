@@ -1,5 +1,5 @@
 name = "cutoff"
-defaultTargets = ["SumBound"]
+defaultTargets = ["SumBound", "Bridge"]
 
 [[require]]
 name = "mathlib"
@@ -11,3 +11,6 @@ name = "Cutoff"
 
 [[lean_lib]]
 name = "SumBound"
+
+[[lean_lib]]
+name = "Bridge"

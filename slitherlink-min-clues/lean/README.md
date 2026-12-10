@@ -33,6 +33,19 @@ theorem width_eight_cases {P : Puzzle} {C : Cycle} (hu : UniqueSolution P C)
        (max C.width C.height = 9 ∧ oneCount P ≤ 2))
 ```
 
+探索の範囲を定める定理は [Bridge/Range.lean](Bridge/Range.lean) にあります。
+
+```lean
+theorem search_range {P : Puzzle} {C : Cycle} (hu : UniqueSolution P C) (hn : P.size ≤ 11) :
+    ∃ (P' : Puzzle) (C' : Cycle),
+      ((P' = P ∧ C' = C) ∨ (P' = P.swap ∧ C' = C.swap)) ∧
+      UniqueSolution P' C' ∧ P'.size = P.size ∧ oneCount P' = oneCount P ∧
+      C'.width ≤ C'.height ∧ C'.width ≤ 8 ∧ C'.width + C'.height ≤ 17 ∧
+      2*(C'.width + C'.height) + 8 + oneCount P' ≤ 4*P'.size
+```
+
+11 個以下のヒントで唯一解になる盤面があれば、その盤面か、縦と横を入れ替えた盤面は、探索プログラムが調べる範囲（幅 8 以下、高さが幅以上で 17 − 幅 以下）に入る、という意味です。最後の不等式は、プログラムが 1 のヒントの数を制限するのに使っています。
+
 先に証明した弱い形（縦も横も 7n/6 − 1 以下）は [Cutoff.lean](Cutoff.lean) の `bounding_box_cutoff` です。
 
 ## モデル
@@ -75,6 +88,7 @@ lake build
 'Cutoff.eleven_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cutoff.eleven_five_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cutoff.width_eight_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.search_range' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 `lake env leanchecker --verbose SumBound` と `lake env leanchecker --verbose Cutoff` による再検査も通っています。
