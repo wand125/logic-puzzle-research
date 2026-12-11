@@ -1,1 +1,1 @@
-DONE WD 8 K 11 shapes 0 hist [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] nodes 695449255 maxrows 10 t=10502.2s
+DONE WD 8 K 11 shapes 0 hist [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] nodes 695936363 maxrows 10 t=9169.8s

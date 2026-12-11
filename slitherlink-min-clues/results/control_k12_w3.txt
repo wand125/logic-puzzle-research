@@ -1,2 +1,2 @@
 FOUND area 9 k 12 .........../.........../.........../....1....../....2121.../....1#1..../...1212..../......1..../.........../.........../.........../
-CHECK lines 10555 distinct 5191 (area>0) not-unique-even-with-all 4667 more-than-12 523 FOUND 1
+CHECK lines 10559 distinct 5192 (area>0) not-unique-even-with-all 4668 more-than-12 523 FOUND 1

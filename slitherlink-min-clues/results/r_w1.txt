@@ -9,4 +9,4 @@ SHAPE 9 1,1,1,1,1,1,1,1
 SHAPE 9 1,1,1,1,1,1,1,1,1
 SHAPE 10 1,1,1,1,1,1,1,1,1,1
 SHAPE 11 1,1,1,1,1,1,1,1,1,1,1
-DONE WD 1 K 11 shapes 11 hist [0, 0, 0, 0, 1, 2, 1, 2, 1, 2, 1, 1] nodes 16 maxrows 14 t=0.0s
+DONE WD 1 K 11 shapes 11 hist [0, 0, 0, 0, 1, 2, 1, 2, 1, 2, 1, 1] nodes 23 maxrows 14 t=0.0s

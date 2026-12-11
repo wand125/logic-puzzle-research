@@ -1,1 +1,1 @@
-CHECK lines 6230 distinct 2888 (area>0) not-unique-even-with-all 2507 more-than-11 381 FOUND 0
+CHECK lines 6231 distinct 2889 (area>0) not-unique-even-with-all 2507 more-than-11 382 FOUND 0
