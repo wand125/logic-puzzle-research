@@ -1,13 +1,20 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-lang="ja" data-title-ja="論理パズルの研究" data-title-en="Research on logic puzzles">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>論理パズルの研究</title>
 <meta name="description" content="論理パズル（ペンシルパズル）についての証明、計算プログラム、実行記録。">
+<script>(function(){var d=document.documentElement;function g(k){try{return localStorage.getItem(k)}catch(e){return null}}var l=g('lpr-lang')||((navigator.language||'ja').toLowerCase().indexOf('ja')===0?'ja':'en');var t=g('lpr-theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');d.setAttribute('data-lang',l);d.setAttribute('data-theme',t);d.lang=l;})();</script>
 <style>
 :root{--bg:#fbfaf7;--fg:#1d1c1a;--mut:#6a665f;--line:#dcd8cf;--card:#fff;--acc:#1f5fa8;--loop:#c0392b;--ok:#1d7a46}
-@media(prefers-color-scheme:dark){:root{--bg:#161614;--fg:#eceae4;--mut:#a09b91;--line:#3a3833;--card:#1f1e1b;--acc:#7fb2ee;--loop:#ff7b6b;--ok:#6fd39a}}
+:root[data-theme=dark]{--bg:#161614;--fg:#eceae4;--mut:#a09b91;--line:#3a3833;--card:#1f1e1b;--acc:#7fb2ee;--loop:#ff7b6b;--ok:#6fd39a}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--bg:#161614;--fg:#eceae4;--mut:#a09b91;--line:#3a3833;--card:#1f1e1b;--acc:#7fb2ee;--loop:#ff7b6b;--ok:#6fd39a}}
+html[data-lang=en] [data-l=ja],html[data-lang=ja] [data-l=en]{display:none!important}
+.tools{display:flex;justify-content:flex-end;gap:8px;margin:0 0 6px}
+.tools button{font:inherit;font-size:.8rem;line-height:1.6;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:99px;padding:.1em .95em;cursor:pointer}
+.tools button:hover{border-color:var(--acc)}
+@media print{.tools{display:none}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.85 "Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif}
 main{max-width:760px;margin:0 auto;padding:40px 20px 80px}
@@ -36,14 +43,16 @@ td.z{color:var(--ok);font-weight:700}
 ol.parts{padding-left:1.3em}ol.parts li{margin:.9em 0}
 .note{border-left:3px solid var(--line);padding:.2em 0 .2em 1em;color:var(--mut);font-size:.92rem}
 footer{margin-top:4em;padding-top:1.2em;border-top:1px solid var(--line);font-size:.85rem;color:var(--mut)}
+
 </style>
 </head>
 <body>
 <main>
+<div class="tools"><button type="button" id="lpr-l">English</button><button type="button" id="lpr-t">ダーク</button></div>
+<div data-l="ja">
 <p class="crumb">logic-puzzle-research</p>
 <h1>論理パズルの研究</h1>
 <p class="lead">スリザーリンクなどの論理パズル（ペンシルパズル）について、数学的な問いを立てて調べた結果を置いています。証明、計算に使ったプログラム、実行記録をまとめて公開し、だれでも確かめられるようにします。</p>
-<p class="en">Research notes on logic puzzles (pencil puzzles such as Slitherlink): proofs, the programs used for computations, and their logs.</p>
 
 <h2>結果</h2>
 <a class="card" href="slitherlink-min-clues/">
@@ -59,6 +68,28 @@ footer{margin-top:4em;padding-top:1.2em;border-top:1px solid var(--line);font-si
 </ul>
 
 <footer>Hiroaki Hosono (wand125)　／　<a href="https://github.com/wand125/logic-puzzle-research">GitHub リポジトリ</a>　／　MIT ライセンス</footer>
+</div>
+<div data-l="en" lang="en">
+<p class="crumb">logic-puzzle-research</p>
+<h1>Research on logic puzzles</h1>
+<p class="lead">Mathematical questions about logic puzzles (pencil puzzles such as Slitherlink), and what was found. Proofs, the programs used for the computations, and their logs are published together, so that anyone can check them.</p>
+
+<h2>Results</h2>
+<a class="card" href="slitherlink-min-clues/">
+<b class="t">The minimum number of clues for Slitherlink with only 1s and 2s is 12</b>
+On the infinite square grid, a Slitherlink puzzle whose clues are all 1 or 2 needs 12 clues to have a unique solution, and 12 clues are enough. The 12-clue puzzle was found by fff; what is shown here is that fewer than 12 is impossible.
+<br><span class="tag">Slitherlink</span><span class="tag">Lean 4</span><span class="tag">Exhaustive search</span><span class="tag">December 2026</span>
+</a>
+
+<h2>Policy</h2>
+<ul>
+<li>Parts that are machine-checked, parts that a person reads and checks, and parts that rely on unverified programs are stated separately.</li>
+<li>Corrections and questions are welcome as <a href="https://github.com/wand125/logic-puzzle-research/issues">GitHub Issues</a>.</li>
+</ul>
+
+<footer>Hiroaki Hosono (wand125)　/　<a href="https://github.com/wand125/logic-puzzle-research">GitHub repository</a>　/　MIT License</footer>
+</div>
 </main>
+<script>(function(){var d=document.documentElement,L=document.getElementById('lpr-l'),T=document.getElementById('lpr-t');function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}function draw(){var l=d.getAttribute('data-lang')||'ja',t=d.getAttribute('data-theme')||'light';L.textContent=l==='ja'?'English':'日本語';T.textContent=l==='ja'?(t==='dark'?'ライト':'ダーク'):(t==='dark'?'Light':'Dark');L.setAttribute('aria-label',l==='ja'?'Switch to English':'日本語に切り替える');T.setAttribute('aria-label',l==='ja'?(t==='dark'?'ライト表示に切り替える':'ダーク表示に切り替える'):(t==='dark'?'Switch to light theme':'Switch to dark theme'));var ti=d.getAttribute('data-title-'+l);if(ti)document.title=ti;d.lang=l;}L.onclick=function(){var l=d.getAttribute('data-lang')==='en'?'ja':'en';d.setAttribute('data-lang',l);s('lpr-lang',l);draw()};T.onclick=function(){var t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);s('lpr-theme',t);draw()};draw();})();</script>
 </body>
 </html>

@@ -1,13 +1,20 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-lang="ja" data-title-ja="1 と 2 だけのスリザーリンクの最小ヒント数は 12" data-title-en="The minimum number of clues for Slitherlink with only 1s and 2s is 12">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>1 と 2 だけのスリザーリンクの最小ヒント数は 12</title>
 <meta name="description" content="無限の方眼で、1 と 2 だけのスリザーリンクを唯一解にするには 12 個のヒントが必要で、12 個で足りることの証明。">
+<script>(function(){var d=document.documentElement;function g(k){try{return localStorage.getItem(k)}catch(e){return null}}var l=g('lpr-lang')||((navigator.language||'ja').toLowerCase().indexOf('ja')===0?'ja':'en');var t=g('lpr-theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');d.setAttribute('data-lang',l);d.setAttribute('data-theme',t);d.lang=l;})();</script>
 <style>
 :root{--bg:#fbfaf7;--fg:#1d1c1a;--mut:#6a665f;--line:#dcd8cf;--card:#fff;--acc:#1f5fa8;--loop:#c0392b;--ok:#1d7a46}
-@media(prefers-color-scheme:dark){:root{--bg:#161614;--fg:#eceae4;--mut:#a09b91;--line:#3a3833;--card:#1f1e1b;--acc:#7fb2ee;--loop:#ff7b6b;--ok:#6fd39a}}
+:root[data-theme=dark]{--bg:#161614;--fg:#eceae4;--mut:#a09b91;--line:#3a3833;--card:#1f1e1b;--acc:#7fb2ee;--loop:#ff7b6b;--ok:#6fd39a}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--bg:#161614;--fg:#eceae4;--mut:#a09b91;--line:#3a3833;--card:#1f1e1b;--acc:#7fb2ee;--loop:#ff7b6b;--ok:#6fd39a}}
+html[data-lang=en] [data-l=ja],html[data-lang=ja] [data-l=en]{display:none!important}
+.tools{display:flex;justify-content:flex-end;gap:8px;margin:0 0 6px}
+.tools button{font:inherit;font-size:.8rem;line-height:1.6;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:99px;padding:.1em .95em;cursor:pointer}
+.tools button:hover{border-color:var(--acc)}
+@media print{.tools{display:none}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.85 "Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif}
 main{max-width:760px;margin:0 auto;padding:40px 20px 80px}
@@ -36,15 +43,17 @@ td.z{color:var(--ok);font-weight:700}
 ol.parts{padding-left:1.3em}ol.parts li{margin:.9em 0}
 .note{border-left:3px solid var(--line);padding:.2em 0 .2em 1em;color:var(--mut);font-size:.92rem}
 footer{margin-top:4em;padding-top:1.2em;border-top:1px solid var(--line);font-size:.85rem;color:var(--mut)}
+
 </style>
 </head>
 <body>
 <main>
+<div class="tools"><button type="button" id="lpr-l">English</button><button type="button" id="lpr-t">ダーク</button></div>
+<div data-l="ja">
 <p class="crumb"><a href="../">論理パズルの研究</a>　›　スリザーリンク</p>
 <h1>1 と 2 だけのスリザーリンクの最小ヒント数は 12</h1>
 <p class="lead">無限に広い方眼の上のスリザーリンクで、ヒントの数字を 1 と 2 だけにします。答えの輪がただ 1 つに決まる盤面には、ヒントが 12 個以上必要です。12 個の盤面は実際にあります。</p>
 <p class="note"><b>修正と再計算（2026-12-11 完了）。</b>コードのレビューで、部分 3 の第 1 段の枝刈りに、強すぎる箇所が 1 つ見つかりました。該当する枝刈りを使わないように直し、幅 1〜8 をすべて計算し直しました。第 1 段で残る形は幅 3、4、5 で 1 つずつ増えましたが、11 個以下のヒントで唯一解になる形は見つからず、結論は変わりません。下の表は修正後のプログラムの結果です。</p>
-<p class="en">On the infinite square grid, a Slitherlink puzzle whose clues are all 1 or 2 needs at least 12 clues to have a unique solution, and 12 is attained.</p>
 
 <div class="fig"><svg viewBox="0 0 228 228" role="img" aria-label="ヒント 12 個の盤面と、答えの 3×3 の輪"><circle cx="14" cy="14" r="2.2" fill="var(--mut)"/><circle cx="54" cy="14" r="2.2" fill="var(--mut)"/><circle cx="94" cy="14" r="2.2" fill="var(--mut)"/><circle cx="134" cy="14" r="2.2" fill="var(--mut)"/><circle cx="174" cy="14" r="2.2" fill="var(--mut)"/><circle cx="214" cy="14" r="2.2" fill="var(--mut)"/><circle cx="14" cy="54" r="2.2" fill="var(--mut)"/><circle cx="54" cy="54" r="2.2" fill="var(--mut)"/><circle cx="94" cy="54" r="2.2" fill="var(--mut)"/><circle cx="134" cy="54" r="2.2" fill="var(--mut)"/><circle cx="174" cy="54" r="2.2" fill="var(--mut)"/><circle cx="214" cy="54" r="2.2" fill="var(--mut)"/><circle cx="14" cy="94" r="2.2" fill="var(--mut)"/><circle cx="54" cy="94" r="2.2" fill="var(--mut)"/><circle cx="94" cy="94" r="2.2" fill="var(--mut)"/><circle cx="134" cy="94" r="2.2" fill="var(--mut)"/><circle cx="174" cy="94" r="2.2" fill="var(--mut)"/><circle cx="214" cy="94" r="2.2" fill="var(--mut)"/><circle cx="14" cy="134" r="2.2" fill="var(--mut)"/><circle cx="54" cy="134" r="2.2" fill="var(--mut)"/><circle cx="94" cy="134" r="2.2" fill="var(--mut)"/><circle cx="134" cy="134" r="2.2" fill="var(--mut)"/><circle cx="174" cy="134" r="2.2" fill="var(--mut)"/><circle cx="214" cy="134" r="2.2" fill="var(--mut)"/><circle cx="14" cy="174" r="2.2" fill="var(--mut)"/><circle cx="54" cy="174" r="2.2" fill="var(--mut)"/><circle cx="94" cy="174" r="2.2" fill="var(--mut)"/><circle cx="134" cy="174" r="2.2" fill="var(--mut)"/><circle cx="174" cy="174" r="2.2" fill="var(--mut)"/><circle cx="214" cy="174" r="2.2" fill="var(--mut)"/><circle cx="14" cy="214" r="2.2" fill="var(--mut)"/><circle cx="54" cy="214" r="2.2" fill="var(--mut)"/><circle cx="94" cy="214" r="2.2" fill="var(--mut)"/><circle cx="134" cy="214" r="2.2" fill="var(--mut)"/><circle cx="174" cy="214" r="2.2" fill="var(--mut)"/><circle cx="214" cy="214" r="2.2" fill="var(--mut)"/><rect x="54" y="54" width="120" height="120" fill="none" stroke="var(--loop)" stroke-width="3.5" stroke-linejoin="round"/><text x="154.0" y="41.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">1</text><text x="34.0" y="81.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">1</text><text x="74.0" y="81.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">2</text><text x="114.0" y="81.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">1</text><text x="154.0" y="81.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">2</text><text x="74.0" y="121.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">1</text><text x="154.0" y="121.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">1</text><text x="74.0" y="161.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">2</text><text x="114.0" y="161.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">1</text><text x="154.0" y="161.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">2</text><text x="194.0" y="161.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">1</text><text x="74.0" y="201.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">1</text></svg>
 <div class="cap">ヒント 12 個の盤面です（作者：fff さん。<a href="https://puzz.link/p?slither/11/11/zybk121cl6bl212bkbzw">puzz.link で開く</a>）。赤い線が答えの輪（3×3 の正方形）です。盤をどれだけ広げても、答えはこの輪だけです。</div></div>
@@ -113,6 +122,83 @@ footer{margin-top:4em;padding-top:1.2em;border-top:1px solid var(--line);font-si
 <p>部分 1 の証明、部分 2 の証明の骨組みと Lean による形式化は、OpenAI の Codex との対話で得ました。探索プログラムと資料は、Anthropic の Claude との対話で作りました。SAT ソルバーによる答えの列挙には、semiexp 氏の <a href="https://github.com/semiexp/cspuz_core">cspuz_core</a> を使っています。</p>
 
 <footer>Hiroaki Hosono (wand125)　／　<a href="https://github.com/wand125/logic-puzzle-research">GitHub リポジトリ</a>　／　MIT ライセンス</footer>
+</div>
+<div data-l="en" lang="en">
+<p class="crumb"><a href="../">Research on logic puzzles</a>　›　Slitherlink</p>
+<h1>The minimum number of clues for Slitherlink with only 1s and 2s is 12</h1>
+<p class="lead">Consider Slitherlink on the infinite square grid, with every clue equal to 1 or 2. A puzzle whose solution loop is unique needs at least 12 clues. A puzzle with 12 clues exists.</p>
+<p class="note"><b>Correction and recomputation (completed 2026-12-11).</b> A code review found one place in the pruning of stage 1 of Part 3 that was too strong. The program was changed so that it no longer uses that pruning, and widths 1–8 were all computed again. Stage 1 now keeps one more shape for each of widths 3, 4 and 5, but no shape has a unique solution with 11 or fewer clues, and the conclusion is unchanged. The table below shows the results of the corrected program.</p>
+
+<div class="fig"><svg viewBox="0 0 228 228" role="img" aria-label="The 12-clue puzzle and its solution, a 3×3 square loop"><circle cx="14" cy="14" r="2.2" fill="var(--mut)"/><circle cx="54" cy="14" r="2.2" fill="var(--mut)"/><circle cx="94" cy="14" r="2.2" fill="var(--mut)"/><circle cx="134" cy="14" r="2.2" fill="var(--mut)"/><circle cx="174" cy="14" r="2.2" fill="var(--mut)"/><circle cx="214" cy="14" r="2.2" fill="var(--mut)"/><circle cx="14" cy="54" r="2.2" fill="var(--mut)"/><circle cx="54" cy="54" r="2.2" fill="var(--mut)"/><circle cx="94" cy="54" r="2.2" fill="var(--mut)"/><circle cx="134" cy="54" r="2.2" fill="var(--mut)"/><circle cx="174" cy="54" r="2.2" fill="var(--mut)"/><circle cx="214" cy="54" r="2.2" fill="var(--mut)"/><circle cx="14" cy="94" r="2.2" fill="var(--mut)"/><circle cx="54" cy="94" r="2.2" fill="var(--mut)"/><circle cx="94" cy="94" r="2.2" fill="var(--mut)"/><circle cx="134" cy="94" r="2.2" fill="var(--mut)"/><circle cx="174" cy="94" r="2.2" fill="var(--mut)"/><circle cx="214" cy="94" r="2.2" fill="var(--mut)"/><circle cx="14" cy="134" r="2.2" fill="var(--mut)"/><circle cx="54" cy="134" r="2.2" fill="var(--mut)"/><circle cx="94" cy="134" r="2.2" fill="var(--mut)"/><circle cx="134" cy="134" r="2.2" fill="var(--mut)"/><circle cx="174" cy="134" r="2.2" fill="var(--mut)"/><circle cx="214" cy="134" r="2.2" fill="var(--mut)"/><circle cx="14" cy="174" r="2.2" fill="var(--mut)"/><circle cx="54" cy="174" r="2.2" fill="var(--mut)"/><circle cx="94" cy="174" r="2.2" fill="var(--mut)"/><circle cx="134" cy="174" r="2.2" fill="var(--mut)"/><circle cx="174" cy="174" r="2.2" fill="var(--mut)"/><circle cx="214" cy="174" r="2.2" fill="var(--mut)"/><circle cx="14" cy="214" r="2.2" fill="var(--mut)"/><circle cx="54" cy="214" r="2.2" fill="var(--mut)"/><circle cx="94" cy="214" r="2.2" fill="var(--mut)"/><circle cx="134" cy="214" r="2.2" fill="var(--mut)"/><circle cx="174" cy="214" r="2.2" fill="var(--mut)"/><circle cx="214" cy="214" r="2.2" fill="var(--mut)"/><rect x="54" y="54" width="120" height="120" fill="none" stroke="var(--loop)" stroke-width="3.5" stroke-linejoin="round"/><text x="154.0" y="41.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">1</text><text x="34.0" y="81.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">1</text><text x="74.0" y="81.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">2</text><text x="114.0" y="81.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">1</text><text x="154.0" y="81.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">2</text><text x="74.0" y="121.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">1</text><text x="154.0" y="121.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">1</text><text x="74.0" y="161.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">2</text><text x="114.0" y="161.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">1</text><text x="154.0" y="161.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">2</text><text x="194.0" y="161.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">1</text><text x="74.0" y="201.0" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="var(--fg)">1</text></svg>
+<div class="cap">The puzzle with 12 clues (by fff; <a href="https://puzz.link/p?slither/11/11/zybk121cl6bl212bkbzw">open in puzz.link</a>). The red line is the solution loop, a 3×3 square. However far the board is extended, this loop is the only solution.</div></div>
+
+<h2>The problem</h2>
+<p>Slitherlink is a puzzle in which you connect grid points with lines to make a single closed loop. The number in a cell is the number of its four sides that the loop passes along. A cell without a number has no restriction.</p>
+<p>Here the board has no boundary. The loop may pass through places arbitrarily far from the clues. On a finite board the boundary restricts the loop; we consider the case where that restriction is not available.</p>
+
+<h2>Source of the problem, and earlier work on the upper bound</h2>
+<ul>
+<li>The problem is listed as a challenge on the page “<a href="https://scrapbox.io/nishinanntoka/%E3%82%B9%E3%83%AA%E3%82%B6%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%AF">スリザーリンク</a>” (Slitherlink) of the “Nishinan record room” (にしなん記録室) kept by <a href="https://note.com/nishinanntoka">Nishinanntoka</a>, a place that collects records set by various people. The challenge asks for a puzzle that uses as few clues as possible, uses only 1 and 2, and stays uniquely solvable however far the board is enlarged.</li>
+<li>The upper bound of 12 was found by fff (<a href="https://x.com/puzzlerfff">X</a>, <a href="https://logicpuzzle.app/member/fff">logicpuzzle.app</a>). The puzzle above is that work; the record room lists it as <a href="https://puzz.link/p?slither/11/11/zybk121cl6bl212bkbzw">12 clues</a>. The same page also lists puzzles with 34 and 19 clues.</li>
+<li>What is new on this page is that fewer than 12 clues is impossible. A hand proof that the 12-clue puzzle is uniquely solvable on the infinite grid is also included.</li>
+</ul>
+
+<h2>Structure of the proof</h2>
+<ol class="parts">
+<li><b>The 12-clue puzzle has a unique solution.</b><br>Shown by hand, with a short case analysis on which cells are inside and outside the loop.<br><a href="https://github.com/wand125/logic-puzzle-research/blob/main/slitherlink-min-clues/docs/upper_bound.md">Read the proof</a> (in Japanese)</li>
+<li><b>With 11 or fewer clues, the solution loop is at most a certain size.</b><br>The bounding rectangle of the loop has shorter side at most 8, and width plus height at most 17. Machine-checked in Lean 4.<br><a href="guide/">Read the illustrated explanation</a>　/　<a href="https://github.com/wand125/logic-puzzle-research/tree/main/slitherlink-min-clues/lean">Lean sources</a></li>
+<li><b>No loop of that size is the unique solution of a puzzle with 11 or fewer clues.</b><br>All shapes were examined by computer.<br><a href="https://github.com/wand125/logic-puzzle-research/tree/main/slitherlink-min-clues/search">Programs</a>　/　<a href="https://github.com/wand125/logic-puzzle-research/tree/main/slitherlink-min-clues/results">Logs</a></li>
+</ol>
+<p>Parts 2 and 3 show that a puzzle with 11 or fewer clues never has a unique solution. Together with Part 1, the minimum is 12.</p>
+
+<h2>The size bound</h2>
+<p>Suppose a puzzle has <i>n</i> clues, <i>n</i><sub>1</sub> of which are 1s, and its solution loop is unique. Let the bounding rectangle of the loop be <i>w</i> cells wide and <i>h</i> cells high. Then</p>
+<div class="eq">2 ( <i>w</i> + <i>h</i> ) + 8 + <i>n</i><sub>1</sub> ≤ 4<i>n</i>　　and　　<i>n</i><sub>1</sub> ≥ 1.</div>
+<p>Hence <i>w</i> + <i>h</i> ≤ 2<i>n</i> − 5. If <i>n</i> ≤ 11 then <i>w</i> + <i>h</i> ≤ 17, and the shorter side is at most 8.</p>
+<p>The proof counts “other loops”, obtained by erasing part of the loop and reconnecting it by a detour far away. Every such loop must be ruled out by some clue. One clue can rule out only a limited number of them, so a large loop runs out of clues.</p>
+
+<h2>Results of the exhaustive search</h2>
+<p>Rotate the loop so that its shorter side is horizontal. Loops of width 1–8 and height between the width and 17 − width were examined, width by width, in two stages. Stage 1 builds shapes row by row from the top and discards those that need more than 11 clues. Stage 2 examines the remaining shapes exactly with a SAT solver.</p>
+<div class="wrap"><table>
+<tr><th>Width</th><th>Height</th><th>Partial shapes visited in stage 1</th><th>Shapes left after stage 1</th><th>Up to rotation and reflection</th><th>Not unique even with every clue</th><th>Need 12 or more</th><th>Possible with 11 or fewer</th></tr>
+<tr><td>1</td><td>1–16</td><td>23</td><td>11</td><td>11</td><td>11</td><td>0</td><td class="z">0</td></tr><tr><td>2</td><td>2–15</td><td>4,227</td><td>487</td><td>235</td><td>200</td><td>35</td><td class="z">0</td></tr><tr><td>3</td><td>3–14</td><td>260,892</td><td>3,391</td><td>1,653</td><td>1,498</td><td>155</td><td class="z">0</td></tr><tr><td>4</td><td>4–13</td><td>3,987,283</td><td>6,231</td><td>2,889</td><td>2,507</td><td>382</td><td class="z">0</td></tr><tr><td>5</td><td>5–12</td><td>39,061,370</td><td>664</td><td>371</td><td>300</td><td>71</td><td class="z">0</td></tr><tr><td>6</td><td>6–11</td><td>212,576,696</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="z">0</td></tr><tr><td>7</td><td>7–10</td><td>1,209,138,753</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="z">0</td></tr><tr><td>8</td><td>8–9</td><td>695,936,363</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="z">0</td></tr>
+</table></div>
+<p>For no width is there a shape that has a unique solution with 11 or fewer clues.</p>
+
+<h2>How far the proof can be trusted</h2>
+<ul>
+<li>Part 1 is a short case analysis that can be followed by hand.</li>
+<li>Part 2 is verified in Lean 4. There is no <code>sorry</code>, and it depends only on the three standard axioms.</li>
+<li>The program of Part 3 itself is not formally verified. There is only one implementation; it has not been cross-checked against another.</li>
+<li>However, the mathematical facts that the program assumes are proved as Lean theorems (<a href="https://github.com/wand125/logic-puzzle-research/blob/main/slitherlink-min-clues/lean/README.md">list</a>, in Japanese).
+<ul>
+<li>The range searched: after possibly transposing the puzzle, the width is between 1 and 8, the height is at least the width, and width plus height is at most 17. The mirror image of a uniquely solvable puzzle is also uniquely solvable.</li>
+<li>Regions and loops: the edges of the loop are exactly the boundary between inside and outside, and the inside region determines the loop. The inside cells fit exactly in the bounding rectangle of the loop. The inside is connected and has no holes.</li>
+<li>Flipping cells: flipping, one after another, cells that satisfy the program's test gives again the inside of a single loop. If the solution is unique, every such sequence of flips changes the number of loop sides around some clue cell.</li>
+<li>Cutting and reconnecting a corridor: the program also uses the move that cuts a corridor one cell wide at one cell and reconnects it at another cell nearby. It is a theorem that this move gives another loop, and, when there are two candidate cells, that at least one of them does.</li>
+</ul></li>
+<li>That the code of the program is written as these theorems say has been checked by review.</li>
+<li>As a control experiment, the same program was run for width 3 with the limit raised to 12 clues. It found exactly one 12-clue puzzle, which agrees with the known one.</li>
+</ul>
+<p class="note">If you find a mistake, please report it as a <a href="https://github.com/wand125/logic-puzzle-research/issues">GitHub Issue</a>.</p>
+
+<h2>Materials</h2>
+<ul>
+<li><a href="guide/">Illustrated explanation (proof of the size bound)</a>　/　<a href="docs/guide.pdf">PDF (in Japanese)</a></li>
+<li><a href="https://github.com/wand125/logic-puzzle-research/blob/main/slitherlink-min-clues/docs/upper_bound.md">Proof that the 12-clue puzzle has a unique solution</a> (in Japanese)</li>
+<li><a href="https://github.com/wand125/logic-puzzle-research/blob/main/slitherlink-min-clues/lean/SUM_BOUND.md">Proof of the size bound in words</a> (in English)</li>
+<li><a href="https://github.com/wand125/logic-puzzle-research/blob/main/slitherlink-min-clues/README.md">README, including how to reproduce the results</a> (in Japanese, with an English summary)</li>
+<li><a href="small/">Bonus: small puzzles with at most 16 clues (31 puzzles)</a></li>
+<li><a href="https://github.com/wand125/logic-puzzle-research/tree/main/slitherlink-min-clues/">All sources and logs</a></li>
+</ul>
+
+<h2>History and acknowledgements</h2>
+<p>fff reviewed the proof and gave advice.</p>
+<p>The proof of Part 1, and the outline and Lean formalisation of the proof of Part 2, were obtained in dialogue with OpenAI's Codex. The search programs and the documents were made in dialogue with Anthropic's Claude. The enumeration of solutions by SAT solver uses <a href="https://github.com/semiexp/cspuz_core">cspuz_core</a> by semiexp.</p>
+
+<footer>Hiroaki Hosono (wand125)　/　<a href="https://github.com/wand125/logic-puzzle-research">GitHub repository</a>　/　MIT License</footer>
+</div>
 </main>
+<script>(function(){var d=document.documentElement,L=document.getElementById('lpr-l'),T=document.getElementById('lpr-t');function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}function draw(){var l=d.getAttribute('data-lang')||'ja',t=d.getAttribute('data-theme')||'light';L.textContent=l==='ja'?'English':'日本語';T.textContent=l==='ja'?(t==='dark'?'ライト':'ダーク'):(t==='dark'?'Light':'Dark');L.setAttribute('aria-label',l==='ja'?'Switch to English':'日本語に切り替える');T.setAttribute('aria-label',l==='ja'?(t==='dark'?'ライト表示に切り替える':'ダーク表示に切り替える'):(t==='dark'?'Switch to light theme':'Switch to dark theme'));var ti=d.getAttribute('data-title-'+l);if(ti)document.title=ti;d.lang=l;}L.onclick=function(){var l=d.getAttribute('data-lang')==='en'?'ja':'en';d.setAttribute('data-lang',l);s('lpr-lang',l);draw()};T.onclick=function(){var t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);s('lpr-theme',t);draw()};draw();})();</script>
 </body>
 </html>

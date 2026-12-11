@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-lang="ja" data-title-ja="1 と 2 だけのスリザーリンク：縦と横の和の上限" data-title-en="Slitherlink with only 1s and 2s: a bound on width plus height">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>1 と 2 だけのスリザーリンク：縦と横の和の上限</title>
+<script>(function(){var d=document.documentElement;function g(k){try{return localStorage.getItem(k)}catch(e){return null}}var l=g('lpr-lang')||((navigator.language||'ja').toLowerCase().indexOf('ja')===0?'ja':'en');var t=g('lpr-theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');d.setAttribute('data-lang',l);d.setAttribute('data-theme',t);d.lang=l;})();</script>
 <style>
   @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
   body { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 10.6pt; line-height: 1.75; color: #1a1a1a; }
@@ -40,8 +41,50 @@ p{text-align:left}svg{max-width:100%;height:auto}table{display:block;overflow-x:
 .crumb{font-family:"Hiragino Sans",sans-serif;font-size:13px;color:#666;margin:0 0 14px}.crumb a{color:inherit}
 .lead,.note,table{font-size:14.5px}.cap{font-size:13px}i.v{font-size:1.08em}.eq{font-size:1.15em}}
 @media print{.crumb{display:none}}</style>
+<style>
+html[data-lang=en] [data-l=ja],html[data-lang=ja] [data-l=en]{display:none!important}
+[data-l=en]{font-family:Georgia,"Times New Roman",serif}
+[data-l=en] h1,[data-l=en] h2,[data-l=en] h3,[data-l=en] .cap,[data-l=en] th,[data-l=en] .crumb,[data-l=en] .box b.t{font-family:"Helvetica Neue",Arial,sans-serif}
+[data-l=en] svg .t,[data-l=en] svg .num{font-family:"Helvetica Neue",Arial,sans-serif}
+.tools{display:flex;justify-content:flex-end;gap:8px;margin:0 0 6px;font-family:"Hiragino Sans","Helvetica Neue",sans-serif}
+.tools button{font:inherit;font-size:13px;line-height:1.6;background:#fff;color:#222;border:1px solid #bbb;border-radius:99px;padding:1px 14px;cursor:pointer}
+.tools button:hover{border-color:#1f6fb2}
+@media print{.tools{display:none}html[data-lang] [data-l=en]{display:none!important}html[data-lang] [data-l=ja]{display:block!important}}
+@media screen{
+html[data-theme=dark]{background:#121210}
+html[data-theme=dark] body{background:#1c1b19;color:#e8e6e0}
+html[data-theme=dark] a{color:#7fb2ee}
+html[data-theme=dark] .crumb a{color:inherit}
+html[data-theme=dark] h2{border-bottom-color:#aaa}
+html[data-theme=dark] .lead,html[data-theme=dark] .cap,html[data-theme=dark] .crumb{color:#b5b1a8}
+html[data-theme=dark] .box{border-color:#999;background:#232220}
+html[data-theme=dark] .note{border-left-color:#777;color:#c9c5bc}
+html[data-theme=dark] th,html[data-theme=dark] td{border-color:#666}
+html[data-theme=dark] th{background:#2c2b28}
+html[data-theme=dark] .tools button{background:#232220;color:#e8e6e0;border-color:#555}
+html[data-theme=dark] svg .g{stroke:#444}
+html[data-theme=dark] svg .lp{stroke:#f0eee8}
+html[data-theme=dark] svg .cut{stroke:#777}
+html[data-theme=dark] svg .in{fill:#1f3350}
+html[data-theme=dark] svg .clue{fill:#4a3f10;stroke:#c9a400}
+html[data-theme=dark] svg .ext{fill:#262624}
+html[data-theme=dark] svg text:not([fill]){fill:#e8e6e0}
+html[data-theme=dark] svg [fill="#222"]{fill:#e8e6e0}
+html[data-theme=dark] svg [stroke="#222"]{stroke:#e8e6e0}
+html[data-theme=dark] svg [fill="#444"]{fill:#c9c5bc}
+html[data-theme=dark] svg [stroke="#444"]{stroke:#c9c5bc}
+html[data-theme=dark] svg [fill="#777"]{fill:#aaa}
+html[data-theme=dark] svg [stroke="#777"]{stroke:#aaa}
+html[data-theme=dark] svg [fill="#1f6fb2"]{fill:#7fb2ee}
+html[data-theme=dark] svg [stroke="#1f6fb2"]{stroke:#7fb2ee}
+html[data-theme=dark] svg [fill="#c0392b"]{fill:#ff7b6b}
+html[data-theme=dark] svg [stroke="#c0392b"]{stroke:#ff7b6b}
+}
+</style>
 </head>
 <body>
+<div class="tools"><button type="button" id="lpr-l">English</button><button type="button" id="lpr-t">ダーク</button></div>
+<div data-l="ja">
 <p class="crumb"><a href="../../">論理パズルの研究</a>　›　<a href="../">スリザーリンクの最小ヒント数</a>　›　解説</p>
 <h1>1 と 2 だけのスリザーリンクにおける輪の大きさの上限（縦と横の和の評価）</h1>
 <p class="lead">スリザーリンクの解説と数学の証明の中間として読めるガイド　／　2026 年 12 月 10 日</p>
@@ -370,6 +413,337 @@ p{text-align:left}svg{max-width:100%;height:auto}table{display:block;overflow-x:
 </table>
 <p>以上を合わせると、「1 と 2 だけで、無限の盤でも唯一解になる盤面の最小ヒント数は 12 である」ことが証明されます。</p>
 <p>3 つ目の計算に使ったプログラムは、Lean では検証していません。プログラムの正しさは、ソースと実行記録を公開して確かめられるようにしています。</p>
+</div>
+<div data-l="en" lang="en">
+<p class="crumb"><a href="../../">Research on logic puzzles</a> › <a href="../">Minimum clues for Slitherlink</a> › Guide</p>
+<h1>An upper bound on the size of the loop in Slitherlink with only 1s and 2s (bounding width plus height)</h1>
+<p class="lead">A guide that can be read as something between an explanation of Slitherlink and a mathematical proof / 10 December 2026</p>
 
+<h2>1. The problem and what is to be shown</h2>
+<p>Slitherlink is a puzzle in which one connects grid points of a square grid with lines to form a single closed loop. The number written in a cell gives the number of the cell's 4 sides that the loop passes along. A cell with no number has no restriction.</p>
+<p>Here we consider puzzles satisfying the following 3 conditions.</p>
+<ul>
+  <li>The only clue numbers written in the puzzle are 1 and 2.</li>
+  <li>The puzzle is on a grid that extends without bound up, down, left and right (an infinite grid).</li>
+  <li>The loop satisfying the conditions of this puzzle (the solution loop) is uniquely determined, that is, the solution is unique.</li>
+</ul>
+<p>Among the puzzles satisfying these conditions, we want to know the one with the fewest clues. At present, a puzzle with 12 clues is known (Figure 1). To investigate whether a puzzle with 11 or fewer clues can be made, we need to put an upper bound on the size of the solution loop in advance.</p>
+<div class="fig"><svg viewBox="0 0 278 278" width="278" height="278"><line x1="20" y1="20" x2="258" y2="20" class="g"/><line x1="20" y1="54" x2="258" y2="54" class="g"/><line x1="20" y1="88" x2="258" y2="88" class="g"/><line x1="20" y1="122" x2="258" y2="122" class="g"/><line x1="20" y1="156" x2="258" y2="156" class="g"/><line x1="20" y1="190" x2="258" y2="190" class="g"/><line x1="20" y1="224" x2="258" y2="224" class="g"/><line x1="20" y1="258" x2="258" y2="258" class="g"/><line x1="20" y1="20" x2="20" y2="258" class="g"/><line x1="54" y1="20" x2="54" y2="258" class="g"/><line x1="88" y1="20" x2="88" y2="258" class="g"/><line x1="122" y1="20" x2="122" y2="258" class="g"/><line x1="156" y1="20" x2="156" y2="258" class="g"/><line x1="190" y1="20" x2="190" y2="258" class="g"/><line x1="224" y1="20" x2="224" y2="258" class="g"/><line x1="258" y1="20" x2="258" y2="258" class="g"/><rect x="88" y="88" width="102" height="102" fill="none" class="lp"/><text x="105.0" y="111.0" text-anchor="middle" class="num">2</text><text x="173.0" y="111.0" text-anchor="middle" class="num">2</text><text x="105.0" y="179.0" text-anchor="middle" class="num">2</text><text x="173.0" y="179.0" text-anchor="middle" class="num">2</text><text x="139.0" y="111.0" text-anchor="middle" class="num">1</text><text x="105.0" y="145.0" text-anchor="middle" class="num">1</text><text x="173.0" y="145.0" text-anchor="middle" class="num">1</text><text x="139.0" y="179.0" text-anchor="middle" class="num">1</text><text x="173.0" y="77.0" text-anchor="middle" class="num">1</text><text x="71.0" y="111.0" text-anchor="middle" class="num">1</text><text x="207.0" y="179.0" text-anchor="middle" class="num">1</text><text x="105.0" y="213.0" text-anchor="middle" class="num">1</text></svg></div>
+<div class="cap">Figure 1 A puzzle with 12 clues. The solution is a square loop of size 3×3, and no matter how far the puzzle is extended, this is the only solution.</div>
+
+<p>One can also bound the height and the width separately (each is at most 7<i class="v">n</i>/6 − 1 if there are <i class="v">n</i> clues), but bounding the width plus height gives a stronger restriction. What this document shows is the following theorem.</p>
+
+<div class="box">
+<b class="t">Theorem (what is to be shown)</b>
+<p>Suppose there are <i class="v">n</i> clues (the numbers are only 1 and 2) and that the solution loop is unique even on the infinite grid. Let the bounding rectangle of the solution loop have width <i class="v">w</i> cells and height <i class="v">h</i> cells, and let <i class="v">n</i><sub>1</sub> be the number of 1-clues. Then the following inequality holds.</p>
+<div class="eq">2 ( <i class="v">w</i> + <i class="v">h</i> ) + 8 + <i class="v">n</i><sub>1</sub> ≤ 4<i class="v">n</i></div>
+<p>Moreover, there is always at least one 1-clue (<i class="v">n</i><sub>1</sub> ≥ 1). It therefore follows that:</p>
+<div class="eq"><i class="v">w</i> + <i class="v">h</i> ≤ 2<i class="v">n</i> − 5</div>
+<p>In particular, when <i class="v">n</i> ≤ 11 we have <i class="v">w</i> + <i class="v">h</i> ≤ 17, and the shorter of the height and width is at most 8.</p>
+</div>
+
+<table>
+<tr><th>Number of clues <i class="v">n</i></th><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
+<tr><th>Upper bound on height + width (2<i class="v">n</i> − 5)</th><td>11</td><td>13</td><td>15</td><td>17</td><td>19</td><td>21</td></tr>
+<tr><th>Upper bound on the shorter side</th><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+</table>
+
+<p>This inequality also says that the more 1-clues there are, the smaller the loop becomes. For <i class="v">n</i> = 11 the relationship is as follows.</p>
+<table>
+<tr><th>Number of 1-clues <i class="v">n</i><sub>1</sub></th><td>1–2</td><td>3–4</td><td>5–6</td><td>7–8</td><td>9–10</td><td>11</td></tr>
+<tr><th>Upper bound on height + width</th><td>17</td><td>16</td><td>15</td><td>14</td><td>13</td><td>12</td></tr>
+</table>
+
+<div class="note">The outline of this proof was obtained by consulting a GPT-family model (Codex), and Claude checked each step. The theorem has also been mechanically verified with the Lean 4 proof assistant (no "sorry" is used, and only the 3 standard axioms are used). The proof in this document follows the same counting as the proof verified in Lean 4.</div>
+
+<h2>2. Definitions and preparation</h2>
+<p>Write <i class="v">C</i> for the uniquely determined solution loop. The loop <i class="v">C</i> divides the puzzle into two regions, "inside" and "outside". Also, since the loop <i class="v">C</i> encloses at least 1 cell, we have <i class="v">w</i> ≥ 1 and <i class="v">h</i> ≥ 1.</p>
+<p>The condition that the solution is unique can be restated as follows. However another loop different from <i class="v">C</i> is made, there is at least one clue for which that loop does not have the number of edges it passes along matching the number. Below we define the tools for rewriting part of the loop <i class="v">C</i> to make another loop.</p>
+
+<h3>2.1 Contact points, rays and another loop</h3>
+<p>The bounding rectangle of the loop <i class="v">C</i> has width <i class="v">w</i> cells. Therefore there are exactly <i class="v">w</i> + 1 vertical grid lines containing grid points that <i class="v">C</i> passes through, from the left end to the right end.</p>
+<p>For each of these <i class="v">w</i> + 1 vertical grid lines, among the grid points on that line through which <i class="v">C</i> passes, the <b>topmost point</b> and the <b>bottommost point</b> are each called a <b>contact point</b> (Figure 2).</p>
+<div class="fig"><svg viewBox="0 0 400 308" width="400" height="308"><rect x="104" y="86" width="34" height="34" class="in"/><rect x="206" y="154" width="34" height="34" class="in"/><rect x="138" y="120" width="34" height="34" class="in"/><rect x="104" y="154" width="34" height="34" class="in"/><rect x="104" y="120" width="34" height="34" class="in"/><rect x="70" y="154" width="34" height="34" class="in"/><rect x="172" y="154" width="34" height="34" class="in"/><rect x="138" y="86" width="34" height="34" class="in"/><rect x="172" y="188" width="34" height="34" class="in"/><rect x="138" y="154" width="34" height="34" class="in"/><rect x="70" y="120" width="34" height="34" class="in"/><rect x="138" y="188" width="34" height="34" class="in"/><rect x="172" y="120" width="34" height="34" class="in"/><line x1="36" y1="52" x2="274" y2="52" class="g"/><line x1="36" y1="86" x2="274" y2="86" class="g"/><line x1="36" y1="120" x2="274" y2="120" class="g"/><line x1="36" y1="154" x2="274" y2="154" class="g"/><line x1="36" y1="188" x2="274" y2="188" class="g"/><line x1="36" y1="222" x2="274" y2="222" class="g"/><line x1="36" y1="256" x2="274" y2="256" class="g"/><line x1="36" y1="52" x2="36" y2="256" class="g"/><line x1="70" y1="52" x2="70" y2="256" class="g"/><line x1="104" y1="52" x2="104" y2="256" class="g"/><line x1="138" y1="52" x2="138" y2="256" class="g"/><line x1="172" y1="52" x2="172" y2="256" class="g"/><line x1="206" y1="52" x2="206" y2="256" class="g"/><line x1="240" y1="52" x2="240" y2="256" class="g"/><line x1="274" y1="52" x2="274" y2="256" class="g"/><line x1="70" y1="188" x2="104" y2="188" class="lp"/><line x1="138" y1="188" x2="138" y2="222" class="lp"/><line x1="172" y1="86" x2="172" y2="120" class="lp"/><line x1="206" y1="120" x2="206" y2="154" class="lp"/><line x1="70" y1="120" x2="104" y2="120" class="lp"/><line x1="70" y1="120" x2="70" y2="154" class="lp"/><line x1="104" y1="188" x2="138" y2="188" class="lp"/><line x1="172" y1="120" x2="206" y2="120" class="lp"/><line x1="206" y1="188" x2="240" y2="188" class="lp"/><line x1="104" y1="86" x2="138" y2="86" class="lp"/><line x1="206" y1="188" x2="206" y2="222" class="lp"/><line x1="240" y1="154" x2="240" y2="188" class="lp"/><line x1="70" y1="154" x2="70" y2="188" class="lp"/><line x1="206" y1="154" x2="240" y2="154" class="lp"/><line x1="104" y1="86" x2="104" y2="120" class="lp"/><line x1="138" y1="222" x2="172" y2="222" class="lp"/><line x1="138" y1="86" x2="172" y2="86" class="lp"/><line x1="172" y1="222" x2="206" y2="222" class="lp"/><line x1="70" y1="120" x2="70" y2="21.400000000000006" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/><circle cx="70" cy="120" r="5" fill="#c0392b"/><line x1="104" y1="86" x2="104" y2="21.400000000000006" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/><circle cx="104" cy="86" r="5" fill="#c0392b"/><line x1="138" y1="86" x2="138" y2="21.400000000000006" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/><circle cx="138" cy="86" r="5" fill="#c0392b"/><line x1="172" y1="86" x2="172" y2="21.400000000000006" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/><circle cx="172" cy="86" r="5" fill="#c0392b"/><line x1="206" y1="120" x2="206" y2="21.400000000000006" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/><circle cx="206" cy="120" r="5" fill="#c0392b"/><line x1="240" y1="154" x2="240" y2="21.400000000000006" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/><circle cx="240" cy="154" r="5" fill="#c0392b"/><line x1="70" y1="188" x2="70" y2="286.6" stroke="#1f6fb2" stroke-width="2" stroke-dasharray="5 4"/><circle cx="70" cy="188" r="5" fill="#1f6fb2"/><line x1="104" y1="188" x2="104" y2="286.6" stroke="#1f6fb2" stroke-width="2" stroke-dasharray="5 4"/><circle cx="104" cy="188" r="5" fill="#1f6fb2"/><line x1="138" y1="222" x2="138" y2="286.6" stroke="#1f6fb2" stroke-width="2" stroke-dasharray="5 4"/><circle cx="138" cy="222" r="5" fill="#1f6fb2"/><line x1="172" y1="222" x2="172" y2="286.6" stroke="#1f6fb2" stroke-width="2" stroke-dasharray="5 4"/><circle cx="172" cy="222" r="5" fill="#1f6fb2"/><line x1="206" y1="222" x2="206" y2="286.6" stroke="#1f6fb2" stroke-width="2" stroke-dasharray="5 4"/><circle cx="206" cy="222" r="5" fill="#1f6fb2"/><line x1="240" y1="188" x2="240" y2="286.6" stroke="#1f6fb2" stroke-width="2" stroke-dasharray="5 4"/><circle cx="240" cy="188" r="5" fill="#1f6fb2"/><text x="254" y="41.8" class="t" fill="#c0392b">Upward ray</text><text x="254" y="273.0" class="t" fill="#1f6fb2">Downward ray</text></svg></div>
+<div class="cap">Figure 2 An example of a loop, with the contact points on each vertical grid line (the topmost point in red, the bottommost point in blue) and the rays</div>
+
+<div class="box">
+<b class="t">[Lemma 1] (number of contact points)</b>
+<p>On every vertical grid line, the topmost contact point and the bottommost contact point are different points. Therefore, if the total number of contact points is <i class="v">m</i>, the following holds.</p>
+<div class="eq"><i class="v">m</i> = 2 ( <i class="v">w</i> + 1 )</div>
+</div>
+
+<p>[Proof of Lemma 1]</p>
+<p>We consider separately the vertical grid lines at the two ends and those in between.</p>
+<ul>
+  <li>On the leftmost vertical grid line, the loop has no edges to the left of that line. Two edges leave a point of the loop on that line, but it cannot go left and it cannot go right with both edges, so at least one of them is a vertical edge. Hence the loop travels along that vertical line for at least one edge and passes through 2 or more points. The same holds for the rightmost vertical grid line.</li>
+  <li>On a vertical grid line in between, the loop has edges both to the left and to the right of that line. Since the loop is a single closed curve, it must cross from the left side to the right side and then return to the left side at another place. Each crossing passes through a different point on that line, so it passes through 2 or more points.</li>
+</ul>
+<p>Hence every vertical grid line has 2 distinct contact points. Since there are <i class="v">w</i> + 1 vertical grid lines, the total number of contact points is <i class="v">m</i> = 2(<i class="v">w</i> + 1). (End of proof)</p>
+
+<p>Next, we extend a ray from each contact point. The line extended straight along the grid line, upward from the topmost contact point and downward from the bottommost contact point, is called a <b>ray</b>. Since <i class="v">C</i> has no point above the upper contact point or below the lower contact point, a ray does not touch <i class="v">C</i> except at its starting point, and passes only outside <i class="v">C</i>. Also, two rays from two distinct contact points are either on different vertical lines or leave in opposite directions on the same vertical line, so they do not intersect each other.</p>
+
+<p>If we choose two distinct contact points, the loop <i class="v">C</i> is divided by those 2 points into 2 paths. We erase all the edges of one of those paths and, in its place, join the 2 rays from the 2 contact points along the frame of a large rectangle that is sufficiently far from all the clues (Figure 3).</p>
+<div class="fig"><svg viewBox="0 0 470 338" width="470" height="338"><line x1="36" y1="52" x2="274" y2="52" class="g"/><line x1="36" y1="86" x2="274" y2="86" class="g"/><line x1="36" y1="120" x2="274" y2="120" class="g"/><line x1="36" y1="154" x2="274" y2="154" class="g"/><line x1="36" y1="188" x2="274" y2="188" class="g"/><line x1="36" y1="222" x2="274" y2="222" class="g"/><line x1="36" y1="256" x2="274" y2="256" class="g"/><line x1="36" y1="52" x2="36" y2="256" class="g"/><line x1="70" y1="52" x2="70" y2="256" class="g"/><line x1="104" y1="52" x2="104" y2="256" class="g"/><line x1="138" y1="52" x2="138" y2="256" class="g"/><line x1="172" y1="52" x2="172" y2="256" class="g"/><line x1="206" y1="52" x2="206" y2="256" class="g"/><line x1="240" y1="52" x2="240" y2="256" class="g"/><line x1="274" y1="52" x2="274" y2="256" class="g"/><line x1="150" y1="188" x2="184" y2="188" class="lp"/><line x1="218" y1="188" x2="218" y2="222" class="lp"/><line x1="252" y1="86" x2="252" y2="120" class="cut"/><line x1="286" y1="120" x2="286" y2="154" class="cut"/><line x1="150" y1="120" x2="184" y2="120" class="lp"/><line x1="150" y1="120" x2="150" y2="154" class="lp"/><line x1="184" y1="188" x2="218" y2="188" class="lp"/><line x1="252" y1="120" x2="286" y2="120" class="cut"/><line x1="286" y1="188" x2="320" y2="188" class="cut"/><line x1="184" y1="86" x2="218" y2="86" class="cut"/><line x1="286" y1="188" x2="286" y2="222" class="cut"/><line x1="320" y1="154" x2="320" y2="188" class="cut"/><line x1="150" y1="154" x2="150" y2="188" class="lp"/><line x1="286" y1="154" x2="320" y2="154" class="cut"/><line x1="184" y1="86" x2="184" y2="120" class="lp"/><line x1="218" y1="222" x2="252" y2="222" class="lp"/><line x1="218" y1="86" x2="252" y2="86" class="cut"/><line x1="252" y1="222" x2="286" y2="222" class="cut"/><rect x="41.19999999999999" y="18.0" width="387.59999999999997" height="272.0" fill="none" stroke="#999" stroke-dasharray="2 5"/><path d="M184 86 L184 18.0 L41.19999999999999 18.0 L41.19999999999999 290.0 L252 290.0 L252 222" fill="none" stroke="#c0392b" stroke-width="3"/><circle cx="184" cy="86" r="5.5" fill="#c0392b"/><circle cx="252" cy="222" r="5.5" fill="#c0392b"/><text x="47.19999999999999" y="10.0" class="t" fill="#777">Far frame (in reality much farther away)</text><text x="150" y="330" class="t">Gray dotted: erased part   Red: newly traversed path</text></svg></div>
+<div class="cap">Figure 3 Another loop obtained by erasing the part between two contact points and reconnecting with 2 rays and a far frame</div>
+
+<p>Since the rays do not touch <i class="v">C</i> except at their starting points and the 2 rays do not intersect each other, the figure obtained in this way is always a single closed loop. Also, since the frame is sufficiently far away, it touches no clue cell. Therefore, for a given clue cell, the number of edges of that cell that the new loop passes along is given by the following formula.</p>
+<div class="eq">(count for the new loop) = (original number) + (number of edges of the cell that the rays pass along) − (number of edges of the cell contained in the erased path)</div>
+<p>If, for every clue cell, "the number of edges that the rays pass along" and "the number of edges contained in the erased path" are equal, then this new loop satisfies all the clues. Since it is a loop different from the original loop <i class="v">C</i>, such a situation contradicts the uniqueness of the solution.</p>
+
+<h3>2.2 Marked edges and gaps</h3>
+<p>Among the edges that make up the loop <i class="v">C</i>, we mark those that are an edge of at least one clue cell. These are called <b>marked edges</b>, and we write <i class="v">f</i> for their number.</p>
+<p>Here we check that <i class="v">f</i> ≥ 2. If there were 0 clues, any loop would be a solution, so there is at least 1 clue. Since a clue's number is 1 or 2, there are edges that are used, and <i class="v">f</i> ≥ 1. If <i class="v">f</i> = 1, then the clues in the puzzle would be limited to 1-clues that use only that one marked edge (1 clue, or 2 clues that sandwich that edge from both sides). However, rectangular loops that contain that one edge and do not pass along the remaining edges of the adjacent cells can be made in arbitrarily many ways by changing the size. This contradicts the uniqueness of the solution, so <i class="v">f</i> ≥ 2.</p>
+<p>If we remove all <i class="v">f</i> marked edges from the loop <i class="v">C</i>, the loop is divided into <i class="v">f</i> connected parts. These are called <b>gaps</b>. Where 2 marked edges lie consecutively, the single grid point between them forms a gap by itself. The edges contained in a gap are not edges of any clue cell.</p>
+
+<h2>3. Estimate using vertical rays</h2>
+<p>In this section, using only vertical rays, we derive an inequality relating the width <i class="v">w</i> and the placement of the clues.</p>
+<p>Since a ray passes only outside the loop <i class="v">C</i>, it never passes along an edge of a clue cell that is inside the loop. Also, the only grid point of <i class="v">C</i> on a ray is its starting point, so <b>a ray never passes along an edge whose two endpoints are both on <i class="v">C</i></b>. Furthermore, a vertical ray can pass along only vertical edges of cells.</p>
+
+<h3>3.1 Rays passing along an edge of a 2-clue</h3>
+<p>First, we sort out what happens in the puzzle when a vertical ray passes along an edge of a 2-clue cell.</p>
+
+<div class="box">
+<b class="t">[Lemma 2] (structure when a ray hits a 2-clue)</b>
+<p>When a vertical ray passes along an edge of some 2-clue cell, the following 3 statements hold.</p>
+<ol>
+  <li>That 2-cell is outside the loop <i class="v">C</i>, and the 2 edges it uses are one vertical edge and one horizontal edge that are adjacent.</li>
+  <li>The only edge that the vertical ray passes along is the one remaining vertical edge that is not used, and this is the only vertical ray passing along an edge of this cell.</li>
+  <li>The grid point <i class="v">v</i> where the 2 edges used by that cell meet is not a contact point, and is a gap consisting of just one point sandwiched between 2 marked edges.</li>
+</ol>
+</div>
+
+<div class="fig"><svg viewBox="0 0 390 260" width="390" height="260"><rect x="80" y="150" width="40" height="40" class="in"/><rect x="80" y="110" width="40" height="40" class="in"/><rect x="80" y="70" width="40" height="40" class="in"/><rect x="120" y="150" width="40" height="40" class="in"/><rect x="120" y="110" width="40" height="40" class="clue"/><text x="140.0" y="136.0" text-anchor="middle" class="num">2</text><line x1="40" y1="230" x2="200" y2="230" class="g"/><line x1="40" y1="190" x2="200" y2="190" class="g"/><line x1="40" y1="150" x2="200" y2="150" class="g"/><line x1="40" y1="110" x2="200" y2="110" class="g"/><line x1="40" y1="70" x2="200" y2="70" class="g"/><line x1="40" y1="30" x2="200" y2="30" class="g"/><line x1="40" y1="230" x2="40" y2="30" class="g"/><line x1="80" y1="230" x2="80" y2="30" class="g"/><line x1="120" y1="230" x2="120" y2="30" class="g"/><line x1="160" y1="230" x2="160" y2="30" class="g"/><line x1="200" y1="230" x2="200" y2="30" class="g"/><path d="M80 190 L160 190 L160 150 L120 150 L120 70 L80 70 Z" fill="none" class="lp"/><line x1="160" y1="150" x2="160.0" y2="46.000000000000014" stroke="#c0392b" stroke-width="2.4" stroke-dasharray="6 4"/><circle cx="160" cy="150" r="5.5" fill="#c0392b"/><circle cx="120" cy="150" r="6.5" fill="none" stroke="#1f6fb2" stroke-width="2.6"/><text x="124.80000000000001" y="161.20000000000002" class="t" fill="#1f6fb2" text-anchor="start">v</text><text x="168.0" y="58.00000000000001" class="t" fill="#c0392b" text-anchor="start">Ray</text><text x="212.0" y="110.0" class="t" fill="#222" text-anchor="start">The 2-cell is outside the loop.</text><text x="212.0" y="128.0" class="t" fill="#222" text-anchor="start">It uses its bottom and left edges,</text><text x="212.0" y="146.0" class="t" fill="#222" text-anchor="start">and the ray passes along its right edge.</text><text x="212.0" y="174.0" class="t" fill="#1f6fb2" text-anchor="start">The blue circle v is not a contact point</text></svg></div>
+<div class="cap">Figure 4 A ray passing along the right edge of a 2-cell (outside the loop, using its bottom and left edges). The point <i class="v">v</i> where the 2 edges meet is marked with a blue circle.</div>
+
+<p>[Proof of Lemma 2]</p>
+<p>Since a ray passes only outside the loop, this 2-cell is outside the loop <i class="v">C</i>.</p>
+<p>We show 1. We split into cases according to the directions of the 2 edges that this 2-cell uses.</p>
+<ul>
+  <li>If it uses the 2 horizontal edges, top and bottom: both endpoints of each of the left and right vertical edges are on <i class="v">C</i>, so a vertical ray cannot pass along them.</li>
+  <li>If it uses the 2 vertical edges, left and right: the remaining 2 edges are horizontal, so a vertical ray cannot pass along them.</li>
+</ul>
+<p>Therefore, the 2 edges it uses are one vertical edge and one horizontal edge that are adjacent.</p>
+<p>We show 2. By 1, there is only one vertical edge that is not used. By the symmetry of up/down and left/right, we explain the case in which the edges used are the left edge and the bottom edge and the ray passes along the right edge (Figure 4). The lower endpoint of the right edge is on <i class="v">C</i>, and the upper endpoint is not on <i class="v">C</i> (if the upper endpoint were also on <i class="v">C</i>, both endpoints would be on <i class="v">C</i> and the ray could not pass along it). Since a ray does not touch <i class="v">C</i> except at its starting point, the only vertical ray passing along the right edge is the one going straight up from the lower endpoint.</p>
+<p>We show 3. In the orientation of Figure 4, let <i class="v">v</i> be the point where the left edge and the bottom edge that are used meet.</p>
+<ul>
+  <li>Directly above <i class="v">v</i> is the other endpoint of the left edge that is used. This point is also a point of <i class="v">C</i>, so <i class="v">v</i> is not the topmost point on its vertical line.</li>
+  <li>The loop <i class="v">C</i> crosses once, by the bottom edge that is used, between the vertical line containing <i class="v">v</i> and the vertical line immediately to its right. Since the loop is closed, it must cross back between these 2 vertical lines once more at another place. On the vertical line to the right, the starting point of the ray (the point at the same height as <i class="v">v</i>) is the topmost point. Therefore the place where it returns is below <i class="v">v</i>, and on the vertical line containing <i class="v">v</i> there is also a point of <i class="v">C</i> below <i class="v">v</i>. Hence <i class="v">v</i> is not the bottommost point either.</li>
+</ul>
+<p>It follows that <i class="v">v</i> is not a contact point. Also, both edges of <i class="v">C</i> incident to <i class="v">v</i> are edges of this 2-cell and are marked, so <i class="v">v</i> is a gap of just one point. (End of proof)</p>
+
+<h3>3.2 Assigning contact points to gaps</h3>
+<p>According to the behaviour of the vertical ray leaving each contact point, we assign some contact points each to one gap by the following 3 rules. A contact point to which none of the rules applies is not assigned.</p>
+<ul>
+  <li><b>Rule 1</b>: When the ray does not pass along an edge of any clue cell, the contact point is assigned to the gap that contains the contact point itself.</li>
+  <li><b>Rule 2</b>: When the ray passes along an edge of some 2-clue cell, choose one such 2-clue and assign the contact point to the one-point gap <i class="v">v</i> determined by [Lemma 2].</li>
+  <li><b>Rule 3</b>: When the ray does not pass along an edge of any 2-clue, passes along an edge of exactly one 1-clue <i class="v">X</i> only, and the edge of <i class="v">X</i> attached to the contact point is a marked edge of <i class="v">C</i> that is not shared with another clue, the contact point is assigned to the gap on the opposite side across that marked edge.</li>
+</ul>
+
+<div class="box">
+<b class="t">[Lemma 3] (number of contact points assigned to one gap)</b>
+<p>By Rules 1 to 3, 2 or more contact points are never assigned to the same single gap.</p>
+</div>
+
+<p>[Proof of Lemma 3]</p>
+<p>Suppose that 2 or more contact points are assigned to some gap <i class="v">S</i>; we derive a contradiction.</p>
+<p><b>Case 1: <i class="v">S</i> has a contact point <i class="v">P</i> assigned by Rule 2.</b></p>
+<p>In this case <i class="v">S</i> is a one-point gap consisting only of the common point <i class="v">v</i> of the 2 adjacent edges used by some 2-clue <i class="v">Y</i>.</p>
+<ul>
+  <li>By [Lemma 2], <i class="v">v</i> is not a contact point, so no contact point is assigned to <i class="v">S</i> by Rule 1.</li>
+  <li>The 2 marked edges attached to <i class="v">v</i> are both edges of the 2-clue <i class="v">Y</i>. Rule 3 assigns across a marked edge that is used only by a 1-clue, so no contact point is assigned to <i class="v">S</i> by Rule 3 either.</li>
+  <li><i class="v">Y</i> is the only cell that has both of these 2 edges as its edges. By [Lemma 2], only one vertical ray hits <i class="v">Y</i>, so the only contact point assigned to <i class="v">S</i> by Rule 2 is <i class="v">P</i>.</li>
+</ul>
+<p>Hence in this case 2 or more contact points are never assigned to <i class="v">S</i>.</p>
+
+<p><b>Case 2: The 2 contact points <i class="v">P</i>, <i class="v">Q</i> assigned to <i class="v">S</i> are both by Rule 1 or Rule 3.</b></p>
+<p>Since <i class="v">f</i> ≥ 2, the marked edges attached to the two ends of the gap <i class="v">S</i> are 2 distinct edges. For a contact point assigned by Rule 3, we also include the one marked edge lying between that contact point and <i class="v">S</i>, and erase the path between <i class="v">P</i> and <i class="v">Q</i> on the side that passes through <i class="v">S</i>. Then we reconnect with the 2 rays from <i class="v">P</i>, <i class="v">Q</i> and the far frame, making a new loop.</p>
+<p>Note that when <i class="v">P</i> and <i class="v">Q</i> are both assigned by Rule 3, the marked edges they each cross are the 2 distinct edges at the two ends of <i class="v">S</i>. This is because the only contact point that enters across a given edge is the one other endpoint of that edge. Since a 1-clue uses only one edge, these 2 edges belong to 2 different 1-clues. Also, since at least one edge or a distinct path remains in the remaining path (if the 2 marked edges were connected at one point on the side opposite to <i class="v">S</i>, <i class="v">P</i> and <i class="v">Q</i> would be the same point), this becomes a single loop different from <i class="v">C</i>.</p>
+<p>We examine how the number of each clue changes in this new loop.</p>
+<ul>
+  <li>The edges inside the gap <i class="v">S</i> are not marked, so erasing them changes no clue's number.</li>
+  <li>A ray from a contact point of Rule 1 passes along no edge of any clue, so it changes no number.</li>
+  <li>For a contact point of Rule 3, the ray passes along one edge of exactly one 1-clue <i class="v">X</i> (+1), and at the same time one marked edge used only by <i class="v">X</i> is erased (−1). The net change is 0, and it does not affect the edges of other clues.</li>
+</ul>
+<p>Therefore another loop is produced in which no clue's number changes, which contradicts the uniqueness of the solution.</p>
+<p>Since a contradiction arises in both Case 1 and Case 2, at most 1 contact point is assigned to a single gap. (End of proof)</p>
+
+<h3>3.3 Counting the contact points that were not assigned</h3>
+<p>Let <i class="v">g</i> be the number of gaps to which a contact point is assigned by one of Rules 1 to 3. By [Lemma 3], the number of assigned contact points is exactly <i class="v">g</i>.</p>
+<p>Next we estimate the number of contact points that were not assigned to any gap. We divide the 1-clues into the following 2 types according to the direction of the one edge they use.</p>
+<ul>
+  <li><b>Vertical-edge 1</b>: a 1-clue whose used edge is a vertical edge.</li>
+  <li><b>Horizontal-edge 1</b>: a 1-clue whose used edge is a horizontal edge.</li>
+</ul>
+<p>We name the configurations in which 2 1-clues are side by side with a ray passing between them.</p>
+<ul>
+  <li><b>Left-right pair</b>: 2 horizontally adjacent horizontal-edge 1s such that a <b>vertical</b> ray passes along the vertical edge between them. In this case the cell on the right is called the <b>right cell of the left-right pair</b>. Let <i class="v">A</i> be the number of such pairs.</li>
+  <li><b>Up-down pair</b>: 2 vertically adjacent vertical-edge 1s such that a <b>horizontal</b> ray passes along the horizontal edge between them. In this case the upper cell is called the <b>upper cell of the up-down pair</b>. Let <i class="v">A</i><sup>∗</sup> be the number of such pairs.</li>
+</ul>
+<p>A horizontal ray is, in the same way as for the vertical case, the line extended to the left from the leftmost point the loop passes through on each horizontal line, and to the right from the rightmost point. The up-down pairs come into play in Section 4, when the vertical and horizontal estimates are added together.</p>
+<p>Let <i class="v">B</i> be the number of vertical-edge 1s that are <b>not the upper cell of an up-down pair</b>. Among them, let <i class="v">B′</i> be the number of those for which a vertical ray passes along an edge. Also, let <i class="v">d</i><sub>hor</sub> be the number of horizontal edges that are used by (shared between) two clue cells.</p>
+
+<div class="box">
+<b class="t">[Lemma 4] (estimate of the unassigned contact points)</b>
+<p>For the total number <i class="v">m</i> of contact points, the following inequality holds.</p>
+<div class="eq"><i class="v">m</i> ≤ <i class="v">g</i> + <i class="v">B′</i> + <i class="v">A</i> + 2<i class="v">d</i><sub>hor</sub></div>
+</div>
+
+<div class="fig"><svg viewBox="0 0 600 220" width="600" height="220"><rect x="60" y="110" width="40" height="40" class="clue"/><text x="80.0" y="136.0" text-anchor="middle" class="num">1</text><rect x="100" y="110" width="40" height="40" class="clue"/><text x="120.0" y="136.0" text-anchor="middle" class="num">1</text><path d="M36.0 150 L164.0 150" fill="none" class="lp"/><line x1="100" y1="150" x2="100.0" y2="54.0" stroke="#c0392b" stroke-width="2.4" stroke-dasharray="6 4"/><circle cx="100" cy="150" r="5.5" fill="#c0392b"/><text x="20.0" y="174.0" class="t" fill="#222" text-anchor="start">(a) Horizontal-edge 1s side by side</text><rect x="280.0" y="70" width="40" height="40" class="clue"/><text x="300.0" y="96.0" text-anchor="middle" class="num">1</text><rect x="280.0" y="110" width="40" height="40" class="clue"/><text x="300.0" y="136.0" text-anchor="middle" class="num">2</text><path d="M256.0 110 L320.0 110 L320.0 150" fill="none" class="lp"/><line x1="320.0" y1="110" x2="320.0" y2="50.0" stroke="#c0392b" stroke-width="2.4" stroke-dasharray="6 4"/><circle cx="320.0" cy="110" r="5.5" fill="#c0392b"/><text x="216.0" y="174.0" class="t" fill="#222" text-anchor="start">(b) Used edge shared with another clue</text><rect x="480.0" y="90.0" width="40" height="40" class="clue"/><text x="500.0" y="116.0" text-anchor="middle" class="num">1</text><path d="M480.0 154.0 L480.0 66.0" fill="none" class="lp"/><line x1="520.0" y1="154.0" x2="520.0" y2="54.0" stroke="#c0392b" stroke-width="2.4" stroke-dasharray="6 4"/><circle cx="520.0" cy="154.0" r="5.5" fill="#c0392b"/><text x="444.0" y="174.0" class="t" fill="#222" text-anchor="start">(c) Vertical-edge 1</text></svg></div>
+<div class="cap">Figure 5 Three configurations in which a vertical ray hits a 1-clue. (a) Horizontal-edge 1s side by side, (b) a configuration in which the horizontal edge being used is shared with another clue, (c) a configuration in which the ray passes along the opposite edge of a vertical-edge 1</div>
+
+<p>[Proof of Lemma 4]</p>
+<p>Consider a contact point <i class="v">P</i> that was not assigned to any gap. Since Rule 1 does not apply to <i class="v">P</i>, its ray passes along an edge of at least one clue. Also, since Rule 2 does not apply, it passes along an edge of no 2-clue. Therefore, all the clues that the ray of <i class="v">P</i> passes along are 1-clues.</p>
+<p>We check the positional relations in which a vertical ray passes along an edge of a 1-clue (Figure 5).</p>
+<ul>
+  <li><b>The case of a vertical-edge 1</b> (Figure 5 (c)): the vertical edge being used is on <i class="v">C</i>, so the ray cannot pass along it. The only edge it can pass along is the one vertical edge on the opposite side, and at most 1 vertical ray passes along that edge.</li>
+  <li><b>The case of a horizontal-edge 1</b> (Figure 5 (a)(b)): both endpoints of the horizontal edge being used are on <i class="v">C</i>. Since the only point of <i class="v">C</i> on a ray is its starting point, the ray starts from one endpoint of this horizontal edge (that is, from <i class="v">P</i>) and passes along a vertical edge of this cell in its very first step. The cells touching that first-step vertical edge are only the 2 cells on its left and right, so the number of horizontal-edge 1s whose edges a single ray passes along is at most 2.</li>
+</ul>
+<p>We count the unassigned contact points <i class="v">P</i> by dividing into the following 3 cases.</p>
+
+<p><b>Case 1: the ray passes along an edge of at least one vertical-edge 1.</b></p>
+<p>Among the vertical-edge 1s whose edges the ray passes along, let <i class="v">q</i> be the <b>lowest one</b>. Then <i class="v">q</i> is not the upper cell of an up-down pair. The reason is as follows (Figure 6).</p>
+<div class="fig"><svg viewBox="0 0 490 260" width="490" height="260"><rect x="80" y="110" width="40" height="40" class="clue"/><text x="100.0" y="136.0" text-anchor="middle" class="num">1</text><rect x="80" y="150" width="40" height="40" class="clue"/><text x="100.0" y="176.0" text-anchor="middle" class="num">1</text><line x1="40" y1="230" x2="240" y2="230" class="g"/><line x1="40" y1="190" x2="240" y2="190" class="g"/><line x1="40" y1="150" x2="240" y2="150" class="g"/><line x1="40" y1="110" x2="240" y2="110" class="g"/><line x1="40" y1="70" x2="240" y2="70" class="g"/><line x1="40" y1="30" x2="240" y2="30" class="g"/><line x1="40" y1="230" x2="40" y2="30" class="g"/><line x1="80" y1="230" x2="80" y2="30" class="g"/><line x1="120" y1="230" x2="120" y2="30" class="g"/><line x1="160" y1="230" x2="160" y2="30" class="g"/><line x1="200" y1="230" x2="200" y2="30" class="g"/><line x1="240" y1="230" x2="240" y2="30" class="g"/><path d="M80 214.0 L80 86.0" fill="none" class="lp"/><line x1="80" y1="150" x2="184.0" y2="150.0" stroke="#c0392b" stroke-width="2.4" stroke-dasharray="6 4"/><circle cx="80" cy="150" r="5.5" fill="#c0392b"/><line x1="120" y1="222.0" x2="120.0" y2="53.999999999999986" stroke="#1f6fb2" stroke-width="2.4" stroke-dasharray="6 4"/><circle cx="120" cy="222.0" r="5.5" fill="#1f6fb2"/><circle cx="120" cy="150" r="5" fill="none" stroke="#444" stroke-width="2.6"/><text x="90.0" y="98.0" class="t" fill="#222" text-anchor="start">q</text><text x="90.0" y="208.0" class="t" fill="#222" text-anchor="start">q'</text><text x="62.0" y="154.0" class="t" fill="#222" text-anchor="start">z</text><text x="126.0" y="161.20000000000002" class="t" fill="#222" text-anchor="start">z'</text><text x="252.0" y="74.0" class="t" fill="#222" text-anchor="start">Vertical-edge 1s stacked (using their left edges).</text><text x="252.0" y="98.0" class="t" fill="#c0392b" text-anchor="start">Red: horizontal ray passing between the 2 cells.</text><text x="252.0" y="116.0" class="t" fill="#c0392b" text-anchor="start">It leaves from z, so z′ is not a point of the loop.</text><text x="252.0" y="140.0" class="t" fill="#1f6fb2" text-anchor="start">Blue: vertical ray along the right edge of q.</text><text x="252.0" y="158.0" class="t" fill="#1f6fb2" text-anchor="start">It cannot stop at z′, so it also passes along the right edge of q′.</text></svg></div>
+<div class="cap">Figure 6 If a vertical ray hits the upper cell q of an up-down pair, it also hits the lower cell q′</div>
+<p>Suppose that <i class="v">q</i> is the upper cell of an up-down pair. Then the cell <i class="v">q′</i> immediately below is also a vertical-edge 1, and a horizontal ray passes along the horizontal edge between the two cells. A horizontal ray starts from an endpoint of an edge used by a 1-clue and passes along an edge of that cell in its first step, so it starts from one endpoint <i class="v">z</i> of this horizontal edge. <i class="v">z</i> is an endpoint of the vertical edge used by both <i class="v">q</i> and <i class="v">q′</i>. In other words, the 2 cells use the edge on the same side (the left in Figure 6). The other endpoint <i class="v">z′</i> of the horizontal edge lies partway along the horizontal ray, so it is not a point of <i class="v">C</i>.</p>
+<p>The vertical ray passing along an edge of <i class="v">q</i> passes along the edge opposite to the one <i class="v">q</i> uses (the right edge in Figure 6). The lower endpoint of this edge is <i class="v">z′</i>. Since <i class="v">z′</i> is not a point of <i class="v">C</i>, it is not the starting point of a ray. Since the ray is straight, it passes through <i class="v">z′</i> and also passes along the opposite edge of <i class="v">q′</i>, immediately below. Then <i class="v">q′</i> is a vertical-edge 1 whose edge the ray passes along and which lies below <i class="v">q</i>. This contradicts <i class="v">q</i> being the lowest.</p>
+<p>Therefore <i class="v">q</i> is a "vertical-edge 1 that is not the upper cell of an up-down pair" and the ray passes along its edge. We associate <i class="v">P</i> with this <i class="v">q</i>. Since at most 1 ray passes along an edge of a single vertical-edge 1, distinct contact points are never associated with the same cell. Hence the number of contact points in this case is at most <i class="v">B′</i>.</p>
+
+<p><b>Case 2: the ray passes along no edge of a vertical-edge 1, and passes along edges of 2 horizontal-edge 1s</b> (Figure 5 (a)).</p>
+<p>The 2 horizontal-edge 1s are adjacent on the left and right of the first-step edge of the ray. This is a left-right pair. We associate <i class="v">P</i> with its right cell. Since at most 1 vertical ray passes along the left edge of a single cell, distinct contact points are never associated with the same cell. Hence the number of contact points in this case is at most <i class="v">A</i>.</p>
+
+<p><b>Case 3: the ray passes along no edge of a vertical-edge 1, and passes along an edge of exactly 1 horizontal-edge 1 only</b> (Figure 5 (b)).</p>
+<p>Let that horizontal-edge 1 be <i class="v">X</i>. <i class="v">P</i> is an endpoint of the horizontal edge that <i class="v">X</i> uses. The only reason it was nevertheless not assigned by Rule 3 is that this horizontal edge is shared with another clue. We associate <i class="v">P</i> with <i class="v">P</i> as an endpoint of that shared horizontal edge. There are <i class="v">d</i><sub>hor</sub> shared horizontal edges and each edge has 2 endpoints, so the number of contact points in this case is at most 2<i class="v">d</i><sub>hor</sub>.</p>
+
+<p>Adding the <i class="v">g</i> assigned contact points and the contact points of Cases 1 to 3, we obtain <i class="v">m</i> ≤ <i class="v">g</i> + <i class="v">B′</i> + <i class="v">A</i> + 2<i class="v">d</i><sub>hor</sub>. (End of proof)</p>
+
+<h3>3.4 Improvement using the left and right walls</h3>
+<p>By definition, <i class="v">g</i> ≤ <i class="v">f</i> and <i class="v">B′</i> ≤ <i class="v">B</i>. Here, by looking at the vertical lines at the left and right ends, we show that a difference of at least 2 arises in total.</p>
+
+<div class="box">
+<b class="t">[Lemma 5] (improvement using the left and right walls)</b>
+<p>The following inequality holds.</p>
+<div class="eq">( <i class="v">f</i> − <i class="v">g</i> ) + ( <i class="v">B</i> − <i class="v">B′</i> ) ≥ 2</div>
+<p>That is, the sum of the number of "gaps to which no contact point is assigned" and the number of "vertical-edge 1s that are not the upper cell of an up-down pair and for which no vertical ray passes along an edge" is at least 2.</p>
+</div>
+
+<p>[Proof of Lemma 5]</p>
+<p>Among the vertical grid lines that the loop <i class="v">C</i> touches, call the leftmost vertical line the <b>left wall</b> and the rightmost vertical line the <b>right wall</b>. First we show that there is at least one "gap" or "vertical-edge 1" satisfying the condition near the left wall.</p>
+<p>We split into cases according to whether there is a clue in the column immediately to the left of the left wall (the column immediately outside the wall).</p>
+
+<p><b>Case 1: there is a clue in the column immediately outside the left wall.</b></p>
+<p>Among the clues in this column, let <i class="v">q</i> be the <b>lowest one</b>. Since the cell <i class="v">q</i> is outside the left wall, the only edge of it that can be an edge of the loop <i class="v">C</i> is the right vertical edge (the edge lying on the left wall). Since a clue's number is 1 or 2, <i class="v">q</i> is a vertical-edge 1 that uses only its right edge.</p>
+<ul>
+  <li>The edge opposite to <i class="v">q</i>'s used edge (the left vertical edge) lies further to the left of the left wall. All vertical rays pass along vertical lines that touch the loop, so none passes along this edge.</li>
+  <li><i class="v">q</i> is not the upper cell of an up-down pair. To be the upper cell of an up-down pair, the cell immediately below would also have to be a clue, but <i class="v">q</i> is the lowest clue in this column.</li>
+</ul>
+<p>Thus we have found one "vertical-edge 1 that is not the upper cell of an up-down pair and for which no vertical ray passes along an edge".</p>
+
+<p><b>Case 2: there is no clue in the column immediately outside the left wall.</b></p>
+<p>Since a clue's number is 1 or 2, every clue cell must have at least 1 edge of <i class="v">C</i>. Therefore no clue can exist in a column 2 or more columns to the left of the left wall. In Case 2 there is no clue in the immediately outside column either, so there is no clue at all to the left of the left wall.</p>
+<p>First we show that every edge of the loop <i class="v">C</i> lying on the left wall is used by the clue of the cell immediately to its right (inside the loop). Choose one edge of <i class="v">C</i> lying on the left wall and erase it. Its two endpoints are each the leftmost point that <i class="v">C</i> passes through on its horizontal grid line. So we extend horizontal rays straight to the left from those 2 points and connect them with a sufficiently far frame (Figure 7).</p>
+<div class="fig"><svg viewBox="0 0 490 220" width="490" height="220"><rect x="120" y="150" width="40" height="40" class="in"/><rect x="120" y="110" width="40" height="40" class="in"/><rect x="120" y="70" width="40" height="40" class="in"/><rect x="120" y="30" width="40" height="40" class="in"/><rect x="160" y="150" width="40" height="40" class="in"/><rect x="160" y="110" width="40" height="40" class="in"/><rect x="160" y="70" width="40" height="40" class="in"/><rect x="160" y="30" width="40" height="40" class="in"/><rect x="200" y="150" width="40" height="40" class="in"/><rect x="200" y="110" width="40" height="40" class="in"/><rect x="200" y="70" width="40" height="40" class="in"/><rect x="200" y="30" width="40" height="40" class="in"/><line x1="40" y1="190" x2="280" y2="190" class="g"/><line x1="40" y1="150" x2="280" y2="150" class="g"/><line x1="40" y1="110" x2="280" y2="110" class="g"/><line x1="40" y1="70" x2="280" y2="70" class="g"/><line x1="40" y1="30" x2="280" y2="30" class="g"/><line x1="40" y1="190" x2="40" y2="30" class="g"/><line x1="80" y1="190" x2="80" y2="30" class="g"/><line x1="120" y1="190" x2="120" y2="30" class="g"/><line x1="160" y1="190" x2="160" y2="30" class="g"/><line x1="200" y1="190" x2="200" y2="30" class="g"/><line x1="240" y1="190" x2="240" y2="30" class="g"/><line x1="280" y1="190" x2="280" y2="30" class="g"/><path d="M120 190 L120 150" fill="none" class="lp"/><path d="M120 110 L120 30" fill="none" class="lp"/><path d="M120 150 L120 110" fill="none" class="cut"/><path d="M120 30 L240 30" fill="none" class="lp"/><path d="M120 190 L240 190" fill="none" class="lp"/><line x1="120" y1="150" x2="24.000000000000004" y2="150.0" stroke="#c0392b" stroke-width="2.4" stroke-dasharray="6 4"/><circle cx="120" cy="150" r="5.5" fill="#c0392b"/><line x1="120" y1="110" x2="24.000000000000004" y2="110.0" stroke="#c0392b" stroke-width="2.4" stroke-dasharray="6 4"/><circle cx="120" cy="110" r="5.5" fill="#c0392b"/><text x="292.0" y="70.0" class="t" fill="#222" text-anchor="start">Erase one wall edge and extend</text><text x="292.0" y="88.0" class="t" fill="#222" text-anchor="start">rays to the left from both ends.</text><text x="292.0" y="118.0" class="t" fill="#222" text-anchor="start">If the outside column has no clue and</text><text x="292.0" y="136.0" class="t" fill="#222" text-anchor="start">no clue inside uses the erased edge,</text><text x="292.0" y="154.0" class="t" fill="#222" text-anchor="start">this becomes another solution.</text></svg></div>
+<div class="cap">Figure 7 Another loop obtained by erasing one edge of the left wall and extending rays to the left from both ends</div>
+<p>The figure obtained in this way is a single loop different from <i class="v">C</i>. The 2 horizontal rays pass only along edges of cells to the left of the left wall, where there is no clue at all. Therefore the only clues whose numbers can change in this loop are those that use the erased edge. Since the solution is unique, there must be a clue that uses the erased edge. Since there is no clue immediately outside the left wall, there is a clue in the cell immediately to the right (inside the loop), and it uses that edge. Hence every edge of <i class="v">C</i> lying on the left wall is a marked edge, and the only clues that use it are those of cells inside.</p>
+
+<div class="fig"><svg viewBox="0 0 490 300" width="490" height="300"><rect x="120" y="190" width="40" height="40" class="in"/><rect x="120" y="150" width="40" height="40" class="in"/><rect x="120" y="110" width="40" height="40" class="in"/><rect x="120" y="70" width="40" height="40" class="in"/><rect x="160" y="190" width="40" height="40" class="in"/><rect x="160" y="150" width="40" height="40" class="in"/><rect x="160" y="110" width="40" height="40" class="in"/><rect x="160" y="70" width="40" height="40" class="in"/><rect x="200" y="190" width="40" height="40" class="in"/><rect x="200" y="150" width="40" height="40" class="in"/><rect x="200" y="110" width="40" height="40" class="in"/><rect x="200" y="70" width="40" height="40" class="in"/><rect x="80" y="230" width="40" height="40" class="ext"/><rect x="80" y="190" width="40" height="40" class="ext"/><rect x="80" y="150" width="40" height="40" class="ext"/><rect x="80" y="110" width="40" height="40" class="ext"/><rect x="80" y="70" width="40" height="40" class="ext"/><rect x="80" y="30" width="40" height="40" class="ext"/><rect x="120" y="190" width="40" height="40" class="clue"/><text x="140.0" y="216.0" text-anchor="middle" class="num">2</text><rect x="120" y="150" width="40" height="40" class="clue"/><text x="140.0" y="176.0" text-anchor="middle" class="num">1</text><line x1="40" y1="270" x2="280" y2="270" class="g"/><line x1="40" y1="230" x2="280" y2="230" class="g"/><line x1="40" y1="190" x2="280" y2="190" class="g"/><line x1="40" y1="150" x2="280" y2="150" class="g"/><line x1="40" y1="110" x2="280" y2="110" class="g"/><line x1="40" y1="70" x2="280" y2="70" class="g"/><line x1="40" y1="30" x2="280" y2="30" class="g"/><line x1="40" y1="270" x2="40" y2="30" class="g"/><line x1="80" y1="270" x2="80" y2="30" class="g"/><line x1="120" y1="270" x2="120" y2="30" class="g"/><line x1="160" y1="270" x2="160" y2="30" class="g"/><line x1="200" y1="270" x2="200" y2="30" class="g"/><line x1="240" y1="270" x2="240" y2="30" class="g"/><line x1="280" y1="270" x2="280" y2="30" class="g"/><path d="M120 230 L240 230 L240 70 L120 70 Z" fill="none" class="lp"/><circle cx="120" cy="190" r="6.5" fill="none" stroke="#1f6fb2" stroke-width="2.6"/><text x="48.0" y="46.000000000000014" class="t" fill="#777" text-anchor="start">Outside column</text><text x="292.0" y="86.00000000000001" class="t" fill="#222" text-anchor="start">If the column just outside the left wall (thick vertical line)</text><text x="292.0" y="103.99999999999999" class="t" fill="#222" text-anchor="start">has no clue, the wall edges</text><text x="292.0" y="122.0" class="t" fill="#222" text-anchor="start">are used by clues of the inner cells.</text><text x="292.0" y="154.0" class="t" fill="#1f6fb2" text-anchor="start">Blue circle: the point sandwiched</text><text x="292.0" y="172.0" class="t" fill="#1f6fb2" text-anchor="start">between 2 marked edges. It becomes</text><text x="292.0" y="190.0" class="t" fill="#1f6fb2" text-anchor="start">a gap that cannot be used.</text></svg></div>
+<div class="cap">Figure 8 The left wall. An example in which the lowest inner cell is a 2 and the cell above it is a 1. The point sandwiched between 2 marked edges (blue circle) is a gap to which no contact point is assigned. The column outside the wall is shown in gray.</div>
+
+<p>Next, look at the lowest point on the left wall through which <i class="v">C</i> passes (Figure 8). Since the loop cannot go left or down from this point, the loop <i class="v">C</i> leaves this point upward and rightward. Let <i class="v">e</i><sub>1</sub> be the first wall edge going upward. As shown above, the inner cell immediately to the right of <i class="v">e</i><sub>1</sub> has a clue, and this cell already uses its left edge (<i class="v">e</i><sub>1</sub>) and its bottom edge, 2 edges in all. Since a clue is 1 or 2, the number of this cell is 2.</p>
+<p>This 2-cell cannot use its top edge (using it would make 3 edges). Therefore, from the upper endpoint <i class="v">u</i> of <i class="v">e</i><sub>1</sub> (the blue circle in Figure 8), the loop cannot turn right and cannot go out to the left, so it has no choice but to go straight up. Thus there exists a second wall edge <i class="v">e</i><sub>2</sub> extending upward from <i class="v">u</i>, and it too is marked by the clue of the inner cell immediately to its right.</p>
+<p>Hence the point <i class="v">u</i>, sandwiched between the 2 marked edges <i class="v">e</i><sub>1</sub> and <i class="v">e</i><sub>2</sub>, is a gap of one point. No contact point is assigned to this gap <i class="v">u</i>, for the following reasons.</p>
+<ul>
+  <li>Directly below and directly above <i class="v">u</i> are the lower endpoint of <i class="v">e</i><sub>1</sub> and the upper endpoint of <i class="v">e</i><sub>2</sub>, both of which are points of <i class="v">C</i>. Hence <i class="v">u</i> is not a contact point, and is not assigned by Rule 1.</li>
+  <li>A gap assigned by Rule 2 is the common point of 2 adjacent edges (a corner) of one 2-cell, but <i class="v">e</i><sub>1</sub> and <i class="v">e</i><sub>2</sub> lie in a straight line. Hence it is not assigned by Rule 2.</li>
+  <li>For an assignment by Rule 3, a vertical ray would have to hit the clue that uses a marked edge attached to <i class="v">u</i>. But the clues that use <i class="v">e</i><sub>1</sub>, <i class="v">e</i><sub>2</sub> are both cells inside the loop <i class="v">C</i>, and since rays pass only outside the loop, they do not pass along those edges. Hence it is not assigned by Rule 3 either.</li>
+</ul>
+<p>It follows that in Case 2 we have found one "gap to which no contact point is assigned".</p>
+
+<p>For the right wall, exactly the same argument can be applied with left and right reversed. If there is a clue in the column immediately outside the right wall, the lowest one among them is a vertical-edge 1 satisfying the condition. If not, a "gap to which no contact point is assigned" is found on the right wall.</p>
+<p>Since the width satisfies <i class="v">w</i> ≥ 1, the left wall and the right wall are distinct vertical lines, and the columns immediately outside each are also distinct. Therefore, what is found for the left wall and what is found for the right wall are always distinct, and there are 2 or more in total. Hence (<i class="v">f</i> − <i class="v">g</i>) + (<i class="v">B</i> − <i class="v">B′</i>) ≥ 2. (End of proof)</p>
+
+<h3>3.5 Summary of the vertical estimate</h3>
+<p>By [Lemma 5], <i class="v">g</i> + <i class="v">B′</i> ≤ <i class="v">f</i> + <i class="v">B</i> − 2. Substituting this into the inequality of [Lemma 4] and using <i class="v">m</i> = 2(<i class="v">w</i> + 1) from [Lemma 1], we obtain the following.</p>
+<div class="eq">2 ( <i class="v">w</i> + 1 ) + 2 ≤ <i class="v">f</i> + <i class="v">B</i> + <i class="v">A</i> + 2<i class="v">d</i><sub>hor</sub> ……(1)</div>
+
+<h2>4. Rotating by 90 degrees and adding</h2>
+<p>We exchange vertical and horizontal in the whole puzzle and apply the arguments of Sections 2 and 3 as they are to horizontal rays. Under the exchange, vertical-edge 1s and horizontal-edge 1s, left-right pairs and up-down pairs, and "left neighbour" and "lower neighbour" are each swapped. We therefore obtain the following inequality corresponding to (1).</p>
+<div class="eq">2 ( <i class="v">h</i> + 1 ) + 2 ≤ <i class="v">f</i> + <i class="v">B</i><sup>∗</sup> + <i class="v">A</i><sup>∗</sup> + 2<i class="v">d</i><sub>ver</sub> ……(2)</div>
+<p>Here the meaning of each symbol is as follows.</p>
+<ul>
+  <li><i class="v">B</i><sup>∗</sup>: the number of horizontal-edge 1s that are not the right cell of a left-right pair</li>
+  <li><i class="v">A</i><sup>∗</sup>: the number of upper cells of up-down pairs (defined in Section 3.3)</li>
+  <li><i class="v">d</i><sub>ver</sub>: the number of vertical edges that are used by (shared between) two clue cells</li>
+</ul>
+<p>The total number <i class="v">f</i> of marked edges does not change under the exchange. Adding both sides of (1) and (2), we obtain the following.</p>
+<div class="eq">2 ( <i class="v">w</i> + <i class="v">h</i> ) + 8 ≤ 2<i class="v">f</i> + 2 ( <i class="v">d</i><sub>hor</sub> + <i class="v">d</i><sub>ver</sub> ) + ( <i class="v">B</i> + <i class="v">A</i><sup>∗</sup> ) + ( <i class="v">B</i><sup>∗</sup> + <i class="v">A</i> )</div>
+<p>We organize the 3 groups of terms on the right-hand side.</p>
+<table>
+<tr><th>Term</th><th>Value</th><th>Reason</th></tr>
+<tr><td>2<i class="v">f</i> + 2(<i class="v">d</i><sub>hor</sub> + <i class="v">d</i><sub>ver</sub>)</td><td>2(2<i class="v">n</i> − <i class="v">n</i><sub>1</sub>)</td><td style="text-align:left">The total number of edges used by all the clues, counted with multiplicity, is <i class="v">n</i><sub>1</sub> + 2(<i class="v">n</i> − <i class="v">n</i><sub>1</sub>) = 2<i class="v">n</i> − <i class="v">n</i><sub>1</sub>. Since only 2 adjacent cells can share one edge, subtracting the number <i class="v">d</i><sub>hor</sub> + <i class="v">d</i><sub>ver</sub> of shared edges from this total with multiplicity gives exactly <i class="v">f</i>.</td></tr>
+<tr><td><i class="v">B</i> + <i class="v">A</i><sup>∗</sup></td><td>Number of vertical-edge 1s</td><td style="text-align:left">The vertical-edge 1s split without overlap into those that are the upper cell of an up-down pair (<i class="v">A</i><sup>∗</sup> of them) and those that are not (<i class="v">B</i> of them).</td></tr>
+<tr><td><i class="v">B</i><sup>∗</sup> + <i class="v">A</i></td><td>Number of horizontal-edge 1s</td><td style="text-align:left">The horizontal-edge 1s split without overlap into those that are the right cell of a left-right pair (<i class="v">A</i> of them) and those that are not (<i class="v">B</i><sup>∗</sup> of them).</td></tr>
+</table>
+<p>Since each 1-clue is of exactly one of the vertical-edge and horizontal-edge types, the sum of the lower 2 rows is <i class="v">n</i><sub>1</sub>. Substituting these gives</p>
+<div class="eq">2 ( <i class="v">w</i> + <i class="v">h</i> ) + 8 ≤ 2 ( 2<i class="v">n</i> − <i class="v">n</i><sub>1</sub> ) + <i class="v">n</i><sub>1</sub> = 4<i class="v">n</i> − <i class="v">n</i><sub>1</sub></div>
+<p>Rearranging, we obtain the first inequality of the theorem.</p>
+<div class="eq">2 ( <i class="v">w</i> + <i class="v">h</i> ) + 8 + <i class="v">n</i><sub>1</sub> ≤ 4<i class="v">n</i> ……(3)</div>
+<p>The key point is that the cells that are costly in the vertical counting (<i class="v">B</i>, <i class="v">A</i>) and the cells that are costly in the horizontal counting (<i class="v">B</i><sup>∗</sup>, <i class="v">A</i><sup>∗</sup>) are each counted exactly once per 1-clue. This is why "the lowest one" was chosen in Case 1 of [Lemma 4].</p>
+
+<h2>5. Existence of a 1-clue</h2>
+<p>Next, we show that <i class="v">n</i><sub>1</sub> in (3) is always at least 1.</p>
+
+<div class="box">
+<b class="t">[Lemma 6] (existence of a 1-clue)</b>
+<p>A puzzle whose clue numbers are only 1 and 2, and whose solution is unique even on the infinite grid, has at least one 1-clue. That is, <i class="v">n</i><sub>1</sub> ≥ 1.</p>
+</div>
+
+<div class="fig"><svg viewBox="0 0 400 260" width="400" height="260"><rect x="160" y="150" width="40" height="40" class="clue"/><text x="180.0" y="176.0" text-anchor="middle" class="num">2</text><rect x="200" y="110" width="40" height="40" class="clue"/><text x="220.0" y="136.0" text-anchor="middle" class="num">2</text><rect x="240" y="150" width="40" height="40" class="clue"/><text x="260.0" y="176.0" text-anchor="middle" class="num">2</text><rect x="160" y="70" width="40" height="40" class="clue"/><text x="180.0" y="96.0" text-anchor="middle" class="num">2</text><rect x="240" y="70" width="40" height="40" class="clue"/><text x="260.0" y="96.0" text-anchor="middle" class="num">2</text><line x1="40" y1="230" x2="360" y2="230" class="g"/><line x1="40" y1="190" x2="360" y2="190" class="g"/><line x1="40" y1="150" x2="360" y2="150" class="g"/><line x1="40" y1="110" x2="360" y2="110" class="g"/><line x1="40" y1="70" x2="360" y2="70" class="g"/><line x1="40" y1="30" x2="360" y2="30" class="g"/><line x1="40" y1="230" x2="40" y2="30" class="g"/><line x1="80" y1="230" x2="80" y2="30" class="g"/><line x1="120" y1="230" x2="120" y2="30" class="g"/><line x1="160" y1="230" x2="160" y2="30" class="g"/><line x1="200" y1="230" x2="200" y2="30" class="g"/><line x1="240" y1="230" x2="240" y2="30" class="g"/><line x1="280" y1="230" x2="280" y2="30" class="g"/><line x1="320" y1="230" x2="320" y2="30" class="g"/><line x1="360" y1="230" x2="360" y2="30" class="g"/><path d="M80 230 L320 230 L320 190 L120 190 L120 150 L320 150 L320 110 L120 110 L120 70 L320 70 L320 30 L80 30 Z" fill="none" class="lp"/></svg></div>
+<div class="cap">Figure 9 A striped loop that traces horizontal lines, turning back at the ends. Every cell in the middle uses only its top and bottom edges.</div>
+
+<p>[Proof of Lemma 6]</p>
+<p>We argue by contradiction. Suppose that all the clues in the puzzle are 2s.</p>
+<p>Take a region sufficiently wider, up, down, left and right, than the rectangular region containing all the clues, trace the horizontal grid lines back and forth from end to end, turning back each time, and close it at the left end to make a single loop (Figure 9). By adjusting the number of turns, every cell in the middle of this loop can be made to use exactly 2 edges, its top edge and its bottom edge.</p>
+<p>If the loop is made wide enough that all the clues fit in this middle region, every 2-clue is satisfied. Furthermore, since the positions of the left and right ends where it turns back can be chosen as widely and freely as we like, we can always make a loop different from the original solution loop <i class="v">C</i>. This contradicts the uniqueness of the solution.</p>
+<p>Therefore there is at least one 1-clue. That is, <i class="v">n</i><sub>1</sub> ≥ 1. (End of proof)</p>
+
+<h2>6. Conclusion</h2>
+<p>Combining (3) and [Lemma 6], the following holds.</p>
+<div class="eq">2 ( <i class="v">w</i> + <i class="v">h</i> ) + 8 + 1 ≤ 2 ( <i class="v">w</i> + <i class="v">h</i> ) + 8 + <i class="v">n</i><sub>1</sub> ≤ 4<i class="v">n</i></div>
+<p>That is, 2(<i class="v">w</i> + <i class="v">h</i>) ≤ 4<i class="v">n</i> − 9. The left-hand side is even and the right-hand side 4<i class="v">n</i> − 9 is odd, so</p>
+<div class="eq">2 ( <i class="v">w</i> + <i class="v">h</i> ) ≤ 4<i class="v">n</i> − 10</div>
+<p>holds. Dividing both sides by 2, we obtain</p>
+<div class="eq"><i class="v">w</i> + <i class="v">h</i> ≤ 2<i class="v">n</i> − 5</div>
+<p>This completes the proof of the theorem.</p>
+
+<h3>What follows when <i class="v">n</i> ≤ 11</h3>
+<p>When <i class="v">n</i> ≤ 11, <i class="v">w</i> + <i class="v">h</i> ≤ 17. If <i class="v">w</i> ≥ 9 and <i class="v">h</i> ≥ 9, then <i class="v">w</i> + <i class="v">h</i> ≥ 18, a contradiction. Therefore the shorter of the height and width is at most 8.</p>
+<p>When the shorter side is exactly 8, (3) allows a further narrowing down. In this case <i class="v">w</i> + <i class="v">h</i> ≥ 16.</p>
+<ul>
+  <li>If <i class="v">n</i> ≤ 10, then by (3) 2(<i class="v">w</i> + <i class="v">h</i>) ≤ 40 − 8 − 1 = 31, that is, <i class="v">w</i> + <i class="v">h</i> ≤ 15, a contradiction. Hence <i class="v">n</i> = 11.</li>
+  <li>When <i class="v">w</i> + <i class="v">h</i> = 16 (8×8): by (3), 32 + 8 + <i class="v">n</i><sub>1</sub> ≤ 44, so <i class="v">n</i><sub>1</sub> ≤ 4.</li>
+  <li>When <i class="v">w</i> + <i class="v">h</i> = 17 (8×9): by (3), 34 + 8 + <i class="v">n</i><sub>1</sub> ≤ 44, so <i class="v">n</i><sub>1</sub> ≤ 2.</li>
+</ul>
+
+<div class="box">
+<b class="t">How this result is used</b>
+<ul>
+  <li>When checking by computation that "there is no unique solution with 11 or fewer clues", it suffices to examine only loops whose shorter side (height or width) is at most 8. The range is narrowed from width 11, obtained when bounding height and width separately, to width 8.</li>
+  <li>A loop whose shorter side is 8 must have exactly 11 clues, with at most 4 1-clues (at most 2 for 8×9). The remaining 7 or more are 2-clues. In the computation, placements that do not meet this condition can be discarded early.</li>
+  <li>In general, the larger the loop, the fewer 1-clues can be used. The upper bound on the number of 1-clues is 4<i class="v">n</i> − 8 − 2(<i class="v">w</i> + <i class="v">h</i>).</li>
+</ul>
+</div>
+
+<h2>7. Verification and the status of the computation</h2>
+<p>The proof that the minimum number of clues is 12 consists of the following 3 parts. All 3 were completed on 10 December 2026.</p>
+<table>
+<tr><th>Claim</th><th>How it was confirmed</th></tr>
+<tr><td style="text-align:left">The 12-clue puzzle of Figure 1 has a unique solution loop even on the infinite grid</td><td style="text-align:left">Proved by hand (case analysis by colouring inside and outside)</td></tr>
+<tr><td style="text-align:left">2(<i class="v">w</i> + <i class="v">h</i>) + 8 + <i class="v">n</i><sub>1</sub> ≤ 4<i class="v">n</i>, <i class="v">w</i> + <i class="v">h</i> ≤ 2<i class="v">n</i> − 5. Hence, with 11 or fewer clues, the shorter side is at most 8 and height + width is at most 17</td><td style="text-align:left">Mechanically verified in Lean 4 (no "sorry", only the 3 standard axioms)</td></tr>
+<tr><td style="text-align:left">For loops whose shorter side is 1 to 8 and whose height + width is at most 17, the solution cannot be made unique with 11 or fewer clues</td><td style="text-align:left">Confirmed by computation (exhaustive search for each width)</td></tr>
+</table>
+<p>Combining the above, it is proved that "the minimum number of clues for a puzzle that uses only 1s and 2s and has a unique solution even on an infinite board is 12".</p>
+<p>The program used for the third computation has not been verified in Lean. The correctness of the program is made checkable by publishing its source and the execution logs.</p>
+</div>
+<script>(function(){var d=document.documentElement,L=document.getElementById('lpr-l'),T=document.getElementById('lpr-t');function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}function draw(){var l=d.getAttribute('data-lang')||'ja',t=d.getAttribute('data-theme')||'light';L.textContent=l==='ja'?'English':'日本語';T.textContent=l==='ja'?(t==='dark'?'ライト':'ダーク'):(t==='dark'?'Light':'Dark');L.setAttribute('aria-label',l==='ja'?'Switch to English':'日本語に切り替える');T.setAttribute('aria-label',l==='ja'?(t==='dark'?'ライト表示に切り替える':'ダーク表示に切り替える'):(t==='dark'?'Switch to light theme':'Switch to dark theme'));var ti=d.getAttribute('data-title-'+l);if(ti)document.title=ti;d.lang=l;}L.onclick=function(){var l=d.getAttribute('data-lang')==='en'?'ja':'en';d.setAttribute('data-lang',l);s('lpr-lang',l);draw()};T.onclick=function(){var t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);s('lpr-theme',t);draw()};draw();})();</script>
 </body>
 </html>
