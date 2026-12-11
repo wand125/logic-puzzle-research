@@ -191,7 +191,7 @@ theorem flip_oriented (D : Cycle) (c : Cell) (s k : ℕ) (hk1 : 1 ≤ k) (hk3 : 
     rw [corner_congr c (show (s+k+1) % 4 = s % 4 by omega)] at hj
     have he : D.edge b = side c (s+k) := hstep.unique hj
     exact hout k le_rfl (by omega) (he ▸ Finset.mem_image.mpr ⟨b, Finset.mem_univ _, rfl⟩)
-  obtain ⟨C', hC'⟩ := D.arc_replace hab w hs hf hsim hoff hlen
+  obtain ⟨C', hC', -⟩ := D.arc_replace hab w hs hf hsim hoff hlen
   refine ⟨C', ?_⟩
   have hw : ∀ e, e ∈ w.edges ↔ ∃ u, k ≤ u ∧ u < 4 ∧ e = side c (s+u) := by
     intro e

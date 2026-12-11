@@ -134,9 +134,47 @@ theorem Cycle.one_le_height (C : Cycle) : 1 ≤ C.height
 
 `search_range'` は、`search_range` に `1 ≤ C'.width` を加えたものです。
 
+**通路のつなぎ直し**（[Bridge/Reconnect.lean](Bridge/Reconnect.lean)）
+
+プログラムは、幅 1 マスの通路を 1 マス切り、近くの別のマスでつなぎ直す入れ替えも枝刈りに使います。1 手目で輪が 2 本に分かれるので、`flips_blocked`（どの手も輪を 1 本に保つ場合）は当てはまりません。この入れ替えは別の定理にしています。
+
+`nb c n` は、マス c の n 番目の辺（下、右、上、左の順）の向こう側のマスです。`C.Rest u q` は、q が u と同じ側にあって u と異なること、つまり u を入れ替えた後もその側に残るマスであることです。
+
+```lean
+-- u は、向かい合う 2 つの隣が自分と同じ側、残りの 2 つの隣が反対側にある（通路のマス）。
+-- g は反対側のマスで、u を入れ替えた後、向かい合う 2 つの隣が u の側に残り、残りの 2 つの隣は残らない。
+-- g のその 2 つの隣が、u の 2 つの隣に 1 つずつ、u を通らずに同じ側でつながっている。
+-- このとき、u と g を入れ替えた形は、別の輪の内側になっている
+theorem Cycle.reconnect (C : Cycle) (u g : Cell) (s t : ℕ)
+    (h0 : C.Inside (nb u s) ↔ ¬ C.Inside u) (h2 : C.Inside (nb u (s+2)) ↔ ¬ C.Inside u)
+    (h1 : C.Inside (nb u (s+1)) ↔ C.Inside u) (h3 : C.Inside (nb u (s+3)) ↔ C.Inside u)
+    (hgu : g ≠ u) (hg : C.Inside g ↔ ¬ C.Inside u)
+    (q0 : Rest C u (nb g t)) (q2 : Rest C u (nb g (t+2)))
+    (r1 : ¬ Rest C u (nb g (t+1))) (r3 : ¬ Rest C u (nb g (t+3)))
+    (k0 : Conn (Rest C u) (nb g t) (nb u (s+1)))
+    (k2 : Conn (Rest C u) (nb g (t+2)) (nb u (s+3))) :
+    ∃ C' : Cycle, (∀ q, C'.Inside q ↔ flips C.Inside [u, g] q) ∧ C'.edges ≠ C.edges
+
+-- 探索が使う形：唯一解なら、このつなぎ直しも、どこかのヒントのマスで数を変える
+theorem reconnect_blocked {P : Puzzle} {C : Cycle} (hu : UniqueSolution P C) (u g : Cell) (s t : ℕ)
+    … （仮定は Cycle.reconnect と同じ） :
+    ∃ c ∈ P.cells, oppCount (flips C.Inside [u, g]) c ≠ oppCount C.Inside c ∧
+      (oppCount C.Inside c = 1 ∨ oppCount C.Inside c = 2)
+
+-- 候補が 2 つの形：g1 の片側は u の一方の隣に、g2 の片側は u のもう一方の隣につながり、
+-- g1 と g2 の残りの側どうしがつながっている。このとき、g1 か g2 のどちらかでつなぎ直せるので、
+-- どこかのヒントのマスで、g1 でのつなぎ直しか g2 でのつなぎ直しが数を変える
+theorem reconnect_two_blocked {P : Puzzle} {C : Cycle} (hu : UniqueSolution P C)
+    (u g1 g2 : Cell) (s t1 t2 : ℕ) … :
+    ∃ c ∈ P.cells, (oppCount (flips C.Inside [u, g1]) c ≠ oppCount C.Inside c ∨
+        oppCount (flips C.Inside [u, g2]) c ≠ oppCount C.Inside c) ∧
+      (oppCount C.Inside c = 1 ∨ oppCount C.Inside c = 2)
+```
+
+証明は、輪を実際に切ってつなぐ形で進みます。u の 2 辺を外して残りの 2 辺を足すと、頂点を共有しない 2 本の輪になります（`Cycle.split`）。g の向かい合う 2 辺がその 2 本に 1 本ずつ乗っていれば、g の 4 辺を入れ替えて 1 本の輪にできます（`Cycle.join`）。g の 2 辺が別々の輪に乗ることは、つながりの仮定から出ます。
+
 **定理にしていないこと**
 
-- 通路のつなぎ直し。プログラムは、幅 1 マスの通路を 1 マス切り、近くの別のマスでつなぎ直す入れ替えも枝刈りに使います。1 手目で輪が 2 本に分かれるので、`flips_blocked`（どの手も輪を 1 本に保つ場合）は当てはまりません。つなぎ直した後の形が 1 本の輪になることを示せば、`blocked` からヒントの必要性が出ますが、そこはまだ定理にしていません。
 - プログラムのコードが、上の定理のとおりに書かれていること。Lean が検証するのは数学の主張で、Rust のコードではありません。この箇所は、レビューを行っています。
 
 先に証明した弱い形（縦も横も 7n/6 − 1 以下）は [Cutoff.lean](Cutoff.lean) の `bounding_box_cutoff` です。
@@ -189,6 +227,9 @@ lake build
 'Cutoff.Cycle.no_checkerboard' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cutoff.Cycle.inside_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cutoff.Cycle.outside_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Cycle.reconnect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.reconnect_blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.reconnect_two_blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 `lake env leanchecker --verbose SumBound` と `lake env leanchecker --verbose Cutoff` による再検査も通っています。
